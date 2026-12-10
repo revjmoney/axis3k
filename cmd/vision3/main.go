@@ -44,7 +44,6 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/session"
 	"github.com/ViSiON-3/vision-3-bbs/internal/snoop"
 	"github.com/ViSiON-3/vision-3-bbs/internal/telnetserver"
-	"github.com/ViSiON-3/vision-3-bbs/internal/webstatus"
 	"github.com/ViSiON-3/vision-3-bbs/internal/terminalio"
 	"github.com/ViSiON-3/vision-3-bbs/internal/tosser"
 	"github.com/ViSiON-3/vision-3-bbs/internal/transfer"
@@ -54,6 +53,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/v3net/leaf"
 	"github.com/ViSiON-3/vision-3-bbs/internal/v3net/protocol"
 	"github.com/ViSiON-3/vision-3-bbs/internal/version"
+	"github.com/ViSiON-3/vision-3-bbs/internal/webstatus"
 	"github.com/ViSiON-3/vision-3-bbs/internal/winch"
 )
 
@@ -2493,6 +2493,12 @@ func main() {
 		// caller addresses stay in memory only (repeat loads within 30
 		// minutes, such as the page's own refresh, are not counted).
 		visitors := webstatus.NewCounter(filepath.Join(dataPath, "webstatus", "visitors.txt"))
+		weatherTab := func() string {
+			if place, ok := menuExecutor.WeatherPlace(); ok {
+				return menu.WeatherTabLabel(place)
+			}
+			return ""
+		}
 		statusPage := func(r *http.Request) ([]byte, error) {
 			count := visitors.Count()
 			if r.Method == http.MethodGet {
@@ -2514,7 +2520,22 @@ func main() {
 			}
 			return webstatus.Page(snap, webstatus.Info{
 				Host: pageHost(r), TelnetPort: telnetPort, Logo: logo, Visitors: count,
+				WeatherTab: weatherTab(),
 			})
+		}
+		// The weather tab shows the login WEATHER step's screen; with no
+		// WEATHER step in login.json there is no tab (and /weather is empty).
+		weatherPage := func(r *http.Request) ([]byte, error) {
+			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab()}
+			if info.WeatherTab == "" {
+				return nil, errors.New("no WEATHER step in login.json")
+			}
+			screen, err := menuExecutor.WeatherScreen(r.Context())
+			if err != nil {
+				slog.Info("web weather tab: no report", "error", err)
+				screen = nil
+			}
+			return webstatus.WeatherPage(serverConfig.BoardName, screen, info)
 		}
 
 		telnetSrv, telnetErr := telnetserver.NewServer(telnetserver.Config{
@@ -2535,6 +2556,10 @@ func main() {
 				Path:        "/index.html",
 				ContentType: "text/html; charset=utf-8",
 				Render:      statusPage,
+			}, {
+				Path:        "/weather",
+				ContentType: "text/html; charset=utf-8",
+				Render:      weatherPage,
 			}},
 		})
 		if telnetErr != nil {

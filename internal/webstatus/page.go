@@ -26,6 +26,8 @@ type Info struct {
 	Logo []byte
 	// Visitors is the web page's visitor count; 0 hides the counter.
 	Visitors int
+	// WeatherTab names the weather tab (/weather); empty for no tabs.
+	WeatherTab string
 }
 
 // DOS color indexes (SGR order, as dosColors).
@@ -125,6 +127,23 @@ func (sc *screen) box(title string, rows ...[]seg) {
 	sc.line(s("╚"+strings.Repeat("═", boxW-2)+"╝", edge))
 }
 
+// tabs writes the page tabs, the current one lit; nothing when the board
+// has no weather tab.
+func (sc *screen) tabs(info Info, weather bool) {
+	if info.WeatherTab == "" {
+		return
+	}
+	tab := func(label, href string, on bool) seg {
+		if on {
+			return seg{text: "[ " + label + " ]", fg: cYellow, bg: cBlue, href: href}
+		}
+		return seg{text: "[ " + label + " ]", fg: cLCyan, href: href}
+	}
+	sc.line()
+	sc.line(tab("BBS STATUS", "/", !weather), s("   ", cGray), tab(info.WeatherTab, "/weather", weather))
+	sc.line()
+}
+
 func clip(t string, n int) string {
 	if utf8.RuneCountInString(t) <= n {
 		return t
@@ -181,7 +200,10 @@ func Page(snap *admin.SystemSnapshot, info Info) ([]byte, error) {
 
 	var sc screen
 	sc.bar(fmt.Sprintf("%s ── web status ── %s", name, now.Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
-	sc.line()
+	sc.tabs(info, false)
+	if info.WeatherTab == "" {
+		sc.line()
+	}
 	sc.line(s("»» ", cDark), s(name, cLCyan), s(" ««", cDark))
 	sc.line(s("a bulletin board system ── call in with a terminal program", cDark))
 	sc.line()
@@ -262,6 +284,36 @@ func Page(snap *admin.SystemSnapshot, info Info) ([]byte, error) {
 	sc.bar(fmt.Sprintf("AXiS/3K ── telnet %s ── ANSI", hostOr(info)), cBlue, cCyan)
 	d.Screen = template.HTML(sc.b.String()) //nolint:gosec // every piece went through html.EscapeString
 
+	var buf bytes.Buffer
+	if err := pageTmpl.Execute(&buf, d); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+// WeatherPage renders the weather tab: the board's login weather screen
+// (raw ANSI, the picture with the readings over it) between the tabs and
+// the bottom bar. A nil screen says the report is not available.
+func WeatherPage(name string, screenANS []byte, info Info) ([]byte, error) {
+	if name == "" {
+		name = "AXiS/3K"
+	}
+	d := pageData{Name: name}
+	var sc screen
+	sc.bar(fmt.Sprintf("%s ── %s ── %s", name, strings.ToLower(info.WeatherTab), time.Now().Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
+	sc.tabs(info, true)
+	if len(screenANS) > 0 {
+		// ANSIToHTML escapes all text and adds only its own spans.
+		sc.b.Write(ANSIToHTML(screenANS))
+		sc.b.WriteByte('\n')
+	} else {
+		sc.line()
+		sc.line(s("the weather report is not available right now", cDark))
+		sc.line()
+	}
+	sc.line()
+	sc.bar(fmt.Sprintf("AXiS/3K ── telnet %s ── ANSI", hostOr(info)), cBlue, cCyan)
+	d.Screen = template.HTML(sc.b.String()) //nolint:gosec // escaped as above
 	var buf bytes.Buffer
 	if err := pageTmpl.Execute(&buf, d); err != nil {
 		return nil, err

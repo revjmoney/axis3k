@@ -282,5 +282,6 @@ Steps in `login.json` use these names in the `command` field. Some are aliases f
 | `SYSOPNOTICES` | none | Same as `SYSOPNOTICES` |
 | `RANDOMRUMOR` | none | Same as `RANDOMRUMOR` |
 | `INFOFORMREQUIRED` | none | Same as `INFOFORMREQUIRED` |
+| `WEATHER` | `Place\|latitude\|longitude`, e.g. `Myrtle Beach, SC\|33.6891\|-78.8867` | Login only (AXiS/3K). The current weather from Open-Meteo (free, no key; only the coordinates are sent) over a picture for the condition, `WX_SUNNY`, `WX_NIGHT`, `WX_PARTLY`, `WX_CLOUDY`, `WX_FOG`, `WX_RAIN`, `WX_SNOW` or `WX_STORM` `.ANS`, from the caller's theme or else `assets/weather`. Kept 10 minutes between fetches; when the service is down, one line says so and the login goes on. |
 
 The shipped `login.json` runs, in order: `SYSOPNOTICES`, `NMAILSCAN`, `FASTLOGIN`, `PRINTNEWS`, `LASTCALLS`, `ONELINERS`, `USERSTATS`, `INFOFORMREQUIRED`, `NEWUSERVAL` at `sec_level` 255, and `CHECKNUV`.

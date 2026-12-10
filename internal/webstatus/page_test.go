@@ -81,3 +81,38 @@ func TestPageWithoutHostStillSaysPort(t *testing.T) {
 		t.Errorf("no-host page wrong:\n%s", p)
 	}
 }
+
+func TestPagesHaveTabs(t *testing.T) {
+	b, err := Page(snap(time.Now()), Info{Host: "bbs.example", TelnetPort: 23, WeatherTab: "MYRTLE BEACH WEATHER"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := string(b)
+	for _, want := range []string{`href="/weather"`, "MYRTLE BEACH WEATHER", `href="/"`, "BBS STATUS"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("status page is missing %q", want)
+		}
+	}
+	plain, _ := Page(snap(time.Now()), Info{Host: "bbs.example", TelnetPort: 23})
+	if strings.Contains(string(plain), "/weather") {
+		t.Error("no weather tab configured, but the page links one")
+	}
+}
+
+func TestWeatherPage(t *testing.T) {
+	scr := []byte("\x1b[2J\x1b[H\x1b[1;33mSUN\x1b[3;48H\x1b[1;37mMyrtle Beach, SC<b>")
+	b, err := WeatherPage("AXiS/JMSCNC", scr, Info{Host: "bbs.example", TelnetPort: 23, WeatherTab: "MYRTLE BEACH WEATHER"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := string(b)
+	for _, want := range []string{"SUN", "Myrtle Beach, SC&lt;b&gt;", `href="/"`, `href="/weather"`, "telnet bbs.example:23", `class="scr"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("weather page is missing %q", want)
+		}
+	}
+	none, err := WeatherPage("AXiS/JMSCNC", nil, Info{TelnetPort: 23, WeatherTab: "MYRTLE BEACH WEATHER"})
+	if err != nil || !strings.Contains(string(none), "not available") {
+		t.Errorf("no report: %v %q", err, none)
+	}
+}

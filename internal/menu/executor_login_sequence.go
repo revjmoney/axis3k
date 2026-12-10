@@ -75,6 +75,7 @@ var loginSequenceHandlers = map[string]loginHandler{
 	"SYSOPNOTICES":     runSysopNotices,
 	"RANDOMRUMOR":      runRandomRumor,
 	"INFOFORMREQUIRED": runInfoFormRequired,
+	"WEATHER":          runLoginWeather,
 }
 
 // runFullLoginSequence executes the configurable login sequence from login.json.
