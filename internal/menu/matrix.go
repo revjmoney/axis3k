@@ -333,38 +333,43 @@ func (e *MenuExecutor) ShowPrelogon(s ssh.Session, terminal *term.Terminal, node
 	e.showPrelogon(s, terminal, nodeNumber, outputMode, termWidth, termHeight)
 }
 
-// showPrelogon displays a random PRELOGON ANSI file before the login screen.
-// Matches Pascal: Printfile(PRELOGON.x) + HoldScreen where x is random 1..NumPrelogon.
-// Looks for numbered files (PRELOGON.1, PRELOGON.2, ...) first, falls back to PRELOGON.ANS.
-func (e *MenuExecutor) showPrelogon(s ssh.Session, terminal *term.Terminal, nodeNumber int, outputMode ansi.OutputMode, termWidth, termHeight int) {
+// PrelogonFiles lists the board theme's PRELOGON screens: the numbered
+// PRELOGON.1, PRELOGON.2, ... up to the first gap (each number resolves on
+// its own, so an overlay can replace one), or PRELOGON.ANS when there are
+// none. The login and the web status page pick one at random.
+func (e *MenuExecutor) PrelogonFiles() ([]string, error) {
 	menus := e.Menus()
-
-	// Look for numbered PRELOGON files (Pascal pattern: PRELOGON.1, PRELOGON.2, ...)
-	// Each number resolves on its own, so an overlay can replace PRELOGON.2
-	// and leave PRELOGON.1 to the shipped set.
 	var candidates []string
 	for i := 1; i <= 20; i++ {
 		path, _, ok, err := menus.Locate("ansi", fmt.Sprintf("PRELOGON.%d", i))
 		if err != nil {
-			slog.Warn("resolving prelogon file", "error", err)
-			return
+			return nil, err
 		}
 		if !ok {
-			break // Stop at first gap
+			break
 		}
 		candidates = append(candidates, path)
 	}
-
-	// Fall back to single PRELOGON.ANS
 	if len(candidates) == 0 {
 		path, _, ok, err := menus.Locate("ansi", "PRELOGON.ANS")
 		if err != nil {
-			slog.Warn("resolving prelogon file", "error", err)
-			return
+			return nil, err
 		}
 		if ok {
 			candidates = append(candidates, path)
 		}
+	}
+	return candidates, nil
+}
+
+// showPrelogon displays a random PRELOGON ANSI file before the login screen.
+// Matches Pascal: Printfile(PRELOGON.x) + HoldScreen where x is random 1..NumPrelogon.
+// Looks for numbered files (PRELOGON.1, PRELOGON.2, ...) first, falls back to PRELOGON.ANS.
+func (e *MenuExecutor) showPrelogon(s ssh.Session, terminal *term.Terminal, nodeNumber int, outputMode ansi.OutputMode, termWidth, termHeight int) {
+	candidates, err := e.PrelogonFiles()
+	if err != nil {
+		slog.Warn("resolving prelogon file", "error", err)
+		return
 	}
 
 	if len(candidates) == 0 {

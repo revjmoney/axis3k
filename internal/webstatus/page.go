@@ -19,6 +19,8 @@ type Info struct {
 	Host       string // host name for the call-in links; empty if unknown
 	TelnetPort int
 	SSHPort    int // 0 when SSH is off
+	// Logo is a raw .ANS logo to draw at the top; nil for none.
+	Logo []byte
 }
 
 type caller struct {
@@ -29,6 +31,7 @@ type caller struct {
 
 type pageData struct {
 	Name       string
+	Logo       template.HTML
 	Host       string
 	TelnetPort int
 	SSHPort    int
@@ -57,11 +60,14 @@ th{color:#55f;text-align:left;padding:.3em .6em .3em 0}
 td{padding:.3em .6em .3em 0;color:#fff}
 td.act{color:#5ff}
 .dim{color:#555}
+pre.logo{font-family:Consolas,"Lucida Console","DejaVu Sans Mono",monospace;line-height:1;font-size:min(1.15vw,13px);margin:0 0 1em;overflow-x:auto;color:#aaa}
+h1.sub{font-size:1.4em}
 </style>
 </head>
 <body>
 <main>
-<h1>{{.Name}}</h1>
+{{if .Logo}}<pre class="logo" aria-label="{{.Name}}">{{.Logo}}</pre>
+<h1 class="sub">{{.Name}}</h1>{{else}}<h1>{{.Name}}</h1>{{end}}
 <p class="dim">A bulletin board system. Call in with a terminal program.</p>
 
 <h2>How to call</h2>
@@ -100,6 +106,10 @@ func Page(s *admin.SystemSnapshot, info Info) ([]byte, error) {
 		TotalUsers: s.Counters.TotalUsers,
 		CallsToday: s.Counters.CallsToday,
 		Updated:    now.Format("Jan 2 15:04 MST"),
+	}
+	if len(info.Logo) > 0 {
+		// ANSIToHTML escapes all text and adds only its own spans.
+		d.Logo = template.HTML(ANSIToHTML(info.Logo)) //nolint:gosec
 	}
 	if d.Name == "" {
 		d.Name = "AXiS/3K"

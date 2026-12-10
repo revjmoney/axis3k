@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"math/rand/v2"
 	"net"
 	"net/http"
 	"os"
@@ -2489,8 +2490,13 @@ func main() {
 				snap = &admin.SystemSnapshot{Time: time.Now(), SystemName: serverConfig.BoardName,
 					Counters: admin.Counters{TotalUsers: -1, CallsToday: -1}}
 			}
+			// The same random logo pick a caller gets before login.
+			var logo []byte
+			if files, err := menuExecutor.PrelogonFiles(); err == nil && len(files) > 0 {
+				logo, _ = os.ReadFile(files[rand.IntN(len(files))]) // no logo on a read error
+			}
 			return webstatus.Page(snap, webstatus.Info{
-				Host: webstatus.HostFromHeader(r.Host), TelnetPort: telnetPort, SSHPort: sshPort,
+				Host: webstatus.HostFromHeader(r.Host), TelnetPort: telnetPort, SSHPort: sshPort, Logo: logo,
 			})
 		}
 
