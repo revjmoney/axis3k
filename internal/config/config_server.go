@@ -119,6 +119,9 @@ type ServerConfig struct {
 	TelnetPort          int    `json:"telnetPort"`
 	TelnetHost          string `json:"telnetHost"`
 	TelnetEnabled       bool   `json:"telnetEnabled"`
+	// PublicHost is the name callers dial, shown on the web status page
+	// (AXiS/3K). Empty shows the address the browser used.
+	PublicHost string `json:"publicHost,omitempty"`
 	MaxNodes            int    `json:"maxNodes"`
 	MaxConnectionsPerIP int    `json:"maxConnectionsPerIP"`
 	IPBlocklistPath     string `json:"ipBlocklistPath"`

@@ -2484,6 +2484,13 @@ func main() {
 		if serverConfig.SSHEnabled {
 			sshPort = serverConfig.SSHPort
 		}
+		// The call-in host: the configured public name, else the browser's.
+		pageHost := func(r *http.Request) string {
+			if h := webstatus.HostFromHeader(serverConfig.PublicHost); h != "" {
+				return h
+			}
+			return webstatus.HostFromHeader(r.Host)
+		}
 		statusPage := func(r *http.Request) ([]byte, error) {
 			snap := adminServer.Snapshot()
 			if snap == nil {
@@ -2496,7 +2503,7 @@ func main() {
 				logo, _ = os.ReadFile(files[rand.IntN(len(files))]) // no logo on a read error
 			}
 			return webstatus.Page(snap, webstatus.Info{
-				Host: webstatus.HostFromHeader(r.Host), TelnetPort: telnetPort, SSHPort: sshPort, Logo: logo,
+				Host: pageHost(r), TelnetPort: telnetPort, SSHPort: sshPort, Logo: logo,
 			})
 		}
 
