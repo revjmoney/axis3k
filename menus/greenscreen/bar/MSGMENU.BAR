@@ -1,0 +1,7 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+42,10,47,10,R,UNUSED, (R) Read Messages            
+42,11,47,10,P,UNUSED, (P) Post a Message           
+42,12,47,10,N,UNUSED, (N) New Scan                 
+42,13,47,10,*,UNUSED, (*) Change Area              
+42,14,47,10,E,UNUSED, (E) Private Email            
+42,15,47,10,Q,UNUSED, (Q) Main Menu                

@@ -1,0 +1,5 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+10,12,79,11,1,1,1. Normal Login
+10,13,79,11,2,2,2. Main Menu
+10,14,79,11,3,3,3. Transfer Menu
+10,15,79,11,4,4,4. Message Menu

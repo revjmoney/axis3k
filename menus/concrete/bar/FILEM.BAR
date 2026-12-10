@@ -1,0 +1,8 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+2,10,112,14,F,UNUSED, (F) List Files               
+2,11,112,14,D,UNUSED, (D) Download                 
+2,12,112,14,U,UNUSED, (U) Upload                   
+2,13,112,14,S,UNUSED, (S) Search Files             
+2,14,112,14,N,UNUSED, (N) New Files                
+2,15,112,14,*,UNUSED, (*) Change Area              
+2,16,112,14,Q,UNUSED, (Q) Main Menu                

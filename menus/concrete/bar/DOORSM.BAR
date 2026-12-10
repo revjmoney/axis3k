@@ -1,0 +1,20 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+2,10,112,14,L,UNUSED, (L) Red Dragon    
+2,11,112,14,F,UNUSED, (F) LORD Fast     
+2,12,112,14,C,UNUSED, (C) AXIS Four     
+2,13,112,14,B,UNUSED, (B) Black Jack    
+2,14,112,14,W,UNUSED, (W) Global War    
+2,15,112,14,E,UNUSED, (E) Food Fight!   
+2,16,112,14,R,UNUSED, (R) Usurper       
+2,17,112,14,P,UNUSED, (P) Pimp Wars     
+2,18,112,14,K,UNUSED, (K) Yankee Trader 
+21,10,112,14,M,UNUSED, (M) Barren Realms 
+21,11,112,14,I,UNUSED, (I) Overkill II   
+21,12,112,14,N,UNUSED, (N) Planets TEOS  
+21,13,112,14,J,UNUSED, (J) The Pit       
+21,14,112,14,X,UNUSED, (X) Exitilus      
+21,15,112,14,Z,UNUSED, (Z) TradeWars 2002
+21,16,112,14,A,UNUSED, (A) Auto Message  
+21,17,112,14,S,UNUSED, (S) Solar Realms  
+21,18,112,14,Q,UNUSED, (Q) Main Menu     
+2,19,112,14,D,UNUSED, (D) Adult Doors   

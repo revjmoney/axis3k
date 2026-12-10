@@ -1,0 +1,18 @@
+{
+    "yesNoHighlightColor": 112,
+    "yesNoRegularColor": 14,
+    "lightbarSelected": 112,
+    "lightbarNormal": 14,
+    "lightbarCommand": 7,
+    "lightbarHotkey": 15,
+    "lightbarHint": 8,
+    "lightbarBorder": 8,
+    "lightbarDestructive": 4,
+    "lightbarInactive": 8,
+    "lightbarBracket": 6,
+    "chatSysopColor": 11,
+    "chatUserColor": 10,
+    "autocorrectHighlightColor": 14,
+    "sysopChatScreen": "V3CHAT1",
+    "toastFadeColors": "8,7,15"
+}

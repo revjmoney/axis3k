@@ -1,0 +1,4 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+2,10,96,14,L,UNUSED, (L) List the BBSes           
+2,11,96,14,A,UNUSED, (A) Add a BBS                
+2,12,96,14,Q,UNUSED, (Q) Main Menu                
