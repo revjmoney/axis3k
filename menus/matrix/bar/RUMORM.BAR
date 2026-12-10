@@ -1,0 +1,4 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+5,10,47,2,L,UNUSED, (L) List Rumors              
+5,11,47,2,A,UNUSED, (A) Add a Rumor              
+5,12,47,2,Q,UNUSED, (Q) Main Menu                

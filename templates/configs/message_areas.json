@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "position": 1,
+    "tag": "GENERAL",
+    "name": "General Discussion",
+    "description": "General discussion area",
+    "acs_read": "s10",
+    "acs_write": "s20",
+    "allow_anonymous": false,
+    "real_name_only": false,
+    "conference_id": 1,
+    "base_path": "msgbases/loc_general",
+    "area_type": "local",
+    "max_messages": 0,
+    "max_age": 0,
+    "auto_join": true
+  },
+  {
+    "id": 2,
+    "position": 2,
+    "tag": "PRIVMAIL",
+    "name": "Private Mail",
+    "description": "Private user-to-user mail",
+    "acs_read": "s25",
+    "acs_write": "s25",
+    "allow_anonymous": false,
+    "real_name_only": true,
+    "conference_id": 1,
+    "base_path": "msgbases/loc_privmail",
+    "area_type": "local",
+    "max_messages": 0,
+    "max_age": 0,
+    "auto_join": true
+  }
+]

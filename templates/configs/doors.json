@@ -1,0 +1,79 @@
+[
+    {
+        "code": "HELLO",
+        "category": "EXAMPLES",
+        "description": "A simple example script door",
+        "name": "Hello World Example",
+        "type": "v3_script",
+        "script": "hello.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "ONELINERS",
+        "name": "Oneliners",
+        "type": "v3_script",
+        "script": "oneliners.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "VOTING",
+        "name": "Voting Booth",
+        "type": "v3_script",
+        "script": "voting.js",
+        "working_directory": "scripts/examples",
+        "args": [
+            "poll1",
+            "What is the best BBS software?",
+            "AXiS/3K",
+            "Mystic",
+            "Synchronet",
+            "ENiGMA\u00bd"
+        ]
+    },
+    {
+        "code": "STATS",
+        "name": "System Stats",
+        "type": "v3_script",
+        "script": "stats.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "AUTOMSG",
+        "name": "Auto Message",
+        "type": "v3_script",
+        "script": "automsg.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "USERSTATS",
+        "name": "User Stats",
+        "type": "v3_script",
+        "script": "userstats.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "LAST10",
+        "name": "Last 10 Callers",
+        "type": "v3_script",
+        "script": "last10.js",
+        "working_directory": "scripts/examples"
+    },
+    {
+        "code": "ARTVIEW",
+        "name": "Archive Viewer",
+        "description": "Views ZIP archives from the file lists (config.json archiveViewerDoor)",
+        "type": "v3_script",
+        "script": "artview.js",
+        "working_directory": "scripts/examples",
+        "hidden": true
+    },
+    {
+        "code": "TEXTVIEW",
+        "name": "Text Viewer",
+        "description": "Views text files from the file lists (config.json textViewerDoor)",
+        "type": "v3_script",
+        "script": "textview.js",
+        "working_directory": "scripts/examples",
+        "hidden": true
+    }
+]

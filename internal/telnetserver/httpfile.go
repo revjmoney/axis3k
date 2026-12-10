@@ -1,0 +1,122 @@
+package telnetserver
+
+import (
+	"bufio"
+	"fmt"
+	"io"
+	"log/slog"
+	"net"
+	"net/http"
+	"os"
+	"time"
+)
+
+// HTTPFile is a file a web client can download from the telnet port, so a
+// board can publish something (the RadNet export) at the address it already
+// has, with no other port. Only GET and HEAD of these exact paths are
+// answered; anything else a web client asks for is 404.
+type HTTPFile struct {
+	Path        string // URL path, e.g. /radnet/axis-latest.jsonl
+	File        string // file on disk, read fresh for each request
+	ContentType string
+}
+
+const (
+	// httpSniffWait is how long a new connection is watched for a web
+	// request before telnet negotiation starts. A web client speaks first;
+	// telnet clients and modems wait for the board, or send telnet codes.
+	httpSniffWait   = 250 * time.Millisecond
+	httpRequestWait = 10 * time.Second
+	httpHeaderMax   = 16 << 10
+	httpFileMax     = 16 << 20
+)
+
+var httpMethods = []string{"GET ", "HEAD "}
+
+// sniffHTTP reads what the client sends in its first httpSniffWait, as long
+// as it could still be the start of a GET or HEAD request. It reports whether
+// it is one and returns every byte it read, which the caller must replay.
+func sniffHTTP(conn net.Conn) (bool, []byte) {
+	_ = conn.SetReadDeadline(time.Now().Add(httpSniffWait)) // best-effort sniff deadline
+	defer func() { _ = conn.SetReadDeadline(time.Time{}) }()
+	var got []byte
+	buf := make([]byte, 8)
+	for {
+		match, full := false, false
+		for _, m := range httpMethods {
+			n := min(len(got), len(m))
+			if string(got[:n]) == m[:n] {
+				match = true
+				full = full || len(got) >= len(m)
+			}
+		}
+		if !match || full {
+			return full, got
+		}
+		n, err := conn.Read(buf)
+		got = append(got, buf[:n]...)
+		if err != nil {
+			return false, got
+		}
+	}
+}
+
+// prefixConn is a connection whose first reads return bytes already taken
+// from it.
+type prefixConn struct {
+	net.Conn
+	pre []byte
+}
+
+func (c *prefixConn) Read(p []byte) (int, error) {
+	if len(c.pre) > 0 {
+		n := copy(p, c.pre)
+		c.pre = c.pre[n:]
+		return n, nil
+	}
+	return c.Conn.Read(p)
+}
+
+// serveHTTP answers one web request on conn from files, then returns.
+func serveHTTP(conn net.Conn, files []HTTPFile) {
+	remote := conn.RemoteAddr().String()
+	_ = conn.SetDeadline(time.Now().Add(httpRequestWait)) // best-effort request deadline
+	req, err := http.ReadRequest(bufio.NewReader(io.LimitReader(conn, httpHeaderMax)))
+	if err != nil {
+		slog.Info("telnet port: bad web request", "remote", remote, "error", err)
+		return
+	}
+	status, body, ctype := http.StatusNotFound, []byte("not found\n"), "text/plain; charset=utf-8"
+	for _, f := range files {
+		if req.URL.Path != f.Path {
+			continue
+		}
+		if data, err := readFileMax(f.File, httpFileMax); err == nil {
+			status, body, ctype = http.StatusOK, data, f.ContentType
+		}
+		break
+	}
+	slog.Info("telnet port: web download", "remote", remote, "method", req.Method, "path", req.URL.Path, "status", status, "bytes", len(body))
+	head := fmt.Sprintf("HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n",
+		status, http.StatusText(status), ctype, len(body))
+	if req.Method == http.MethodHead {
+		body = nil
+	}
+	_, _ = conn.Write(append([]byte(head), body...)) // best-effort reply
+}
+
+func readFileMax(path string, max int64) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = f.Close() }()
+	data, err := io.ReadAll(io.LimitReader(f, max+1))
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(data)) > max {
+		return nil, fmt.Errorf("%s is too large", path)
+	}
+	return data, nil
+}

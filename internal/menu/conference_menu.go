@@ -1,0 +1,552 @@
+package menu
+
+import (
+	"bytes"
+	"errors"
+	"fmt"
+	"io"
+	"log/slog"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
+	"github.com/ViSiON-3/vision-3-bbs/internal/conference"
+	"github.com/ViSiON-3/vision-3-bbs/internal/message"
+	"github.com/ViSiON-3/vision-3-bbs/internal/terminalio"
+	"github.com/ViSiON-3/vision-3-bbs/internal/user"
+	"github.com/gliderlabs/ssh"
+	"golang.org/x/term"
+)
+
+// runChangeMsgConference lists accessible conferences and lets the user select one.
+// On selection, updates the user's current conference and sets the first accessible area.
+func runChangeMsgConference(c *cmdCtx, args string) (*user.User, string, error) {
+	e := c.e
+	s := c.s
+	terminal := c.terminal
+	userManager := c.userManager
+	currentUser := c.currentUser
+	nodeNumber := c.nodeNumber
+	sessionStartTime := c.sessionStartTime
+	outputMode := c.outputMode
+
+	slog.Debug("running CHANGEMSGCONF", "node", nodeNumber)
+
+	if currentUser == nil {
+		e.writeString(terminal, outputMode, e.Strings().ConfLoginRequired)
+		uiPause(1 * time.Second)
+		return nil, "", nil
+	}
+
+	if e.ConferenceMgr == nil {
+		e.writeString(terminal, outputMode, e.Strings().ConfNoConferences)
+		uiPause(1 * time.Second)
+		return currentUser, "", nil
+	}
+
+	// Display initial conference list
+	displayedConfs, err := displayConferenceList(e, s, terminal, currentUser, outputMode, nodeNumber, sessionStartTime)
+	if err != nil {
+		return currentUser, "", err
+	}
+
+	// Prompt for selection
+	prompt := e.Strings().ConfPrompt
+	if prompt == "" {
+		prompt = "\r\n|03Select Conference |05[|13#|05/|13Tag|08, |13?|05=|13List|08, |13Q|05=|13Quit|05] : |11"
+	}
+	curUpClear := "\x1b[A\r\x1b[2K" // move up one line, then clear it
+
+	// Show initial prompt
+	e.writeString(terminal, outputMode, prompt)
+
+	for {
+		inputLine, err := readLineFromSessionIH(s, terminal)
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				return nil, "LOGOFF", io.EOF
+			}
+			return currentUser, "", err
+		}
+
+		inputClean := strings.TrimSpace(inputLine)
+		upperInput := strings.ToUpper(inputClean)
+
+		if upperInput == "Q" {
+			return currentUser, "", nil
+		}
+		if upperInput == "" {
+			e.writeString(terminal, outputMode, prompt)
+			continue
+		}
+
+		// ? = redisplay list and reprompt
+		if upperInput == "?" {
+			displayedConfs, err = displayConferenceList(e, s, terminal, currentUser, outputMode, nodeNumber, sessionStartTime)
+			if err != nil {
+				return currentUser, "", err
+			}
+			e.writeString(terminal, outputMode, prompt)
+			continue
+		}
+
+		// Try to match by list number (1-based) then by tag
+		var confID int
+		var matched bool
+
+		if num, parseErr := strconv.Atoi(inputClean); parseErr == nil {
+			if num >= 1 && num <= len(displayedConfs) {
+				confID = displayedConfs[num-1].ID
+				matched = true
+			}
+		}
+
+		if !matched {
+			if conf, found := e.ConferenceMgr.GetByTag(upperInput); found {
+				if checkACS(conf.ACS, currentUser, s, terminal, sessionStartTime) {
+					confID = conf.ID
+					matched = true
+				}
+			}
+		}
+
+		if !matched {
+			// Move up to overwrite prompt+input line, show error, then restore prompt
+			terminalio.WriteProcessedBytes(terminal, []byte(curUpClear), outputMode)
+			e.writeStringf(terminal, outputMode, e.Strings().ConfNotFound, inputClean)
+			uiPause(1 * time.Second)
+			terminalio.WriteProcessedBytes(terminal, []byte("\r\x1b[2K"), outputMode)
+			e.writeString(terminal, outputMode, prompt)
+			continue
+		}
+
+		// Join the conference for both messages and files (#304), persisting it
+		// and reverting on a save failure. The text-mode path must share this
+		// behavior with the lightbar path or the two menus can desync.
+		if !e.commitConferenceJoin(s, terminal, userManager, currentUser, confID, sessionStartTime) {
+			terminalio.WriteProcessedBytes(terminal, ansi.ReplacePipeCodes([]byte("\r\n|12Could not save the conference change.|07\r\n")), outputMode)
+			uiPause(1 * time.Second)
+			return currentUser, "", nil
+		}
+
+		// Display confirmation
+		conf, _ := e.ConferenceMgr.GetByID(confID)
+		joinedMsg := e.Strings().JoinedMsgConf
+		if joinedMsg == "" {
+			joinedMsg = "\r\n|07(|15^CN|07) |15Conference Joined!|07\r\n"
+		}
+		e.writeStringSubst(terminal, outputMode, joinedMsg, "^CN", conf.Name, "^CT", conf.Tag)
+		uiPause(1 * time.Second)
+
+		slog.Info("user changed conference",
+			"node", nodeNumber, "handle", currentUser.Handle, "id", confID, "tag", conf.Tag, "area", currentUser.CurrentMessageAreaTag)
+
+		return currentUser, "", nil
+	}
+}
+
+// runNextMsgArea moves to the next accessible message area within the current conference.
+func runNextMsgArea(c *cmdCtx, args string) (*user.User, string, error) {
+	e := c.e
+	s := c.s
+	terminal := c.terminal
+	userManager := c.userManager
+	currentUser := c.currentUser
+	nodeNumber := c.nodeNumber
+	sessionStartTime := c.sessionStartTime
+	outputMode := c.outputMode
+
+	return navigateMsgArea(e, s, terminal, userManager, currentUser, nodeNumber, sessionStartTime, outputMode, true)
+}
+
+// runPrevMsgArea moves to the previous accessible message area within the current conference.
+func runPrevMsgArea(c *cmdCtx, args string) (*user.User, string, error) {
+	e := c.e
+	s := c.s
+	terminal := c.terminal
+	userManager := c.userManager
+	currentUser := c.currentUser
+	nodeNumber := c.nodeNumber
+	sessionStartTime := c.sessionStartTime
+	outputMode := c.outputMode
+
+	return navigateMsgArea(e, s, terminal, userManager, currentUser, nodeNumber, sessionStartTime, outputMode, false)
+}
+
+// navigateMsgArea handles forward/backward area navigation within the current conference.
+func navigateMsgArea(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, userManager *user.UserMgr, currentUser *user.User, nodeNumber int, sessionStartTime time.Time, outputMode ansi.OutputMode, forward bool) (*user.User, string, error) {
+	direction := "NEXTMSGAREA"
+	if !forward {
+		direction = "PREVMSGAREA"
+	}
+	slog.Debug("running menu command", "node", nodeNumber, "command", direction)
+
+	if currentUser == nil {
+		e.writeString(terminal, outputMode, e.Strings().ConfNavLoginRequired)
+		uiPause(1 * time.Second)
+		return nil, "", nil
+	}
+
+	// Get accessible areas in current conference
+	accessibleAreas := getAccessibleAreasInConference(e, s, terminal, currentUser, currentUser.CurrentMsgConferenceID, sessionStartTime)
+
+	if len(accessibleAreas) == 0 {
+		e.writeString(terminal, outputMode, e.Strings().ConfNoAccessibleAreas)
+		uiPause(1 * time.Second)
+		return currentUser, "", nil
+	}
+
+	// Find current position
+	currentIdx := -1
+	for i, area := range accessibleAreas {
+		if area.ID == currentUser.CurrentMessageAreaID {
+			currentIdx = i
+			break
+		}
+	}
+
+	// Calculate new index with wrapping
+	var newIdx int
+	if currentIdx == -1 {
+		newIdx = 0
+	} else if forward {
+		newIdx = (currentIdx + 1) % len(accessibleAreas)
+	} else {
+		newIdx = (currentIdx - 1 + len(accessibleAreas)) % len(accessibleAreas)
+	}
+
+	newArea := accessibleAreas[newIdx]
+	currentUser.CurrentMessageAreaID = newArea.ID
+	currentUser.CurrentMessageAreaTag = newArea.Tag
+
+	if err := userManager.UpdateUser(currentUser); err != nil {
+		slog.Error("failed to save user after area change", "node", nodeNumber, "error", err)
+	}
+
+	e.writeStringf(terminal, outputMode, e.Strings().ConfCurrentAreaFormat, newArea.Name, newArea.Tag)
+
+	slog.Info("user navigated to area", "node", nodeNumber, "handle", currentUser.Handle, "id", newArea.ID, "tag", newArea.Tag)
+
+	return currentUser, "", nil
+}
+
+// displayConferenceList renders the conference list using templates.
+func displayConferenceList(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, currentUser *user.User, outputMode ansi.OutputMode, nodeNumber int, sessionStartTime time.Time) ([]*conference.Conference, error) {
+
+	topBytes, errTop := readTemplateFile(e.templateFile("MSGCONF.TOP"))
+	midBytes, errMid := readTemplateFile(e.templateFile("MSGCONF.MID"))
+	botBytes, errBot := readTemplateFile(e.templateFile("MSGCONF.BOT"))
+
+	if errTop != nil || errMid != nil || errBot != nil {
+		slog.Error("failed to load MSGCONF templates", "node", nodeNumber, "topError", errTop, "midError", errMid, "botError", errBot)
+		e.writeString(terminal, outputMode, e.Strings().ConfTemplateError)
+		return nil, fmt.Errorf("failed loading MSGCONF templates")
+	}
+
+	// Substitute current conference name in TOP template
+	topStr := string(topBytes)
+	confName := "None"
+	if currentUser != nil {
+		if conf, found := e.ConferenceMgr.GetByID(currentUser.CurrentMsgConferenceID); found {
+			confName = conf.Name
+		}
+	}
+	topStr = strings.ReplaceAll(topStr, "^CN", confName)
+	processedTop := ansi.ReplacePipeCodes([]byte(topStr))
+	processedMid := string(ansi.ReplacePipeCodes(midBytes))
+	processedBot := ansi.ReplacePipeCodes(botBytes)
+
+	conferences := e.ConferenceMgr.ListConferences()
+
+	var buf bytes.Buffer
+	buf.Write(processedTop)
+
+	var displayedConfs []*conference.Conference
+	for _, conf := range conferences {
+		if !checkACS(conf.ACS, currentUser, s, terminal, sessionStartTime) {
+			continue
+		}
+		displayedConfs = append(displayedConfs, conf)
+		line := processedMid
+		line = strings.ReplaceAll(line, "^CI", padRight(strconv.Itoa(len(displayedConfs)), 3))
+		line = strings.ReplaceAll(line, "^CN", padRight(truncateStr(conf.Name, 20), 20))
+		line = strings.ReplaceAll(line, "^CD", truncateStr(conf.Description, 53))
+		buf.WriteString(line)
+	}
+
+	terminalio.WriteProcessedBytes(terminal, []byte(ansi.ClearScreen()), outputMode)
+	if len(displayedConfs) == 0 {
+		// Written on its own, between the templates, so it can be a hook.
+		terminalio.WriteProcessedBytes(terminal, buf.Bytes(), outputMode)
+		buf.Reset()
+		e.writeString(terminal, outputMode, e.Strings().ConfNoAccessibleConferences)
+	}
+
+	buf.Write(processedBot)
+	return displayedConfs, terminalio.WriteProcessedBytes(terminal, buf.Bytes(), outputMode)
+}
+
+// displayMessageAreaListFiltered is like displayMessageAreaList but filters to a single conference.
+// If filterConfID is -1, all conferences are shown (same as unfiltered behavior).
+func displayMessageAreaListFiltered(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, currentUser *user.User, outputMode ansi.OutputMode, nodeNumber int, sessionStartTime time.Time, filterConfID int) ([]*message.MessageArea, error) {
+	slog.Debug("displaying message area list (filtered)", "node", nodeNumber, "confID", filterConfID)
+
+	topTemplateBytes, errTop := readTemplateFile(e.templateFile("MSGAREA.TOP"))
+	midTemplateBytes, errMid := readTemplateFile(e.templateFile("MSGAREA.MID"))
+	botTemplateBytes, errBot := readTemplateFile(e.templateFile("MSGAREA.BOT"))
+
+	if errTop != nil || errMid != nil || errBot != nil {
+		slog.Error("failed to load MSGAREA template files", "node", nodeNumber, "topError", errTop, "midError", errMid, "botError", errBot)
+		e.writeString(terminal, outputMode, e.Strings().ConfAreaTemplateError)
+		uiPause(1 * time.Second)
+		return nil, fmt.Errorf("failed loading MSGAREA templates")
+	}
+
+	confHdrBytes, errConf := readTemplateFile(e.templateFile("MSGCONF.HDR"))
+	confHdrTemplate := ""
+	if errConf == nil {
+		confHdrTemplate = string(ansi.ReplacePipeCodes(confHdrBytes))
+	}
+
+	// Substitute conference name in TOP template
+	topStr := string(injectAreaColumnHeader(topTemplateBytes))
+	confName := "All"
+	if filterConfID >= 0 && e.ConferenceMgr != nil {
+		if conf, found := e.ConferenceMgr.GetByID(filterConfID); found {
+			confName = conf.Name
+		}
+	}
+	topStr = strings.ReplaceAll(topStr, "^CN", confName)
+	withTokens := e.applyCommonTemplateTokens([]byte(topStr), currentUser, nodeNumber)
+	processedTopTemplate := ansi.ReplacePipeCodes(withTokens)
+	processedMidTemplate := string(ansi.ReplacePipeCodes(midTemplateBytes))
+	processedBotTemplate := ansi.ReplacePipeCodes(botTemplateBytes)
+
+	areas := e.MessageMgr.ListAreas()
+
+	// Build conference groups, applying conference filter
+	groups := make(map[int][]*message.MessageArea)
+	confIDs := make(map[int]bool)
+	for _, area := range areas {
+		if filterConfID >= 0 && area.ConferenceID != filterConfID {
+			continue
+		}
+		if !checkACS(area.ACSRead, currentUser, s, terminal, sessionStartTime) {
+			continue
+		}
+		groups[area.ConferenceID] = append(groups[area.ConferenceID], area)
+		confIDs[area.ConferenceID] = true
+	}
+
+	var sortedConfIDs []int
+	if e.ConferenceMgr != nil {
+		sortedConfIDs = e.ConferenceMgr.GetSortedConferenceIDs(confIDs)
+	} else {
+		for cid := range confIDs {
+			sortedConfIDs = append(sortedConfIDs, cid)
+		}
+		sort.Ints(sortedConfIDs)
+	}
+
+	var outputBuffer bytes.Buffer
+	outputBuffer.Write(processedTopTemplate)
+
+	var displayedAreas []*message.MessageArea
+	for _, cid := range sortedConfIDs {
+		areasInConf := groups[cid]
+		if len(areasInConf) == 0 {
+			continue
+		}
+
+		if cid != 0 && e.ConferenceMgr != nil {
+			conf, found := e.ConferenceMgr.GetByID(cid)
+			if found && !checkACS(conf.ACS, currentUser, s, terminal, sessionStartTime) {
+				continue
+			}
+			// Only show conference header when not filtering to a single conference
+			if found && confHdrTemplate != "" && filterConfID < 0 {
+				hdr := confHdrTemplate
+				hdr = strings.ReplaceAll(hdr, "^CN", conf.Name)
+				hdr = strings.ReplaceAll(hdr, "^CT", conf.Tag)
+				hdr = strings.ReplaceAll(hdr, "^CD", conf.Description)
+				hdr = strings.ReplaceAll(hdr, "^CI", strconv.Itoa(conf.Position))
+				outputBuffer.WriteString(hdr)
+			}
+		}
+
+		areaCounts := collectAreaCounts(e, areasInConf, currentUser, nodeNumber)
+		for _, area := range areasInConf {
+			displayedAreas = append(displayedAreas, area)
+			gutter := padRight(strconv.Itoa(len(displayedAreas)), areaGutterWidth)
+			outputBuffer.WriteString(renderAreaRow(processedMidTemplate, e, area, areaCounts[area.ID], gutter))
+		}
+	}
+
+	terminalio.WriteProcessedBytes(terminal, []byte(ansi.ClearScreen()), outputMode)
+	if len(displayedAreas) == 0 {
+		// Written on its own, between the templates, so it can be a hook.
+		terminalio.WriteProcessedBytes(terminal, outputBuffer.Bytes(), outputMode)
+		outputBuffer.Reset()
+		e.writeString(terminal, outputMode, e.Strings().ConfNoAccessibleMsgAreas)
+	}
+
+	outputBuffer.Write(processedBotTemplate)
+	return displayedAreas, terminalio.WriteProcessedBytes(terminal, outputBuffer.Bytes(), outputMode)
+}
+
+// padRight pads s with spaces to width columns. If s is already wider, it is
+// returned as-is. Counted in runes, not bytes: callers pass area, conference
+// and network names that can hold multi-byte characters, and byte padding
+// would leave the column short.
+func padRight(s string, width int) string {
+	return ansi.PadRight(s, width)
+}
+
+// truncateStr clamps s to maxLen columns, appending ".." when it cuts.
+// Measured and cut in runes so a multi-byte name is never split mid-sequence:
+// several callers render text fetched from the remote V3Net registry.
+func truncateStr(s string, maxLen int) string {
+	return ansi.TruncateRunes(s, maxLen, "..")
+}
+
+// findFirstAccessibleAreaInConference returns the first area the user can read in the given conference.
+func findFirstAccessibleAreaInConference(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, currentUser *user.User, conferenceID int, sessionStartTime time.Time) *message.MessageArea {
+	areas := getAccessibleAreasInConference(e, s, terminal, currentUser, conferenceID, sessionStartTime)
+	if len(areas) > 0 {
+		return areas[0]
+	}
+	return nil
+}
+
+// runNextMsgConf moves to the next accessible message conference.
+func runNextMsgConf(c *cmdCtx, args string) (*user.User, string, error) {
+	e := c.e
+	s := c.s
+	terminal := c.terminal
+	userManager := c.userManager
+	currentUser := c.currentUser
+	nodeNumber := c.nodeNumber
+	sessionStartTime := c.sessionStartTime
+	outputMode := c.outputMode
+
+	return navigateMsgConf(e, s, terminal, userManager, currentUser, nodeNumber, sessionStartTime, outputMode, true)
+}
+
+// runPrevMsgConf moves to the previous accessible message conference.
+func runPrevMsgConf(c *cmdCtx, args string) (*user.User, string, error) {
+	e := c.e
+	s := c.s
+	terminal := c.terminal
+	userManager := c.userManager
+	currentUser := c.currentUser
+	nodeNumber := c.nodeNumber
+	sessionStartTime := c.sessionStartTime
+	outputMode := c.outputMode
+
+	return navigateMsgConf(e, s, terminal, userManager, currentUser, nodeNumber, sessionStartTime, outputMode, false)
+}
+
+// navigateMsgConf handles forward/backward conference navigation.
+func navigateMsgConf(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, userManager *user.UserMgr, currentUser *user.User, nodeNumber int, sessionStartTime time.Time, outputMode ansi.OutputMode, forward bool) (*user.User, string, error) {
+	direction := "NEXTMSGCONF"
+	if !forward {
+		direction = "PREVMSGCONF"
+	}
+	slog.Debug("running menu command", "node", nodeNumber, "command", direction)
+
+	if currentUser == nil {
+		e.writeString(terminal, outputMode, e.Strings().ConfNavLoginRequired)
+		uiPause(1 * time.Second)
+		return nil, "", nil
+	}
+
+	if e.ConferenceMgr == nil {
+		e.writeString(terminal, outputMode, e.Strings().ConfNoConferences)
+		uiPause(1 * time.Second)
+		return currentUser, "", nil
+	}
+
+	// Get accessible conferences
+	accessibleConfs := getAccessibleConferences(e, s, terminal, currentUser, sessionStartTime)
+
+	if len(accessibleConfs) == 0 {
+		msg := e.Strings().ConfNoAccessibleConfs
+		if msg == "" {
+			msg = "\r\n|12No accessible conferences.|07\r\n"
+		}
+		e.writeString(terminal, outputMode, msg)
+		uiPause(1 * time.Second)
+		return currentUser, "", nil
+	}
+
+	// Find current position
+	currentIdx := -1
+	for i, conf := range accessibleConfs {
+		if conf.ID == currentUser.CurrentMsgConferenceID {
+			currentIdx = i
+			break
+		}
+	}
+
+	// Calculate new index with wrapping
+	var newIdx int
+	if currentIdx == -1 {
+		newIdx = 0
+	} else if forward {
+		newIdx = (currentIdx + 1) % len(accessibleConfs)
+	} else {
+		newIdx = (currentIdx - 1 + len(accessibleConfs)) % len(accessibleConfs)
+	}
+
+	newConf := accessibleConfs[newIdx]
+	// Join for both messages and files (#304), reverting on a save failure.
+	if !e.commitConferenceJoin(s, terminal, userManager, currentUser, newConf.ID, sessionStartTime) {
+		terminalio.WriteProcessedBytes(terminal, ansi.ReplacePipeCodes([]byte("\r\n|12Could not save the conference change.|07\r\n")), outputMode)
+		uiPause(1 * time.Second)
+		return currentUser, "", nil
+	}
+
+	msg := e.Strings().ConfCurrentConfFormat
+	if msg == "" {
+		msg = "\r\n|07(|15%s|07) [|14%s|07]\r\n"
+	}
+	e.writeStringf(terminal, outputMode, msg, newConf.Name, newConf.Tag)
+
+	slog.Info("user navigated to conference", "node", nodeNumber, "handle", currentUser.Handle, "id", newConf.ID, "tag", newConf.Tag)
+
+	return currentUser, "", nil
+}
+
+// getAccessibleConferences returns all conferences the user can access, sorted by Position.
+func getAccessibleConferences(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, currentUser *user.User, sessionStartTime time.Time) []*conference.Conference {
+	allConfs := e.ConferenceMgr.ListConferences()
+	var result []*conference.Conference
+	for _, conf := range allConfs {
+		if !checkACS(conf.ACS, currentUser, s, terminal, sessionStartTime) {
+			continue
+		}
+		result = append(result, conf)
+	}
+	return result
+}
+
+// getAccessibleAreasInConference returns all areas in a conference the user can read, sorted by Position.
+func getAccessibleAreasInConference(e *MenuExecutor, s ssh.Session, terminal *term.Terminal, currentUser *user.User, conferenceID int, sessionStartTime time.Time) []*message.MessageArea {
+	allAreas := e.MessageMgr.ListAreas()
+	var result []*message.MessageArea
+	for _, area := range allAreas {
+		if area.ConferenceID != conferenceID {
+			continue
+		}
+		if !checkACS(area.ACSRead, currentUser, s, terminal, sessionStartTime) {
+			continue
+		}
+		result = append(result, area)
+	}
+	sort.Slice(result, func(i, j int) bool {
+		return result[i].Position < result[j].Position
+	})
+	return result
+}

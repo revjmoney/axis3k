@@ -1,0 +1,25 @@
+# ANSI art and template files should be treated as binary
+*.ANS binary
+*.MID binary
+*.TOP binary
+*.BOT binary
+menus/v3/templates/* binary
+menus/v3/ansi/* binary
+
+# Golden files are captured terminal screens compared byte for byte. Every row
+# is padded to the full width, so trailing whitespace is content rather than a
+# mistake; and the line endings are content too, so they must survive a
+# checkout on Windows unconverted. Without -text, a runner with autocrlf turns
+# every LF into CRLF and the comparisons fail on Windows alone.
+*.golden -text -whitespace
+
+# AXiS/3K themes: keep every byte as built (art and templates use CR LF on purpose)
+menus/axis3k/** binary
+menus/cathedral/** binary
+menus/crt/** binary
+menus/haunted/** binary
+menus/sea/** binary
+menus/skulls/** binary
+menus/wasteland/** binary
+menus/vision-gate/** binary
+menus/outpost/** binary

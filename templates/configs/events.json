@@ -1,0 +1,206 @@
+{
+  "_comment": "Event Scheduler Configuration - IMPORTANT: Update command paths and arguments for your system. {BBS_ROOT} will be replaced with the BBS installation directory at runtime. The top-level enabled flag is deprecated and ignored; enable/disable individual events instead.",
+  "enabled": true,
+  "max_concurrent_events": 3,
+  "events": [
+    {
+      "id": "example_every_minute",
+      "name": "Example: Every Minute",
+      "schedule": "* * * * *",
+      "comment": "Runs every minute. Cron format: minute hour day month weekday",
+      "command": "/bin/date",
+      "args": ["+Event executed at %Y-%m-%d %H:%M:%S"],
+      "working_directory": "/tmp",
+      "timeout_seconds": 60,
+      "enabled": false
+    },
+    {
+      "id": "example_hourly",
+      "name": "Example: Hourly Task",
+      "schedule": "@hourly",
+      "comment": "Special schedule: @hourly, @daily, @weekly, @monthly, @yearly",
+      "command": "/bin/echo",
+      "args": ["Hourly task executed at {DATETIME}"],
+      "working_directory": "/tmp",
+      "timeout_seconds": 60,
+      "enabled": false
+    },
+    {
+      "id": "example_daily_maintenance",
+      "name": "Example: Daily Maintenance at 3am",
+      "schedule": "0 3 * * *",
+      "comment": "Runs at 3:00 AM every day. Format: 0 3 * * * (minute=0, hour=3)",
+      "command": "/bin/echo",
+      "args": ["Daily maintenance running"],
+      "working_directory": "/tmp",
+      "timeout_seconds": 3600,
+      "enabled": false
+    },
+    {
+      "id": "echomail_poll_hub",
+      "name": "Poll Hub (21:4/100)",
+      "schedule": "*/15 * * * *",
+      "comment": "Poll your upstream hub for new echomail every 15 minutes. Change the node address and config path to match your setup.",
+      "command": "{BBS_ROOT}/bin/binkd",
+      "args": [
+        "-p",
+        "-P",
+        "21:4/100@fsxnet",
+        "{BBS_ROOT}/data/ftn/binkd.conf"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 300,
+      "enabled": false
+    },
+    {
+      "id": "echomail_toss",
+      "name": "Toss Echomail",
+      "schedule": "1,16,31,46 * * * *",
+      "comment": "Toss inbound FTN bundles and .PKT files into JAM message bases. Runs 1 minute after each poll to allow transfers to complete.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "toss",
+        "--config",
+        "{BBS_ROOT}/configs",
+        "--data",
+        "{BBS_ROOT}/data"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 600,
+      "enabled": false
+    },
+    {
+      "id": "echomail_scan",
+      "name": "Scan Echomail",
+      "schedule": "*/5 * * * *",
+      "comment": "Scan JAM bases for new outgoing echomail and create outbound .PKT files. Uses a persistent high-water mark so only new messages are exported each run.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "scan",
+        "--config",
+        "{BBS_ROOT}/configs",
+        "--data",
+        "{BBS_ROOT}/data"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 300,
+      "enabled": false
+    },
+    {
+      "id": "echomail_pack",
+      "name": "Pack Echomail Bundles",
+      "schedule": "2,7,12,17,22,27,32,37,42,47,52,57 * * * *",
+      "comment": "Pack outbound .PKT files into ZIP bundles for binkd to transmit. Runs 2 minutes after each scan to ensure packets are ready.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "ftn-pack",
+        "--config",
+        "{BBS_ROOT}/configs",
+        "--data",
+        "{BBS_ROOT}/data"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 300,
+      "enabled": false
+    },
+    {
+      "id": "example_with_placeholders",
+      "name": "Example: Using Placeholders",
+      "schedule": "0 * * * *",
+      "comment": "Demonstrates placeholder usage: {TIMESTAMP}, {EVENT_ID}, {EVENT_NAME}, {BBS_ROOT}, {DATE}, {TIME}, {DATETIME}",
+      "command": "/bin/echo",
+      "args": [
+        "Event {EVENT_ID} ({EVENT_NAME}) ran at {DATETIME} - Unix timestamp: {TIMESTAMP}"
+      ],
+      "working_directory": "/tmp",
+      "timeout_seconds": 30,
+      "enabled": false
+    },
+    {
+      "id": "example_backup_with_placeholders",
+      "name": "Example: Backup with Date Placeholders",
+      "schedule": "0 2 * * *",
+      "comment": "Daily backup at 2 AM using placeholders for dated filenames",
+      "command": "/usr/bin/tar",
+      "args": [
+        "-czf",
+        "/backups/bbs-{DATE}.tar.gz",
+        "{BBS_ROOT}/data",
+        "--exclude=*.log"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 7200,
+      "enabled": false
+    },
+    {
+      "id": "example_shell_script",
+      "name": "Example: Run Shell Script with Multiple Commands",
+      "schedule": "0 4 * * *",
+      "comment": "Run a complex shell script at 4 AM using /bin/sh -c",
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "cd {BBS_ROOT} && ./cleanup.sh && ./optimize.sh && echo 'Maintenance complete at {DATETIME}' >> logs/maintenance.log"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 1800,
+      "enabled": false
+    },
+    {
+      "id": "example_purge_deleted_users",
+      "name": "Example: Nightly Deleted User Purge",
+      "schedule": "0 3 * * *",
+      "comment": "Permanently remove soft-deleted user accounts that have exceeded deletedUserRetentionDays (set in config.json, default 30 days). Runs at 3:00 AM. Safe to run daily — accounts not yet past the retention period are left untouched.",
+      "command": "{BBS_ROOT}/helper",
+      "args": ["users", "purge"],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 60,
+      "enabled": false
+    },
+    {
+      "id": "example_nightly_msgbase_fix",
+      "name": "Example: Nightly Message Base Integrity Check",
+      "schedule": "3 2 * * *",
+      "comment": "Check and repair JAM message base integrity across all areas at 2:03 AM, a minute no poll, toss, scan or pack event fires on. First of a 3-step nightly sequence: fix → purge → pack; purge and pack are chained after it, so enable all three.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "fix",
+        "--repair",
+        "--all"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 3600,
+      "enabled": false
+    },
+    {
+      "id": "example_nightly_msgbase_purge",
+      "name": "Example: Nightly Message Base Purge",
+      "schedule": "",
+      "run_after": "example_nightly_msgbase_fix",
+      "comment": "Purge messages exceeding per-area age/count limits (max_age, max_messages) configured in message_areas.json. Runs when the fix event finishes (run_after), before pack. No flags needed — limits are read from config.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "purge",
+        "--all"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 3600,
+      "enabled": false
+    },
+    {
+      "id": "example_nightly_msgbase_pack",
+      "name": "Example: Nightly Message Base Pack",
+      "schedule": "",
+      "run_after": "example_nightly_msgbase_purge",
+      "comment": "Defragment and compact all JAM message bases, reclaiming space from purged/deleted messages. Runs when the purge event finishes (run_after), last in the nightly sequence.",
+      "command": "{BBS_ROOT}/v3mail",
+      "args": [
+        "pack",
+        "--all"
+      ],
+      "working_directory": "{BBS_ROOT}",
+      "timeout_seconds": 3600,
+      "enabled": false
+    }
+  ]
+}

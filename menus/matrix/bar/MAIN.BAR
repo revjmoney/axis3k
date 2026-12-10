@@ -1,0 +1,18 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+5,10,47,2,M,UNUSED, (M) Messages Menu 
+5,11,47,2,T,UNUSED, (T) Transfer Menu 
+5,12,47,2,D,UNUSED, (D) Doors Menu    
+5,13,47,2,E,UNUSED, (E) Private Email 
+5,14,47,2,C,UNUSED, (C) SysOp Chat    
+5,15,47,2,O,UNUSED, (O) One-Liners    
+5,16,47,2,R,UNUSED, (R) Rumors        
+5,17,47,2,B,UNUSED, (B) BBS Listings  
+25,10,47,2,V,UNUSED, (V) Voting Booth  
+25,11,47,2,L,UNUSED, (L) User List     
+25,12,47,2,W,UNUSED, (W) Last Callers  
+25,13,47,2,S,UNUSED, (S) System Stats  
+25,14,47,2,Y,UNUSED, (Y) Your Stats    
+25,15,47,2,K,UNUSED, (K) Your Konfig   
+25,16,47,2,G,UNUSED, (G) Logoff        
+25,17,47,2,A,UNUSED, (A) About         
+5,18,47,2,Z,UNUSED, (Z) Adult (18+)   

@@ -1,0 +1,380 @@
+package main
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
+	"github.com/ViSiON-3/vision-3-bbs/internal/archiver"
+	"github.com/ViSiON-3/vision-3-bbs/internal/file"
+	"github.com/ViSiON-3/vision-3-bbs/internal/ziplab"
+	"github.com/google/uuid"
+)
+
+type importStats struct {
+	imported int
+	skipped  int
+	errors   int
+}
+
+func cmdFilesImport(args []string) {
+	fs := flag.NewFlagSet("files import", flag.ExitOnError)
+	dir := fs.String("dir", "", "Source directory containing files to import (required)")
+	areaTag := fs.String("area", "", "Target file area tag, e.g. GENERAL (required)")
+	uploader := fs.String("uploader", "Sysop", "Uploader handle")
+	dataDir := fs.String("data", "data", "Data directory")
+	configDir := fs.String("config", "configs", "Config directory")
+	moveFiles := fs.Bool("move", false, "Move files instead of copying")
+	dryRun := fs.Bool("dry-run", false, "Show what would be imported without making changes")
+	noDIZ := fs.Bool("no-diz", false, "Skip FILE_ID.DIZ extraction from archives")
+	preserveDates := fs.Bool("preserve-dates", false, "Use file modification time as upload date")
+	filesBBS := fs.Bool("files-bbs", false, "Take descriptions from a FILES.BBS list in --dir (FILE_ID.DIZ is used for files it does not describe)")
+
+	fs.Usage = func() {
+		fmt.Fprintf(os.Stderr, "Usage: helper files import [options]\n\n")
+		fmt.Fprintf(os.Stderr, "Bulk import files from a directory into a file area.\n\n")
+		fmt.Fprintf(os.Stderr, "Options:\n")
+		fs.PrintDefaults()
+		fmt.Fprintf(os.Stderr, "\nExamples:\n")
+		fmt.Fprintf(os.Stderr, "  helper files import --dir /mnt/cdrom/files --area GENERAL\n")
+		fmt.Fprintf(os.Stderr, "  helper files import --dir ~/staging --area UTILS --preserve-dates --dry-run\n")
+		fmt.Fprintf(os.Stderr, "  helper files import --dir /tmp/incoming --area UPLOADS --move --uploader Admin\n")
+	}
+	_ = fs.Parse(args) // ExitOnError: Parse exits the program on failure
+
+	if *dir == "" || *areaTag == "" {
+		fmt.Fprintf(os.Stderr, "Error: --dir and --area are required\n\n")
+		fs.Usage()
+		os.Exit(1)
+	}
+
+	srcInfo, err := os.Stat(*dir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %s: %v\n", *dir, err)
+		os.Exit(1)
+	}
+	if !srcInfo.IsDir() {
+		fmt.Fprintf(os.Stderr, "Error: %s is not a directory\n", *dir)
+		os.Exit(1)
+	}
+
+	areas, err := loadFileAreas(*configDir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error loading file areas: %v\n", err)
+		os.Exit(1)
+	}
+
+	area := findAreaByTag(areas, *areaTag)
+	if area == nil {
+		fmt.Fprintf(os.Stderr, "Error: file area %q not found\n", *areaTag)
+		fmt.Fprintf(os.Stderr, "\nAvailable areas:\n")
+		for _, a := range areas {
+			fmt.Fprintf(os.Stderr, "  %-12s %s\n", a.Tag, a.Name)
+		}
+		os.Exit(1)
+	}
+
+	areaDir := filepath.Join(*dataDir, "files", area.Path)
+	if err := os.MkdirAll(areaDir, 0755); err != nil {
+		fmt.Fprintf(os.Stderr, "Error creating area directory %s: %v\n", areaDir, err)
+		os.Exit(1)
+	}
+
+	existingRecords, err := file.ReadAreaMetadata(areaDir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error loading metadata for area %s: %v\n", area.Tag, err)
+		os.Exit(1)
+	}
+
+	existingNames := make(map[string]bool, len(existingRecords))
+	for _, r := range existingRecords {
+		existingNames[strings.ToUpper(r.Filename)] = true
+	}
+
+	entries, err := os.ReadDir(*dir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error reading source directory: %v\n", err)
+		os.Exit(1)
+	}
+
+	var candidates []os.DirEntry
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
+		name := entry.Name()
+		if shouldSkipFile(name) {
+			continue
+		}
+		candidates = append(candidates, entry)
+	}
+
+	if len(candidates) == 0 {
+		fmt.Println("No importable files found in source directory.")
+		return
+	}
+
+	arcCfg, err := archiver.LoadConfig(*configDir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Warning: failed to load archiver config from %s: %v (using defaults)\n", *configDir, err)
+	}
+
+	fmt.Printf("Import to: %s (%s)\n", area.Name, area.Tag)
+	fmt.Printf("Area path: %s\n", areaDir)
+	fmt.Printf("Source:    %s\n", *dir)
+	fmt.Printf("Uploader:  %s\n", *uploader)
+	fmt.Printf("Files:     %d candidates\n", len(candidates))
+	if *dryRun {
+		fmt.Println("Mode:      DRY RUN")
+	} else if *moveFiles {
+		fmt.Println("Mode:      MOVE")
+	} else {
+		fmt.Println("Mode:      COPY")
+	}
+	fmt.Println()
+
+	var listed map[string]string
+	if *filesBBS {
+		listed, err = readFilesBBS(*dir)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error reading FILES.BBS: %v\n", err)
+			os.Exit(1)
+		}
+		fmt.Printf("FILES.BBS: %d descriptions\n\n", len(listed))
+	}
+
+	stats := importStats{}
+	var newRecords []file.FileRecord
+
+	for _, entry := range candidates {
+		name := entry.Name()
+		srcPath := filepath.Join(*dir, name)
+
+		if existingNames[strings.ToUpper(name)] {
+			fmt.Printf("  SKIP  %-40s (duplicate)\n", name)
+			stats.skipped++
+			continue
+		}
+
+		info, err := entry.Info()
+		if err != nil {
+			fmt.Printf("  ERR   %-40s %v\n", name, err)
+			stats.errors++
+			continue
+		}
+
+		uploadTime := time.Now()
+		if *preserveDates {
+			uploadTime = info.ModTime()
+		}
+
+		description := listed[strings.ToUpper(name)]
+		if description == "" && !*noDIZ && arcCfg.IsSupported(name) {
+			diz, dizErr := ziplab.ExtractDIZFromArchive(srcPath, *configDir)
+			if dizErr != nil {
+				fmt.Printf("  WARN  %-40s DIZ extraction failed: %v\n", name, dizErr)
+			} else if diz != "" {
+				description = diz
+			}
+		}
+
+		if *dryRun {
+			dizNote := ""
+			if description != "" {
+				dizNote = fmt.Sprintf(" [DIZ: %s]", dizPreview(description, 50))
+			}
+			fmt.Printf("  ADD   %-40s %10s%s\n", name, formatSize(info.Size()), dizNote)
+			stats.imported++
+			continue
+		}
+
+		destPath := filepath.Join(areaDir, name)
+		if *moveFiles {
+			err = moveFile(srcPath, destPath)
+		} else {
+			err = copyFile(srcPath, destPath)
+		}
+		if err != nil {
+			fmt.Printf("  ERR   %-40s %v\n", name, err)
+			stats.errors++
+			continue
+		}
+
+		record := file.FileRecord{
+			ID:          uuid.New(),
+			AreaID:      area.ID,
+			Filename:    name,
+			Description: description,
+			Size:        info.Size(),
+			UploadedAt:  uploadTime,
+			UploadedBy:  *uploader,
+			// Imported by the sysop, so no caller owns it, whatever
+			// --uploader names.
+			UploadedByID: file.NoUploaderID,
+		}
+		newRecords = append(newRecords, record)
+		existingNames[strings.ToUpper(name)] = true
+
+		dizTag := ""
+		if description != "" {
+			dizTag = " +DIZ"
+		}
+		fmt.Printf("  OK    %-40s %10s%s\n", name, formatSize(info.Size()), dizTag)
+		stats.imported++
+	}
+
+	if !*dryRun && len(newRecords) > 0 {
+		// Appended to the list as it is on disk now, under its lock: the BBS
+		// or v3mail may have changed it since it was read above.
+		err := file.UpdateAreaMetadata(areaDir, func(records []file.FileRecord) ([]file.FileRecord, error) {
+			return append(records, newRecords...), nil
+		})
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "\nError saving metadata: %v\n", err)
+			os.Exit(1)
+		}
+	}
+
+	fmt.Printf("\nSummary: %d imported, %d skipped, %d errors\n", stats.imported, stats.skipped, stats.errors)
+	if *dryRun {
+		fmt.Println("(dry run — no files were modified)")
+	}
+}
+
+func shouldSkipFile(name string) bool {
+	lower := strings.ToLower(name)
+	if strings.HasPrefix(name, ".") || file.IsMetadataFile(name) {
+		return true
+	}
+	skipNames := []string{"files.bbs", "thumbs.db", ".ds_store", "desktop.ini"}
+	for _, skip := range skipNames {
+		if lower == skip {
+			return true
+		}
+	}
+	return false
+}
+
+func findAreaByTag(areas []file.FileArea, tag string) *file.FileArea {
+	upper := strings.ToUpper(tag)
+	for i := range areas {
+		if strings.ToUpper(areas[i].Tag) == upper {
+			return &areas[i]
+		}
+	}
+	return nil
+}
+
+func loadFileAreas(configDir string) ([]file.FileArea, error) {
+	path := filepath.Join(configDir, "file_areas.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("reading %s: %w", path, err)
+	}
+	var areas []file.FileArea
+	if err := json.Unmarshal(data, &areas); err != nil {
+		return nil, fmt.Errorf("parsing %s: %w", path, err)
+	}
+	return areas, nil
+}
+
+func copyFile(src, dst string) error {
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = in.Close() }() // read-only
+
+	out, err := os.Create(dst)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = out.Close() }() // error path cleanup; success path closes explicitly
+
+	if _, err := io.Copy(out, in); err != nil {
+		return err
+	}
+	return out.Close()
+}
+
+func moveFile(src, dst string) error {
+	if err := os.Rename(src, dst); err != nil {
+		if err := copyFile(src, dst); err != nil {
+			return err
+		}
+		return os.Remove(src)
+	}
+	return nil
+}
+
+func formatSize(bytes int64) string {
+	switch {
+	case bytes >= 1024*1024*1024:
+		return fmt.Sprintf("%.1f GB", float64(bytes)/(1024*1024*1024))
+	case bytes >= 1024*1024:
+		return fmt.Sprintf("%.1f MB", float64(bytes)/(1024*1024))
+	case bytes >= 1024:
+		return fmt.Sprintf("%.1f KB", float64(bytes)/1024)
+	default:
+		return fmt.Sprintf("%d B", bytes)
+	}
+}
+
+// dizPreview returns the first line of a FILE_ID.DIZ description for dry-run
+// output, cut to maxRunes characters with a trailing "..." when it is longer.
+// The cut counts runes, so a multi-byte character is never split.
+func dizPreview(desc string, maxRunes int) string {
+	firstLine := strings.SplitN(desc, "\n", 2)[0]
+	return ansi.TruncateRunes(firstLine, maxRunes, "...")
+}
+
+// readFilesBBS reads the FILES.BBS list in dir (any letter case) into
+// descriptions keyed by upper-case file name. A line is "NAME description";
+// a line that starts with a space, tab, '|' or '+' continues the previous
+// file's description. A missing list gives no descriptions.
+func readFilesBBS(dir string) (map[string]string, error) {
+	out := map[string]string{}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	path := ""
+	for _, e := range entries {
+		if !e.IsDir() && strings.EqualFold(e.Name(), "files.bbs") {
+			path = filepath.Join(dir, e.Name())
+			break
+		}
+	}
+	if path == "" {
+		return out, nil
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	last := ""
+	for _, line := range strings.Split(string(b), "\n") {
+		line = strings.TrimRight(line, "\r \t")
+		if line == "" {
+			continue
+		}
+		if c := line[0]; c == ' ' || c == '\t' || c == '|' || c == '+' {
+			if last != "" {
+				if more := strings.TrimSpace(strings.TrimLeft(line, " \t|+")); more != "" {
+					out[last] = strings.TrimSpace(out[last] + "\n" + more)
+				}
+			}
+			continue
+		}
+		name, desc, _ := strings.Cut(line, " ")
+		last = strings.ToUpper(name)
+		out[last] = strings.TrimSpace(desc)
+	}
+	return out, nil
+}
