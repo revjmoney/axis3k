@@ -14,35 +14,46 @@ NC='\033[0m' # No Color
 # Track if any prerequisites are missing
 MISSING_PREREQS=0
 
+# A release bundle ships the programs prebuilt and has no source (cmd/):
+# then Go and Git are not needed and nothing is compiled.
+BUNDLE=0
+if [ ! -d cmd ] && [ -x vision3 ]; then
+    BUNDLE=1
+fi
+
 echo "Checking prerequisites..."
 echo
 
-# Check for Go
-if command -v go &> /dev/null; then
-    GO_VERSION=$(go version | awk '{print $3}' | sed 's/go//')
-    REQUIRED_VERSION="1.27.4"
+if [ "$BUNDLE" = 1 ]; then
+    echo -e "${GREEN}✓${NC} Release bundle: programs are prebuilt (Go and Git not needed)"
+else
+    # Check for Go
+    if command -v go &> /dev/null; then
+        GO_VERSION=$(go version | awk '{print $3}' | sed 's/go//')
+        REQUIRED_VERSION="1.27.4"
     
-    # Simple version comparison (works for most cases)
-    if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$GO_VERSION" | sort -V | head -n1)" = "$REQUIRED_VERSION" ]; then
-        echo -e "${GREEN}✓${NC} Go $GO_VERSION (required: $REQUIRED_VERSION or higher)"
+        # Simple version comparison (works for most cases)
+        if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$GO_VERSION" | sort -V | head -n1)" = "$REQUIRED_VERSION" ]; then
+            echo -e "${GREEN}✓${NC} Go $GO_VERSION (required: $REQUIRED_VERSION or higher)"
+        else
+            echo -e "${RED}✗${NC} Go $GO_VERSION found, but version $REQUIRED_VERSION or higher is required"
+            MISSING_PREREQS=1
+        fi
     else
-        echo -e "${RED}✗${NC} Go $GO_VERSION found, but version $REQUIRED_VERSION or higher is required"
+        echo -e "${RED}✗${NC} Go is not installed"
+        echo "  Install from: https://golang.org/dl/"
         MISSING_PREREQS=1
     fi
-else
-    echo -e "${RED}✗${NC} Go is not installed"
-    echo "  Install from: https://golang.org/dl/"
-    MISSING_PREREQS=1
-fi
 
-# Check for Git
-if command -v git &> /dev/null; then
-    GIT_VERSION=$(git --version | awk '{print $3}')
-    echo -e "${GREEN}✓${NC} Git $GIT_VERSION"
-else
-    echo -e "${RED}✗${NC} Git is not installed"
-    echo "  Install: sudo apt install git (Debian/Ubuntu) or brew install git (macOS)"
-    MISSING_PREREQS=1
+    # Check for Git
+    if command -v git &> /dev/null; then
+        GIT_VERSION=$(git --version | awk '{print $3}')
+        echo -e "${GREEN}✓${NC} Git $GIT_VERSION"
+    else
+        echo -e "${RED}✗${NC} Git is not installed"
+        echo "  Install: sudo apt install git (Debian/Ubuntu) or brew install git (macOS)"
+        MISSING_PREREQS=1
+    fi
 fi
 
 # Check for ssh-keygen
@@ -75,7 +86,7 @@ if [ -x "bin/sexyz" ]; then
 else
     echo -e "${YELLOW}!${NC} sexyz not found at bin/sexyz (required for file transfers)"
     echo "  Download a release bundle which includes pre-built binaries:"
-    echo "  https://github.com/ViSiON-3/vision-3-bbs/releases/latest  (upstream bundle; AXiS/3K does not ship sexyz)"
+    echo "  https://github.com/revjmoney/axis3k/releases/latest"
     echo "  Copy bin/sexyz from the bundle into this installation's bin/ directory."
 fi
 
@@ -213,9 +224,9 @@ if [ ! -f "data/users/users.json" ]; then
 [
   {
     "id": 1,
-    "username": "felonius",
+    "username": "sysop",
     "passwordHash": "$2a$10$4BzeQ5Pgg6GT6ckfLtTJOuInTvQxXRSj0DETBGIL87SYG2hHpXbtO",
-    "handle": "Felonius",
+    "handle": "SysOp",
     "accessLevel": 255,
     "flags": "",
     "lastLogin": "0001-01-01T00:00:00Z",
@@ -254,32 +265,34 @@ if [ ! -f "data/users/callnumber.json" ]; then
     echo "1" > data/users/callnumber.json
 fi
 
-# Build binaries
-echo
-echo "Building AXiS/3K..."
-go build -o vision3 ./cmd/vision3
-echo "Building helper..."
-go build -o helper ./cmd/helper
-echo "Building v3mail..."
-go build -o v3mail ./cmd/v3mail
-echo "Building strings..."
-go build -o strings ./cmd/strings
-echo "Building ue..."
-go build -o ue ./cmd/ue
-echo "Building config..."
-if ! go build -o config ./cmd/config; then
-    echo -e "${RED}Build failed (config)!${NC}"
-    exit 1
-fi
-echo "Building menuedit..."
-if ! go build -o menuedit ./cmd/menuedit; then
-    echo -e "${RED}Build failed (menuedit)!${NC}"
-    exit 1
-fi
-echo "Building wfc..."
-if ! go build -o wfc ./cmd/wfc; then
-    echo -e "${RED}Build failed (wfc)!${NC}"
-    exit 1
+if [ "$BUNDLE" = 0 ]; then
+    # Build binaries
+    echo
+    echo "Building AXiS/3K..."
+    go build -o vision3 ./cmd/vision3
+    echo "Building helper..."
+    go build -o helper ./cmd/helper
+    echo "Building v3mail..."
+    go build -o v3mail ./cmd/v3mail
+    echo "Building strings..."
+    go build -o strings ./cmd/strings
+    echo "Building ue..."
+    go build -o ue ./cmd/ue
+    echo "Building config..."
+    if ! go build -o config ./cmd/config; then
+        echo -e "${RED}Build failed (config)!${NC}"
+        exit 1
+    fi
+    echo "Building menuedit..."
+    if ! go build -o menuedit ./cmd/menuedit; then
+        echo -e "${RED}Build failed (menuedit)!${NC}"
+        exit 1
+    fi
+    echo "Building wfc..."
+    if ! go build -o wfc ./cmd/wfc; then
+        echo -e "${RED}Build failed (wfc)!${NC}"
+        exit 1
+    fi
 fi
 
 echo "Initializing JAM bases..."
@@ -288,12 +301,12 @@ echo "Initializing JAM bases..."
 echo
 echo "=== Setup Complete ==="
 echo
-echo "Default login: felonius / password"
+echo "Default login: sysop / password"
 echo "IMPORTANT: Change the default password immediately!"
 echo
 echo "To start the BBS:"
 echo "  ./vision3"
-echo "  or run ./build.sh to rebuild and then ./vision3 to start."
+[ "$BUNDLE" = 0 ] && echo "  or run ./build.sh to rebuild and then ./vision3 to start."
 echo
 echo "To connect:"
 echo "  ssh user@localhost -p 2222"

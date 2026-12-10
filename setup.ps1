@@ -15,63 +15,71 @@ Set-Location $scriptRoot
 
 $MISSING_PREREQS = $false
 
+# A release bundle ships the programs prebuilt and has no source (cmd\):
+# then Go and Git are not needed and nothing is compiled.
+$BUNDLE = (-not (Test-Path "cmd")) -and (Test-Path "vision3.exe")
+
 Write-Host "Checking prerequisites..."
 Write-Host ""
 
-# Check for Go (PATH + common Windows install locations)
-$goExe = $null
-$goCmd = Get-Command go -ErrorAction SilentlyContinue
-if ($goCmd) { $goExe = $goCmd.Source }
-if (-not $goExe) {
-    $goCandidates = @(
-        "$env:ProgramFiles\Go\bin\go.exe",
-        "${env:ProgramFiles(x86)}\Go\bin\go.exe",
-        "C:\Go\bin\go.exe",
-        "$env:LOCALAPPDATA\Programs\Go\bin\go.exe"
-    )
-    foreach ($c in $goCandidates) {
-        if ($c -and (Test-Path -LiteralPath $c)) { $goExe = $c; break }
-    }
-}
-if (-not $goExe) {
-    Write-Host "[X] Go is not installed" -ForegroundColor Red
-    Write-Host "  Install from: https://golang.org/dl/"
-    Write-Host "  After installing, close and reopen the terminal (or restart) so PATH is updated."
-    $MISSING_PREREQS = $true
+if ($BUNDLE) {
+    Write-Host "[OK] Release bundle: programs are prebuilt (Go and Git not needed)" -ForegroundColor Green
 } else {
-    try {
-        $goVersionOutput = & $goExe version 2>&1
-        if ($LASTEXITCODE -ne 0) { throw "go version failed" }
-        if ($goVersionOutput -match "go(\d+\.\d+\.\d+)") {
-            $GO_VERSION = $Matches[1]
-            $REQUIRED_VERSION = [version]"1.27.4"
-            $parsedGo = [version]$GO_VERSION
-            if ($parsedGo -ge $REQUIRED_VERSION) {
-                Write-Host "[OK] Go $GO_VERSION (required: $REQUIRED_VERSION or higher)" -ForegroundColor Green
+    # Check for Go (PATH + common Windows install locations)
+    $goExe = $null
+    $goCmd = Get-Command go -ErrorAction SilentlyContinue
+    if ($goCmd) { $goExe = $goCmd.Source }
+    if (-not $goExe) {
+        $goCandidates = @(
+            "$env:ProgramFiles\Go\bin\go.exe",
+            "${env:ProgramFiles(x86)}\Go\bin\go.exe",
+            "C:\Go\bin\go.exe",
+            "$env:LOCALAPPDATA\Programs\Go\bin\go.exe"
+        )
+        foreach ($c in $goCandidates) {
+            if ($c -and (Test-Path -LiteralPath $c)) { $goExe = $c; break }
+        }
+    }
+    if (-not $goExe) {
+        Write-Host "[X] Go is not installed" -ForegroundColor Red
+        Write-Host "  Install from: https://golang.org/dl/"
+        Write-Host "  After installing, close and reopen the terminal (or restart) so PATH is updated."
+        $MISSING_PREREQS = $true
+    } else {
+        try {
+            $goVersionOutput = & $goExe version 2>&1
+            if ($LASTEXITCODE -ne 0) { throw "go version failed" }
+            if ($goVersionOutput -match "go(\d+\.\d+\.\d+)") {
+                $GO_VERSION = $Matches[1]
+                $REQUIRED_VERSION = [version]"1.27.4"
+                $parsedGo = [version]$GO_VERSION
+                if ($parsedGo -ge $REQUIRED_VERSION) {
+                    Write-Host "[OK] Go $GO_VERSION (required: $REQUIRED_VERSION or higher)" -ForegroundColor Green
+                } else {
+                    Write-Host "[X] Go $GO_VERSION found, but version $REQUIRED_VERSION or higher is required" -ForegroundColor Red
+                    $MISSING_PREREQS = $true
+                }
             } else {
-                Write-Host "[X] Go $GO_VERSION found, but version $REQUIRED_VERSION or higher is required" -ForegroundColor Red
+                Write-Host "[X] Could not parse Go version" -ForegroundColor Red
                 $MISSING_PREREQS = $true
             }
-        } else {
-            Write-Host "[X] Could not parse Go version" -ForegroundColor Red
+        } catch {
+            Write-Host "[X] Go is not installed or not runnable" -ForegroundColor Red
+            Write-Host "  Install from: https://golang.org/dl/"
             $MISSING_PREREQS = $true
         }
+    }
+
+    # Check for Git
+    try {
+        $gitVersion = & git --version 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "git not found" }
+        Write-Host "[OK] $gitVersion" -ForegroundColor Green
     } catch {
-        Write-Host "[X] Go is not installed or not runnable" -ForegroundColor Red
-        Write-Host "  Install from: https://golang.org/dl/"
+        Write-Host "[X] Git is not installed" -ForegroundColor Red
+        Write-Host "  Install from: https://git-scm.com/download/win"
         $MISSING_PREREQS = $true
     }
-}
-
-# Check for Git
-try {
-    $gitVersion = & git --version 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "git not found" }
-    Write-Host "[OK] $gitVersion" -ForegroundColor Green
-} catch {
-    Write-Host "[X] Git is not installed" -ForegroundColor Red
-    Write-Host "  Install from: https://git-scm.com/download/win"
-    $MISSING_PREREQS = $true
 }
 
 # Check for ssh-keygen (OpenSSH on Windows 10+)
@@ -104,7 +112,7 @@ if (Test-Path "bin\sexyz.exe") {
 } else {
     Write-Host "[!] sexyz not found at bin\sexyz.exe (required for file transfers)" -ForegroundColor Yellow
     Write-Host "  Download a release bundle which includes pre-built binaries:"
-    Write-Host "  https://github.com/ViSiON-3/vision-3-bbs/releases/latest  (upstream bundle; AXiS/3K does not ship sexyz)"
+    Write-Host "  https://github.com/revjmoney/axis3k/releases/latest"
     Write-Host "  Copy bin\sexyz.exe from the bundle into this installation's bin\ directory."
 }
 
@@ -226,9 +234,9 @@ if (-not (Test-Path "data\users\users.json")) {
 [
   {
     "id": 1,
-    "username": "felonius",
+    "username": "sysop",
     "passwordHash": "$2a$10$4BzeQ5Pgg6GT6ckfLtTJOuInTvQxXRSj0DETBGIL87SYG2hHpXbtO",
-    "handle": "Felonius",
+    "handle": "SysOp",
     "accessLevel": 255,
     "flags": "",
     "lastLogin": "0001-01-01T00:00:00Z",
@@ -269,29 +277,31 @@ if (-not (Test-Path "data\users\callnumber.json")) {
     [System.IO.File]::WriteAllText("$scriptRoot\data\users\callnumber.json", "1", $utf8NoBom)
 }
 
-# Build binaries
-Write-Host ""
-Write-Host "Building AXiS/3K..."
-$buildFailed = $false
-@(
-    @{ Name = "vision3"; Desc = "BBS server" },
-    @{ Name = "helper"; Desc = "command line utils" },
-    @{ Name = "v3mail"; Desc = "mail processor" },
-    @{ Name = "strings"; Desc = "strings editor" },
-    @{ Name = "ue"; Desc = "user editor" },
-    @{ Name = "config"; Desc = "config editor" },
-    @{ Name = "menuedit"; Desc = "menu editor" },
-    @{ Name = "wfc"; Desc = "sysop console" }
-) | ForEach-Object {
-    $exe = $_.Name + ".exe"
-    Write-Host "Building $($_.Name)..."
-    & $goExe build -o $exe "./cmd/$($_.Name)"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "Build failed ($($_.Name))!" -ForegroundColor Red
-        $buildFailed = $true
+if (-not $BUNDLE) {
+    # Build binaries
+    Write-Host ""
+    Write-Host "Building AXiS/3K..."
+    $buildFailed = $false
+    @(
+        @{ Name = "vision3"; Desc = "BBS server" },
+        @{ Name = "helper"; Desc = "command line utils" },
+        @{ Name = "v3mail"; Desc = "mail processor" },
+        @{ Name = "strings"; Desc = "strings editor" },
+        @{ Name = "ue"; Desc = "user editor" },
+        @{ Name = "config"; Desc = "config editor" },
+        @{ Name = "menuedit"; Desc = "menu editor" },
+        @{ Name = "wfc"; Desc = "sysop console" }
+    ) | ForEach-Object {
+        $exe = $_.Name + ".exe"
+        Write-Host "Building $($_.Name)..."
+        & $goExe build -o $exe "./cmd/$($_.Name)"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Build failed ($($_.Name))!" -ForegroundColor Red
+            $buildFailed = $true
+        }
     }
+    if ($buildFailed) { exit 1 }
 }
-if ($buildFailed) { exit 1 }
 
 Write-Host "Initializing JAM bases..."
 & .\v3mail.exe stats --all --config configs --data data 2>&1 | Out-Null
@@ -303,12 +313,12 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host ""
 Write-Host "=== Setup Complete ===" -ForegroundColor Green
 Write-Host ""
-Write-Host "Default login: felonius / password"
+Write-Host "Default login: sysop / password"
 Write-Host "IMPORTANT: Change the default password immediately!"
 Write-Host ""
 Write-Host "To start the BBS:"
 Write-Host "  .\vision3.exe"
-Write-Host "  or run .\build.ps1 to rebuild and then .\vision3.exe to start."
+if (-not $BUNDLE) { Write-Host "  or run .\build.ps1 to rebuild and then .\vision3.exe to start." }
 Write-Host ""
 Write-Host "To connect:"
 Write-Host '  ssh user@localhost -p 2222'

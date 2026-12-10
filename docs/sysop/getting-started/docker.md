@@ -42,7 +42,7 @@ This guide covers deploying AXiS/3K using Docker and Docker Compose.
 4. **Connect to the BBS:**
 
    ```bash
-   ssh felonius@localhost -p 2222
+   ssh sysop@localhost -p 2222
    # Default password: password
    ```
 
@@ -207,7 +207,7 @@ On first run, the entrypoint script will:
 6. Seed `data/oneliners.json` and the call-history counters
 7. Initialize the JAM message bases
 
-The default sysop account (`felonius` / `password`, access level 255) is created
+The default sysop account (`sysop` / `password`, access level 255) is created
 by the BBS itself on first start, not by the entrypoint — watch for the
 `created default sysop account` warning in the logs.
 

@@ -382,6 +382,28 @@ func TestCheckDefaultSysopPasswordFindsBootstrapCredential(t *testing.T) {
 	}
 }
 
+// The AXiS/3K setup scripts seed "SysOp" / password; the doctor warns about
+// it just as it does for the older "Felonius" seed.
+func TestCheckDefaultSysopPasswordFindsAXiSSeed(t *testing.T) {
+	root := t.TempDir()
+	path := filepath.Join(root, "data", "users", "users.json")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	hash, err := bcrypt.GenerateFromPassword([]byte("password"), bcrypt.MinCost)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeDoctorFixture(t, path, `[{"handle":"SysOp","accessLevel":255,"passwordHash":"`+string(hash)+`"}]`)
+	var checks []doctorCheck
+	checkDefaultSysopPassword(root, config.ServerConfig{SysOpLevel: 255}, func(name string, status doctorSeverity, message, fix string) {
+		checks = append(checks, doctorCheck{Name: name, Status: status, Message: message, Fix: fix})
+	})
+	if !hasDoctorCheck(checks, "default sysop credentials", doctorWarn, "SysOp still uses the published default password") {
+		t.Fatalf("expected default-password warning for SysOp: %#v", checks)
+	}
+}
+
 // TestCheckUserCreationDates: users with no sign-up date are listed, as a
 // note while no ACS string uses AGE and a warning once one does, since the
 // whole string then fails for them; deleted users are left out, and a board

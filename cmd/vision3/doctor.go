@@ -858,11 +858,13 @@ func checkDefaultSysopPassword(root string, cfg config.ServerConfig, add func(st
 		return
 	}
 	for _, u := range users {
-		if u.AccessLevel < cfg.SysOpLevel || !strings.EqualFold(strings.TrimSpace(u.Handle), "Felonius") {
+		handle := strings.TrimSpace(u.Handle)
+		// SysOp is the AXiS/3K setup seed; Felonius the older upstream one.
+		if u.AccessLevel < cfg.SysOpLevel || (!strings.EqualFold(handle, "SysOp") && !strings.EqualFold(handle, "Felonius")) {
 			continue
 		}
 		if bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte("password")) == nil {
-			add("default sysop credentials", doctorWarn, "Felonius still uses the published default password", "Log in and change the password, or update the account with ./ue.")
+			add("default sysop credentials", doctorWarn, handle+" still uses the published default password", "Log in and change the password, or update the account with ./ue.")
 			return
 		}
 	}

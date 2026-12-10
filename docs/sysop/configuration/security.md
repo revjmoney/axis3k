@@ -670,7 +670,7 @@ side is in [User Management](users/user-management.md#bad-user-names).
 ### General Security
 
 1. **Change Default Passwords**
-   - Default user: `felonius` / `password`
+   - Default user: `sysop` / `password`
    - Change immediately after installation
 
 2. **Use Strong Passwords**

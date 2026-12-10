@@ -1,8 +1,8 @@
 # Third-Party Software Notices
 
-ViSiON/3 BBS bundles external utilities licensed under their own terms. All bundled software is licensed under **GNU GPL v2.0** unless otherwise noted.
+AXiS/3K BBS bundles external utilities licensed under their own terms. All bundled software is licensed under **GNU GPL v2.0** unless otherwise noted.
 
-**Last Updated:** February 23, 2026
+**Last Updated:** December 9, 2026
 
 ---
 
@@ -45,6 +45,32 @@ https://gitlab.synchro.net/main/sbbs/-/blob/master/LICENSE
 
 ---
 
+### 3. Info-ZIP Zip and UnZip (Windows bundle only)
+
+**Component:** `zip.exe`, `unzip.exe` | **License:** Info-ZIP License (BSD-style)  
+**Website:** <https://infozip.sourceforge.net/>
+
+Archive tools the file areas use on Windows, where the system has none.
+
+```text
+Copyright (c) 1990-2009 Info-ZIP. All rights reserved.
+
+See the full Info-ZIP license at:
+https://infozip.sourceforge.net/license.html
+```
+
+---
+
+## Where the bundled binaries come from
+
+AXiS/3K release bundles ship `bin/sexyz` and `bin/binkd` (plus `zip.exe` and
+`unzip.exe` on Windows) unchanged from the ViSiON/3 v0.9.8 release bundles
+(<https://github.com/ViSiON-3/vision-3-bbs/releases/tag/v0.9.8>). Source code:
+binkd <https://github.com/pgul/binkd>, SEXYZ <https://gitlab.synchro.net/main/sbbs>.
+`scripts/build-binkd.sh` builds binkd from source.
+
+---
+
 ## GPL Compliance
 
 ### Distribution Methods
@@ -55,7 +81,7 @@ https://gitlab.synchro.net/main/sbbs/-/blob/master/LICENSE
 
 ### Requirements for Redistributors
 
-If you redistribute ViSiON/3 BBS with bundled GPL software:
+If you redistribute AXiS/3K BBS with bundled GPL software:
 
 1. Include this THIRD_PARTY_NOTICES.md file
 2. Ensure source code access via original repositories
@@ -65,7 +91,7 @@ If you redistribute ViSiON/3 BBS with bundled GPL software:
 ### Our Modifications
 
 - **Build system only:** Modified Makefiles for cross-compilation
-- **Configuration files:** Example configs with ViSiON/3-specific paths
+- **Configuration files:** Example configs with AXiS/3K-specific paths
 - **No source changes:** Original utility code is unmodified
 
 ---
@@ -81,6 +107,6 @@ If you redistribute ViSiON/3 BBS with bundled GPL software:
 
 ---
 
-**Disclaimer:** Bundled third-party software is provided by their respective authors. ViSiON/3 includes these tools for convenience but does not warranty or support them beyond basic integration.
+**Disclaimer:** Bundled third-party software is provided by their respective authors. AXiS/3K includes these tools for convenience but does not warranty or support them beyond basic integration.
 
-*This document is part of the ViSiON/3 BBS project and is updated as dependencies change.*
+*This document is part of the AXiS/3K BBS project and is updated as dependencies change.*

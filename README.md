@@ -2,7 +2,7 @@
 
 ![AXiS/3K:JMSCNC](docs/axis3k-logo.png)
 
-**[jmscnc.com](https://jmscnc.com)** · [SysOp documentation](docs/sysop/README.md)
+**[jmscnc.com](https://jmscnc.com)** · [Download](https://github.com/revjmoney/axis3k/releases/latest) · [SysOp documentation](docs/sysop/README.md)
 
 ## Overview
 
@@ -20,9 +20,9 @@ AXiS/3K is a fork of the ViSiON/3 BBS (a Go rewrite of the classic ViSiON/2). It
 |---|---|
 | ![AXiS/3K pre-login screen](docs/images/prelogin.png) | ![AXiS/3K main menu](docs/images/main-menu.png) |
 
-**Note:** AXiS/3K is under active development and not feature-complete.
+## Features
 
-## Current Status: PRE-ALPHA (Expect crashes, data loss, and general chaos)
+AXiS/3K is under active development; back up your board before upgrading.
 
 | Feature                       | Status    | Notes                                                                                                               |
 | ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -101,7 +101,7 @@ Pre-built [releases](https://github.com/revjmoney/axis3k/releases) are published
 | Linux    | ARM64        | ✅ Released | Raspberry Pi 4/5 (64-bit)          |
 | Windows  | x86_64       | ✅ Released |                                    |
 | macOS    | Apple Silicon | ✅ Released | Ad-hoc signed, not notarized       |
-| macOS    | Intel        | ✅ Released | Ad-hoc signed, not notarized       |
+| macOS    | Intel        | ✅ Released | Not signed (Intel Macs do not need it), not notarized |
 
 The Mac builds are not notarized by Apple. `./setup.sh` clears the download quarantine flag so they run; or run `xattr -dr com.apple.quarantine .` in the extracted folder yourself.
 
@@ -119,6 +119,8 @@ axis3k/
 ├── docker-entrypoint.sh    # Container startup script
 ├── cmd/
 │   ├── ansitest/           # ANSI color test utility
+│   ├── axisdoor/           # Windows DOS door runner
+│   ├── axisimport/         # Import users and messages from the AXIS ESP32 BBS
 │   ├── config/             # TUI system configuration editor
 │   ├── helper/             # FTN setup utility (import echomail areas)
 │   ├── ini2ftnreg/         # Convert Synchronet init-fidonet.ini to the FTN wizard's JSON registry
@@ -129,7 +131,7 @@ axis3k/
 │   ├── v3net-bootstrap/    # Create and publish an initial NAL for a V3Net network
 │   ├── v3net-handover/     # Sign and publish a V3Net coordinator key handover
 │   ├── vision3/            # Main BBS server application
-│   └── wfc/                # Remote sysop console (SSH client for the WFC TUI)
+│   └── wfc/                # Sysop console: callers, snoop, chat, editors, tools, alerts
 ├── configs/                # Active configuration files (not tracked in git)
 │   ├── allowlist.txt       # IP allowlist for connection filtering
 │   ├── archivers.json      # Archive handler configurations
@@ -213,7 +215,8 @@ axis3k/
 │   ├── version/            # Version information
 │   ├── wfcui/              # WFC (Waiting For Call) sysop console TUI (BubbleTea)
 │   └── ziplab/             # ZIP archive processing and viewer
-├── menus/v3/               # Menu set files
+├── menus/                  # Themes: axis3k, matrix, cathedral, crt, haunted, outpost, sea, skulls, wasteland, vision-gate, v3
+├── menus/v3/               # One theme's layout (every theme has the same parts)
 │   ├── theme.json          # Menu set theme (colors)
 │   ├── ansi/               # ANSI art files
 │   ├── bar/                # Lightbar menu definitions
@@ -222,7 +225,7 @@ axis3k/
 │   └── templates/          # Display templates
 │       └── message_headers/ # Customizable message header styles (unlimited, 16 included)
 ├── menus.d/                # Your menu overrides, read before menus/ (git-ignored)
-├── bin/                    # External helper binaries (not tracked in git)
+├── bin/                    # sexyz, binkd (in release bundles; not tracked in git)
 ├── scripts/                # Utility scripts and example V3/SyncJS scripts
 │   └── examples/           # Example JavaScript scripts for V3 scripting and SyncJS
 ├── third_party/            # Modified third-party packages (tracked in git)
@@ -233,28 +236,41 @@ axis3k/
 
 ## Setup & Installation
 
-To cut a release (maintainers): `scripts/release.sh <version>` cross-compiles every target from one Linux box into `dist/`.
+### Option 1: Download a Release (easiest)
 
-> **Third-party binaries:** `sexyz` (ZMODEM file transfers) and `binkd` (FTN echomail/netmail) are not built by this project. They are not in the AXiS/3K bundles; get them from an upstream [ViSiON/3 release bundle](https://github.com/ViSiON-3/vision-3-bbs/releases) and copy them into `bin/`.
+Download the bundle for your computer from the [AXiS/3K releases page](https://github.com/revjmoney/axis3k/releases/latest):
 
-### Option 1: Download a Release
+| Computer | Bundle |
+| -------- | ------ |
+| Linux PC or server (x86_64) | `axis3k-linux-amd64-v*.tar.gz` |
+| Raspberry Pi 4/5, other ARM64 Linux | `axis3k-linux-arm64-v*.tar.gz` |
+| Windows PC | `axis3k-windows-amd64-v*.zip` |
+| Mac with Apple Silicon (M1 and later) | `axis3k-darwin-arm64-v*.tar.gz` |
+| Intel Mac | `axis3k-darwin-amd64-v*.tar.gz` |
 
-1. Download the archive for your platform from the [AXiS/3K releases page](https://github.com/revjmoney/axis3k/releases/latest): `axis3k-linux-amd64`, `axis3k-linux-arm64`, `axis3k-windows-amd64`, `axis3k-darwin-arm64` (Apple Silicon Mac) or `axis3k-darwin-amd64` (Intel Mac).
-2. Extract it and run the setup script:
-    ```bash
-    tar -xzf axis3k-linux-amd64-v*.tar.gz   # Linux
-    cd axis3k-linux-amd64-v*
-    ./setup.sh                               # Linux / macOS
-    .\setup.ps1                              # Windows (PowerShell)
-    ```
-3. Edit `configs/config.json` with your BBS settings
-4. Run the server:
-    ```bash
-    ./vision3         # Linux / macOS
-    .\vision3.exe     # Windows
-    ```
+Each bundle has every AXiS/3K program, the menus and themes, config templates, and `bin/` with `sexyz` (ZMODEM file transfers) and `binkd` (FTN mail); the Windows bundle also has `zip.exe` and `unzip.exe`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for those tools' licenses.
 
-### Option 2: Docker (Recommended for Production)
+**Linux / macOS:**
+
+```bash
+tar -xzf axis3k-linux-amd64-v*.tar.gz     # use your bundle's name
+cd axis3k-linux-amd64-v*
+./setup.sh
+./config                                   # set board name, sysop, ports
+./vision3
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Expand-Archive axis3k-windows-amd64-v*.zip -DestinationPath .
+cd axis3k-windows-amd64-v*
+.\setup.ps1
+.\config.exe
+.\vision3.exe
+```
+
+### Option 2: Docker
 
 ```bash
 git clone https://github.com/revjmoney/axis3k.git
@@ -302,16 +318,17 @@ The server listens on port 2222 (SSH) and 2323 (Telnet) by default.
 
 ## Default Login
 
-The system creates a default user on first run:
-- **Username:** felonius
+Setup creates a sysop account:
+- **Username:** sysop
 - **Password:** password
 
-**IMPORTANT:** Change this password after first login!
+**Change this password after your first login** (`./vision3 doctor` warns until you do).
 
 ## Connecting
 
 ```bash
-ssh felonius@localhost -p 2222
+ssh sysop@localhost -p 2222       # SSH
+telnet localhost 2323             # telnet
 ```
 
 ### SyncTerm and Retro Terminal Support
@@ -350,7 +367,9 @@ All configuration files live in `configs/` and are generated from templates in `
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the doc-comment conventions enforced by CI.
+Bug reports and pull requests are welcome on [GitHub](https://github.com/revjmoney/axis3k/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for the code conventions CI checks.
+
+**Cutting a release (maintainers):** on a Linux box with Go, `scripts/release.sh <version>` cross-compiles every target and writes the bundles and `SHA256SUMS` to `dist/`. It takes `sexyz`, `binkd` and the Windows zip tools from `$AXIS3K_THIRDPARTY` (one folder per target, e.g. `linux-amd64/`).
 
 ## Credits
 

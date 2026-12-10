@@ -14,7 +14,7 @@ is extracting that directory, running a setup script once, putting your
 board's name on it, and starting it. Ten minutes from download to the first
 caller, and nothing is installed anywhere else on the system.
 
-**Always start with a release archive.** Pre-built bundles include all binaries (`vision3`, `v3mail`, `helper`, `strings`, `ue`, `config`, `menuedit`, `wfc`, `binkd`, `sexyz`) and all runtime assets (configs, menus, data skeleton, Synchronet JS door libraries). No Go toolchain or build tools required.
+**Always start with a release archive.** Pre-built bundles include all binaries (`vision3`, `v3mail`, `helper`, `strings`, `ue`, `config`, `menuedit`, `wfc`, `axisimport`, plus `bin/binkd` and `bin/sexyz`) and all runtime assets (configs, menus, data skeleton, Synchronet JS door libraries). No Go toolchain or build tools required.
 
 If you want to run from source instead, clone the repo and use `dev-setup.sh` — see [Keeping Binaries Updated](how-to-guides/keeping-binaries-updated.md).
 
@@ -34,7 +34,7 @@ Download the archive for your platform from the [AXiS/3K releases page](https://
 
 The macOS binaries are ad-hoc signed but not notarized; the setup script clears the quarantine flag so Gatekeeper lets them run. Each release also has a `SHA256SUMS` file to check your download.
 
-`sexyz` (ZMODEM transfers) and `binkd` (FTN mail) are not part of the AXiS/3K bundles. Get them from an upstream [ViSiON/3 release bundle](https://github.com/ViSiON-3/vision-3-bbs/releases) and copy them into `bin/`.
+`bin/` in every bundle already holds `sexyz` (ZMODEM transfers) and `binkd` (FTN mail); the Windows bundle also has `zip.exe` and `unzip.exe`. See [THIRD_PARTY_NOTICES.md](https://github.com/revjmoney/axis3k/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## Step 2: Extract
 
@@ -127,7 +127,7 @@ To start the BBS automatically at boot on Linux, see
 ## Step 6: Connect and Verify
 
 ```bash
-ssh felonius@localhost -p 2222
+ssh sysop@localhost -p 2222
 # Default password: password
 ```
 

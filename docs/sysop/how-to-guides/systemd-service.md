@@ -102,7 +102,7 @@ log output.
 ## Step 4: Verify a Connection
 
 ```bash
-ssh felonius@localhost -p 2222
+ssh sysop@localhost -p 2222
 ```
 
 ---

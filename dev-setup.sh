@@ -218,9 +218,9 @@ if [[ ! -f "$TARGET/data/users/users.json" ]]; then
 [
   {
     "id": 1,
-    "username": "felonius",
+    "username": "sysop",
     "passwordHash": "$2a$10$4BzeQ5Pgg6GT6ckfLtTJOuInTvQxXRSj0DETBGIL87SYG2hHpXbtO",
-    "handle": "Felonius",
+    "handle": "SysOp",
     "accessLevel": 255,
     "flags": "",
     "lastLogin": "0001-01-01T00:00:00Z",
@@ -266,7 +266,7 @@ echo ""
 echo "=== Dev Setup Complete ==="
 echo ""
 echo "  Target: $TARGET"
-echo "  Login:  felonius / password"
+echo "  Login:  sysop / password"
 echo ""
 if [[ $SYMLINK -eq 1 ]]; then
     echo "Binaries are symlinked to $REPO_DIR"

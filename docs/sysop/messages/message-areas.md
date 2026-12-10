@@ -494,7 +494,7 @@ cancels), then asks `Move this message to ...? [Y/N]`.
   valid UTF-8, whether it has no `CHRS` kludge or one that says UTF-8.
 - **What arrives:** the message keeps its sender, recipient, subject, date
   and private flag, and gets a last line saying where it came from, who
-  moved it and when, such as ` * Moved from General Discussion by Felonius
+  moved it and when, such as ` * Moved from General Discussion by SysOp
   on 11/12/26 at 2:10 pm`. It loses its reply links, which name messages in
   the area it left. The area it left is packed, as after a delete.
 - **Checked again on moving:** after the caller confirms, the area picked
@@ -516,7 +516,7 @@ cancels), then asks `Move this message to ...? [Y/N]`.
 `E` in the reader edits the message shown. It asks for the subject, starting with
 the current one (Enter keeps it), then opens the text in the full-screen
 editor. Saving replaces the message and adds a last line saying who edited
-it and when, such as ` * Edited by Felonius on 11/12/26 at 1:05 pm`; a
+it and when, such as ` * Edited by SysOp on 11/12/26 at 1:05 pm`; a
 message edited again carries only its latest. Leaving the editor without
 saving changes nothing. The message keeps its number, sender, date and
 place in its thread.

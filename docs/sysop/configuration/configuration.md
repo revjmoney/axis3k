@@ -282,7 +282,7 @@ BOARD  /opt/vision3
   [PASS]  data/users/
   [INFO]  new user settings  signups are enabled at level 10; regular users are level 25; logon threshold is 10; auto-validation is false
          FIX → Confirm these levels and the validation policy match your signup workflow.
-  [WARN]  default sysop credentials  Felonius still uses the published default password
+  [WARN]  default sysop credentials  SysOp still uses the published default password
          FIX → Log in and change the password, or update the account with ./ue.
 
   CONFIGURATION

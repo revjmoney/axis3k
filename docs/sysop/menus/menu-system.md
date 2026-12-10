@@ -389,11 +389,11 @@ parentheses, a label, a separator — instead of being left stranded.
 
 | User record | Renders |
 | ----------- | ------- |
-| location and note both set | `Felonius from AXiS/3K (SysOp)` |
-| note empty | `Felonius from AXiS/3K` |
-| both empty | `Felonius` |
+| location and note both set | `SysOp from AXiS/3K (SysOp)` |
+| note empty | `SysOp from AXiS/3K` |
+| both empty | `SysOp` |
 
-Without the groups, a user with no note sees `Felonius from AXiS/3K ()`.
+Without the groups, a user with no note sees `SysOp from AXiS/3K ()`.
 
 This matters most for `|UN` (the SysOp-only `privateNote`) and `|GL`
 (Group/Location), which are empty for most ordinary users. A SysOp testing on

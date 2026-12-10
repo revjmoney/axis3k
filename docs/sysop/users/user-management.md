@@ -302,7 +302,7 @@ Flags are single characters (A-Z) that grant specific permissions:
 
 The system creates a default user on first run:
 
-- Username: `felonius`
+- Username: `sysop`
 - Password: `password`
 - Access Level: 255 (SysOp)
 - Validated: true
@@ -880,14 +880,14 @@ Users are stored as a JSON array. Each user account contains:
 {
   "id": 1,
   "passwordHash": "$2a$10$...",
-  "handle": "Felonius",
+  "handle": "SysOp",
   "accessLevel": 10,
   "flags": "",
   "lastLogin": "2025-05-01T15:13:20Z",
   "previousLogin": "2025-04-28T09:02:11Z",
   "timesCalled": 220,
   "lastBulletinRead": "0001-01-01T00:00:00Z",
-  "realName": "Felonius",
+  "realName": "SysOp",
   "createdAt": "0001-01-01T00:00:00Z",
   "updatedAt": "2025-05-01T15:13:20Z",
   "validated": true,
@@ -1039,7 +1039,7 @@ The system tracks user calls in `data/users/callhistory.json`:
 ```json
 {
   "userID": 1,
-  "handle": "Felonius",
+  "handle": "SysOp",
   "groupLocation": "FAiRLiGHT/PC",
   "nodeID": 1,
   "connectTime": "2025-01-01T10:00:00Z",
@@ -1077,7 +1077,7 @@ Call records include an `invisible` field (boolean, omitted when false) that fla
 ```json
 {
   "userID": 1,
-  "handle": "Felonius",
+  "handle": "SysOp",
   "callNumber": 48,
   "invisible": true,
   ...

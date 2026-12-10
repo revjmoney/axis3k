@@ -161,7 +161,7 @@ GOOS=linux   GOARCH=amd64 go build -o wfc     ./cmd/wfc   # Linux x64
 ## Connecting
 
 ```bash
-wfc --connect ssh://Felonius@your-bbs-host:2222 --identity ~/.ssh/id_ed25519
+wfc --connect ssh://SysOp@your-bbs-host:2222 --identity ~/.ssh/id_ed25519
 ```
 
 - The user in the URL is your BBS **handle**; the port is the BBS's SSH port
@@ -625,7 +625,7 @@ the very first connection is refused. Once connected it reconnects on its own
 
 ```json
 {
-  "handle": "Felonius",
+  "handle": "SysOp",
   "accessLevel": 255,
   "publicKeys": [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... sysop@laptop"

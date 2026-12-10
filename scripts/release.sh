@@ -20,6 +20,11 @@ MODULE="$(go list -m)"
 LDFLAGS="-s -w -X ${MODULE}/internal/version.Number=${VERSION}"
 BINS=(vision3 helper v3mail strings ue config menuedit wfc axisimport)
 TARGETS=("linux amd64" "linux arm64" "windows amd64" "darwin amd64" "darwin arm64")
+# Third-party programs each bundle ships in bin/ (not built here): sexyz and
+# binkd for every platform, plus Info-ZIP zip/unzip on Windows. Taken from the
+# upstream ViSiON/3 v0.9.8 bundles (checked against upstream SHA256SUMS), one
+# folder per target, e.g. $THIRDPARTY/linux-amd64/{sexyz,binkd}.
+THIRDPARTY="${AXIS3K_THIRDPARTY:-$HOME/axis3k-thirdparty/v0.9.8}"
 # Tracked files every bundle carries next to the binaries.
 PAYLOAD=(LICENSE THIRD_PARTY_NOTICES.md README.md setup.sh setup.ps1 setup.bat
          templates menus menus.d ziplab scripts/examples scripts/data docs/sysop)
@@ -40,6 +45,12 @@ for t in "${TARGETS[@]}"; do
     if [ "$goos" = darwin ] && command -v rcodesign >/dev/null; then
         for b in "${bins[@]}"; do rcodesign sign "${stage}/${b}" >/dev/null; done
     fi
+    tp="${THIRDPARTY}/${goos}-${goarch}"
+    for need in "sexyz${ext}" "binkd${ext}"; do
+        [ -f "${tp}/${need}" ] || { echo "missing ${tp}/${need}" >&2; exit 1; }
+    done
+    mkdir -p "${stage}/bin"
+    cp -p "${tp}"/* "${stage}/bin/"
     if git rev-parse --git-dir >/dev/null 2>&1; then
         git archive --format=tar HEAD "${PAYLOAD[@]}" | tar -x -C "$stage"
     else
