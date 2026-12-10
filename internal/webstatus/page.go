@@ -60,7 +60,7 @@ th{color:#55f;text-align:left;padding:.3em .6em .3em 0}
 td{padding:.3em .6em .3em 0;color:#fff}
 td.act{color:#5ff}
 .dim{color:#555}
-pre.logo{font-family:Consolas,"Lucida Console","DejaVu Sans Mono",monospace;line-height:1;font-size:min(1.15vw,13px);margin:0 0 1em;overflow-x:auto;color:#aaa}
+pre.logo{font-family:Consolas,"Lucida Console","DejaVu Sans Mono",monospace;line-height:1;font-size:min(1.15vw,13px);margin:0 0 1em;overflow-x:auto;overflow-y:hidden;color:#aaa}
 h1.sub{font-size:1.4em}
 </style>
 </head>
