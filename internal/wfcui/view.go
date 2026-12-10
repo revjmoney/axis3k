@@ -24,8 +24,9 @@ const (
 	// Every box spends four rows on chrome: top border, tab, column
 	// header, bottom border.
 	boxChrome = 4
-	// fixedRows are the rows outside the boxes: title, blank, stats, cmd bar.
-	fixedRows = 4
+	// fixedRows are the rows above the boxes: title, blank, stats. The key
+	// bar below them is one or two rows (see barRowsFor).
+	fixedRows = 3
 	// minLogRows is the least the event log keeps when the top box is busy.
 	minLogRows = 3
 )
@@ -48,11 +49,14 @@ type geometry struct {
 // box. The caller box takes exactly the rows it needs for the callers online
 // (at least one, for the placeholder) and the lower box flexes to fill the
 // rest, never dropping below minLogRows.
-func layout(w, h int, wantRows int) geometry {
+func layout(w, h int, wantRows, barRows int) geometry {
 	g := geometry{w: w, h: h, boxW: w - chromeW, innerX: boxX + 1, innerW: w - chromeW - 2}
 	g.topY = boxesY
-	g.cmdY = h - 1
-	free := h - fixedRows
+	if barRows < 1 {
+		barRows = 1
+	}
+	g.cmdY = h - barRows
+	free := h - fixedRows - barRows
 	if wantRows < 1 {
 		wantRows = 1
 	}
@@ -167,7 +171,7 @@ func (m Model) View() string {
 		return s.render(st)
 	}
 
-	g := layout(w, h, len(m.callers()))
+	g := layout(w, h, len(m.callers()), barRowsFor(w))
 	s := newScreen(w, h)
 
 	m.drawFrame(s, g)
@@ -812,9 +816,12 @@ func drawSegments(s *screen, y int, segs []segment, bg uint8) {
 // drawCmdBar paints the bottom key bar, a transient status line, or the
 // kick confirmation prompt, each centred.
 func (m Model) drawCmdBar(s *screen, g geometry) {
-	y := g.cmdY
+	// The bar is one or two rows (g.cmdY to the bottom). One-line content
+	// (prompts, status, other modes) sits on the bottom row.
+	y := g.h - 1
+	barH := g.h - g.cmdY
 	if m.mode == modeConfirmKick {
-		s.fill(0, y, g.w, 1, ' ', cWhite, cRed)
+		s.fill(0, g.cmdY, g.w, barH, ' ', cWhite, cRed)
 		n := m.kickTarget
 		who := sanitizeTerminal(n.Handle)
 		if who == "" {
@@ -827,11 +834,11 @@ func (m Model) drawCmdBar(s *screen, g geometry) {
 		return
 	}
 	if m.bannerOn() {
-		s.fill(0, y, g.w, 1, ' ', cWhite, cRed)
+		s.fill(0, g.cmdY, g.w, barH, ' ', cWhite, cRed)
 		s.text(1, y, "! "+m.bannerText, cYellow, cRed, g.w)
 		return
 	}
-	s.fill(0, y, g.w, 1, ' ', cCyan, cBlue)
+	s.fill(0, g.cmdY, g.w, barH, ' ', cCyan, cBlue)
 	if m.status != "" {
 		fg := cWhite
 		if m.statusErr {
@@ -874,9 +881,16 @@ func (m Model) drawCmdBar(s *screen, g geometry) {
 		segs = append(segs, keySeg("PgUp/PgDn", "scroll")...)
 		segs = append(segs, keySeg("Q", "quit")...)
 	default:
-		// R (refresh now) still works but is left off the bar: the screen
-		// refreshes every second on its own and the row is full at 80 cols.
-		segs = m.listBar(g.w)
+		lines := wrapGroups(m.listGroups(false), g.w)
+		if len(lines) > barH {
+			lines = wrapGroups(m.listGroups(true), g.w)
+		}
+		// Bottom-align so a short bar keeps the row above it blank.
+		top := g.h - len(lines)
+		for i, line := range lines {
+			drawSegments(s, top+i, line, cBlue)
+		}
+		return
 	}
 	// Drop the trailing space so the block centres on its visible text.
 	if n := len(segs); n > 0 {
@@ -885,40 +899,84 @@ func (m Model) drawCmdBar(s *screen, g geometry) {
 	drawSegments(s, y, segs, cBlue)
 }
 
-// listBar is the key bar for the callers and events lists. At narrow widths
-// it switches to a compact wording so the S and P keys still fit.
-func (m Model) listBar(w int) []segment {
-	arrows := []segment{
-		{"[", cCyan}, {string(gUp), cYellow}, {"/", cWhite},
+// listGroups is the key bar for the callers and events lists: one group
+// per key, never split across rows. It lists only keys that work here.
+// compact shortens the arrow and paging keys for narrow screens.
+func (m Model) listGroups(compact bool) [][]segment {
+	ro := m.readOnly()
+	return keyGroups(compact, keySet{
+		kick:  !ro && !m.focusBottom(),
+		tools: m.opts.Tools != nil && !ro,
+		local: m.opts.LocalLogin != nil && !ro,
+		f12:   m.sub != nil,
+	})
+}
+
+// keySet says which optional keys a list bar includes.
+type keySet struct{ kick, tools, local, f12 bool }
+
+func keyGroups(compact bool, k keySet) [][]segment {
+	arrows := []segment{{"[", cCyan}, {string(gUp), cYellow}, {"/", cWhite},
 		{string(gDown), cYellow}, {"] select ", cCyan}}
-	actions := func() []segment {
-		var out []segment
-		if !m.readOnly() && !m.focusBottom() {
-			out = append(out, keySeg("K", "kick")...)
-			out = append(out, keySeg("S", "snoop")...)
+	paging := keySeg("PgUp/PgDn", "scroll")
+	if compact {
+		arrows = []segment{{"[", cCyan}, {string(gUp) + string(gDown), cYellow}, {"] select ", cCyan}}
+		paging = keySeg("PgUp/Dn", "scroll")
+	}
+	g := [][]segment{arrows, keySeg("TAB", "view"), paging, keySeg("ENTER", "details")}
+	if k.kick {
+		g = append(g, keySeg("K", "kick"), keySeg("S", "snoop"))
+	}
+	g = append(g, keySeg("P", "pages"))
+	if k.tools {
+		g = append(g, keySeg("T", "tools"))
+	}
+	g = append(g, keySeg("A", "alerts"))
+	if k.local {
+		g = append(g, keySeg("L", "local login"))
+	}
+	g = append(g, keySeg("R", "refresh"))
+	if k.f12 {
+		g = append(g, keySeg("F12", "editor/WFC"))
+	}
+	return append(g, keySeg("Q", "quit"))
+}
+
+// barRowsFor is how many rows the key bar takes at width w: one when the
+// longest bar the WFC can show fits on a line, else two. It depends on the
+// width alone, so the boxes above never jump when the mode or callers change.
+func barRowsFor(w int) int {
+	all := keySet{kick: true, tools: true, local: true, f12: true}
+	if len(wrapGroups(keyGroups(false, all), w)) <= 1 {
+		return 1
+	}
+	return 2
+}
+
+// wrapGroups packs key groups into rows of at most w visible cells, whole
+// groups only, each row with its trailing space dropped so it centres.
+func wrapGroups(groups [][]segment, w int) [][]segment {
+	var lines [][]segment
+	var cur []segment
+	curW := 0
+	for _, grp := range groups {
+		gw := barWidth(grp)
+		if len(cur) > 0 && curW+gw-1 > w { // -1: the trailing space is dropped
+			lines = append(lines, cur)
+			cur, curW = nil, 0
 		}
-		return append(out, keySeg("P", "pages")...)
+		cur = append(cur, grp...)
+		curW += gw
 	}
-	full := append(arrows, keySeg("TAB", "view")...)
-	full = append(full, keySeg("PgUp/PgDn", "scroll")...)
-	full = append(full, keySeg("ENTER", "details")...)
-	full = append(full, keySeg("Q", "quit")...)
-	full = append(full, actions()...)
-	if m.opts.Tools != nil && !m.readOnly() {
-		if more := append(append([]segment{}, full...), keySeg("T", "tools")...); barWidth(more) <= w {
-			return more
-		}
+	if len(cur) > 0 {
+		lines = append(lines, cur)
 	}
-	if barWidth(full) <= w {
-		return full
+	for i, line := range lines {
+		out := append([]segment(nil), line...)
+		out[len(out)-1].text = strings.TrimRight(out[len(out)-1].text, " ")
+		lines[i] = out
 	}
-	compact := []segment{
-		{"[", cCyan}, {string(gUp) + string(gDown), cYellow}, {"] ", cCyan}}
-	compact = append(compact, keySeg("TAB", "view")...)
-	compact = append(compact, segment{"[", cCyan}, segment{"PgUp/Dn", cYellow}, segment{"] ", cCyan})
-	compact = append(compact, keySeg("ENTER", "details")...)
-	compact = append(compact, actions()...)
-	return append(compact, keySeg("Q", "quit")...)
+	return lines
 }
 
 func barWidth(segs []segment) int {

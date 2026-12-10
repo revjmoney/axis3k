@@ -463,7 +463,8 @@ func (m Model) tabNodes() []admin.NodeState {
 
 // lowerRows is how many data rows the lower box has at the current size.
 func (m Model) lowerRows() int {
-	return layout(max(m.width, minWidth), max(m.height, minHeight), len(m.callers())).eventRows
+	w := max(m.width, minWidth)
+	return layout(w, max(m.height, minHeight), len(m.callers()), barRowsFor(w)).eventRows
 }
 
 // logLen is the length of the log the lower box is showing (0 on Events).

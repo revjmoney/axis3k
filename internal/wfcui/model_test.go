@@ -560,13 +560,13 @@ func TestTabsSeparateCallersBotsAndEvents(t *testing.T) {
 
 func TestPageKeysScrollLogsAndPageEvents(t *testing.T) {
 	m, ck := newTestModel(nil, Options{})
-	m.width, m.height = 80, 25 // 12 log rows with one placeholder caller row
+	m.width, m.height = 80, 25 // 11 log rows with one placeholder caller row
 	for i := 0; i < 30; i++ {
 		m.appendEvent(admin.Event{Time: ck.t, Type: admin.EventMenuChanged, Handle: "Zed", Message: fmt.Sprintf("M%02d", i)})
 	}
 	rows := m.lowerRows()
-	if rows != 12 {
-		t.Fatalf("lowerRows = %d, want 12", rows)
+	if rows != 11 {
+		t.Fatalf("lowerRows = %d, want 11", rows)
 	}
 	m, _ = update(t, m, tea.KeyMsg{Type: tea.KeyPgUp})
 	if m.scrollBack != rows-1 {

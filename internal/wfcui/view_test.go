@@ -115,12 +115,16 @@ func TestViewMockupGeometry(t *testing.T) {
 	if !strings.HasPrefix(r[12], "   │18:21:35  J0hnny A1pha  Scanning New Messages") {
 		t.Errorf("event row: %q", r[12])
 	}
-	if !strings.HasPrefix(r[23], "   └") {
-		t.Errorf("event box bottom: %q", r[23])
+	if !strings.HasPrefix(r[22], "   └") {
+		t.Errorf("event box bottom: %q", r[22])
 	}
-	want := "[↑↓] [TAB] view [PgUp/Dn] [ENTER] details [K] kick [S] snoop [P] pages [Q] quit"
-	if !strings.Contains(r[24], want) || !centred(r[24], want, 2) {
-		t.Errorf("command bar:\n got %q\nwant centred %q", r[24], want)
+	want1 := "[↑/↓] select [TAB] view [PgUp/PgDn] scroll [ENTER] details [K] kick [S] snoop"
+	want2 := "[P] pages [A] alerts [R] refresh [Q] quit"
+	if !strings.Contains(r[23], want1) || !centred(r[23], want1, 2) {
+		t.Errorf("command bar row 1:\n got %q\nwant centred %q", r[23], want1)
+	}
+	if !strings.Contains(r[24], want2) || !centred(r[24], want2, 2) {
+		t.Errorf("command bar row 2:\n got %q\nwant centred %q", r[24], want2)
 	}
 }
 
@@ -239,8 +243,8 @@ func TestViewLogKeepsMinimumRowsAndTableScrolls(t *testing.T) {
 		snap.Nodes = append(snap.Nodes, admin.NodeState{NodeID: i, Handle: "User" + string(rune('A'+i-1)), Status: admin.StatusOnline, ConnectedAt: m.now()})
 	}
 	m.snapshot = snap
-	g := layout(80, 25, 15)
-	if g.eventRows != minLogRows || g.topRows != 10 {
+	g := layout(80, 25, 15, 2)
+	if g.eventRows != minLogRows || g.topRows != 9 {
 		t.Fatalf("layout with 15 callers: %+v", g)
 	}
 	m.selected = 12 // UserM, below the 10 visible rows
@@ -509,20 +513,20 @@ func TestColumnsAlwaysFillInnerWidth(t *testing.T) {
 }
 
 func TestLayoutFlexesLogAroundTopBox(t *testing.T) {
-	g := layout(80, 25, 2)
-	if g.topRows != 2 || g.eventRows != 11 || g.eventY != 9 || g.cmdY != 24 {
+	g := layout(80, 25, 2, 2)
+	if g.topRows != 2 || g.eventRows != 10 || g.eventY != 9 || g.cmdY != 23 {
 		t.Fatalf("80x25 two callers: %+v", g)
 	}
-	g = layout(80, 25, 0)
-	if g.topRows != 1 || g.eventRows != 12 {
+	g = layout(80, 25, 0, 2)
+	if g.topRows != 1 || g.eventRows != 11 {
 		t.Fatalf("80x25 empty: %+v", g)
 	}
-	g = layout(80, 25, 40)
-	if g.topRows != 10 || g.eventRows != minLogRows {
+	g = layout(80, 25, 40, 2)
+	if g.topRows != 9 || g.eventRows != minLogRows {
 		t.Fatalf("80x25 many callers: %+v", g)
 	}
-	g = layout(110, 34, 5)
-	if g.topRows != 5 || g.eventRows != 17 {
+	g = layout(110, 34, 5, 2)
+	if g.topRows != 5 || g.eventRows != 16 {
 		t.Fatalf("110x34: %+v", g)
 	}
 }
@@ -538,9 +542,9 @@ func TestViewScrolledLogShowsOlderRowsAndMarker(t *testing.T) {
 	if !strings.Contains(v, "Menu: M29") || strings.Contains(v, "Menu: M05") || strings.Contains(v, "newer") {
 		t.Errorf("tail view wrong:\n%s", v)
 	}
-	m.scrollBack = 10 // 11 rows: shows M09..M19
+	m.scrollBack = 10 // 10 rows: shows M10..M19
 	v = m.View()
-	if !strings.Contains(v, "Menu: M09") || !strings.Contains(v, "Menu: M19") || strings.Contains(v, "Menu: M20") {
+	if strings.Contains(v, "Menu: M09") || !strings.Contains(v, "Menu: M10") || !strings.Contains(v, "Menu: M19") || strings.Contains(v, "Menu: M20") {
 		t.Errorf("scrolled view wrong:\n%s", v)
 	}
 	if !strings.Contains(v, "10 newer - PgDn") {
