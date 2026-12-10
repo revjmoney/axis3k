@@ -1,0 +1,4 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+42,10,78,12,R,UNUSED, (R) Read Email               
+42,11,78,12,S,UNUSED, (S) Send Email               
+42,12,78,12,Q,UNUSED, (Q) Main Menu                
