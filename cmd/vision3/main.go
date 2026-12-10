@@ -2480,10 +2480,8 @@ func main() {
 
 		// The public web page a browser gets on the telnet port: who is
 		// online and how to call in. No addresses, no invisible callers.
-		sshPort := 0
-		if serverConfig.SSHEnabled {
-			sshPort = serverConfig.SSHPort
-		}
+		// SSH is not offered on the public page (Rev: SSH stays off the
+		// internet; the local WFC uses it).
 		// The call-in host: the configured public name, else the browser's.
 		pageHost := func(r *http.Request) string {
 			if h := webstatus.HostFromHeader(serverConfig.PublicHost); h != "" {
@@ -2491,7 +2489,19 @@ func main() {
 			}
 			return webstatus.HostFromHeader(r.Host)
 		}
+		// Visitor counter: the total lives in data/webstatus/visitors.txt;
+		// caller addresses stay in memory only (repeat loads within 30
+		// minutes, such as the page's own refresh, are not counted).
+		visitors := webstatus.NewCounter(filepath.Join(dataPath, "webstatus", "visitors.txt"))
 		statusPage := func(r *http.Request) ([]byte, error) {
+			count := visitors.Count()
+			if r.Method == http.MethodGet {
+				addr, _, splitErr := net.SplitHostPort(r.RemoteAddr)
+				if splitErr != nil {
+					addr = r.RemoteAddr
+				}
+				count = visitors.Hit(addr, time.Now())
+			}
 			snap := adminServer.Snapshot()
 			if snap == nil {
 				snap = &admin.SystemSnapshot{Time: time.Now(), SystemName: serverConfig.BoardName,
@@ -2503,7 +2513,7 @@ func main() {
 				logo, _ = os.ReadFile(files[rand.IntN(len(files))]) // no logo on a read error
 			}
 			return webstatus.Page(snap, webstatus.Info{
-				Host: pageHost(r), TelnetPort: telnetPort, SSHPort: sshPort, Logo: logo,
+				Host: pageHost(r), TelnetPort: telnetPort, Logo: logo, Visitors: count,
 			})
 		}
 

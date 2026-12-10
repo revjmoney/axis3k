@@ -1,15 +1,18 @@
 // Package webstatus renders the small public web page the board serves
-// when a browser hits the telnet port: who is online and how to call in.
-// It never shows caller addresses, invisible callers, or connections that
-// have not logged in yet.
+// when a browser hits the telnet port: who is online and how to call in,
+// drawn as an 80 column ANSI screen. It never shows caller addresses,
+// invisible callers, or connections that have not logged in yet.
 package webstatus
 
 import (
 	"bytes"
 	"fmt"
+	"html"
 	"html/template"
 	"net"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/admin"
 )
@@ -21,24 +24,112 @@ type Info struct {
 	SSHPort    int // 0 when SSH is off
 	// Logo is a raw .ANS logo to draw at the top; nil for none.
 	Logo []byte
+	// Visitors is the web page's visitor count; 0 hides the counter.
+	Visitors int
 }
 
-type caller struct {
-	Handle   string
-	Activity string
-	On       string
+// DOS color indexes (SGR order, as dosColors).
+const (
+	cBlue     = 4
+	cCyan     = 6
+	cGray     = 7
+	cDark     = 8
+	cLGreen   = 10
+	cYellow   = 11
+	cLBlue    = 12
+	cLMagenta = 13
+	cLCyan    = 14
+	cWhite    = 15
+)
+
+const (
+	scrW = 80 // screen width
+	boxW = 66 // box width, centered
+)
+
+// seg is a run of text in one color, optionally a link.
+type seg struct {
+	text   string
+	fg, bg int
+	href   string
 }
 
-type pageData struct {
-	Name       string
-	Logo       template.HTML
-	Host       string
-	TelnetPort int
-	SSHPort    int
-	Callers    []caller
-	TotalUsers int
-	CallsToday int
-	Updated    string
+func s(text string, fg int) seg { return seg{text: text, fg: fg} }
+
+type screen struct{ b bytes.Buffer }
+
+func segsWidth(ss []seg) int {
+	n := 0
+	for _, x := range ss {
+		n += utf8.RuneCountInString(x.text)
+	}
+	return n
+}
+
+// write adds segments; every piece of text goes through html.EscapeString.
+func (sc *screen) write(ss ...seg) {
+	for _, x := range ss {
+		if x.text == "" {
+			continue
+		}
+		style := "color:" + dosColors[x.fg]
+		if x.bg != 0 {
+			style += ";background:" + dosColors[x.bg]
+		}
+		t := html.EscapeString(x.text)
+		if x.href != "" {
+			sc.b.WriteString(`<a href="` + html.EscapeString(x.href) + `" style="` + style + `">` + t + `</a>`)
+		} else {
+			sc.b.WriteString(`<span style="` + style + `">` + t + `</span>`)
+		}
+	}
+}
+
+// line writes one screen row with its segments centered in scrW.
+func (sc *screen) line(ss ...seg) {
+	if pad := (scrW - segsWidth(ss)) / 2; pad > 0 {
+		sc.b.WriteString(strings.Repeat(" ", pad))
+	}
+	sc.write(ss...)
+	sc.b.WriteByte('\n')
+}
+
+// bar writes a full width status bar.
+func (sc *screen) bar(text string, fg, bg int) {
+	if w := utf8.RuneCountInString(text); w < scrW {
+		l := (scrW - w) / 2
+		text = strings.Repeat(" ", l) + text + strings.Repeat(" ", scrW-w-l)
+	}
+	sc.write(seg{text: text, fg: fg, bg: bg})
+	sc.b.WriteByte('\n')
+}
+
+// box writes a double line box with a title and centered rows.
+func (sc *screen) box(title string, rows ...[]seg) {
+	frame, edge := cLCyan, cCyan
+	tw := utf8.RuneCountInString(title) + 4
+	left := (boxW - 2 - tw) / 2
+	right := boxW - 2 - tw - left
+	sc.line(s("╔"+strings.Repeat("═", left)+"[ ", frame), s(title, cYellow),
+		s(" ]", frame), s(strings.Repeat("═", right)+"╗", edge))
+	inner := boxW - 4
+	for _, r := range rows {
+		w := segsWidth(r)
+		l := max(0, (inner-w)/2)
+		rr := max(0, inner-w-l)
+		out := []seg{s("║ "+strings.Repeat(" ", l), frame)}
+		out = append(out, r...)
+		out = append(out, s(strings.Repeat(" ", rr)+" ║", edge))
+		sc.line(out...)
+	}
+	sc.line(s("╚"+strings.Repeat("═", boxW-2)+"╝", edge))
+}
+
+func clip(t string, n int) string {
+	if utf8.RuneCountInString(t) <= n {
+		return t
+	}
+	return string([]rune(t)[:n-1]) + "…"
 }
 
 var pageTmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
@@ -49,72 +140,73 @@ var pageTmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Name}}</title>
 <style>
-body{background:#000;color:#aaa;font-family:"Courier New",Consolas,monospace;margin:0;padding:2em 1em}
-main{max-width:46em;margin:0 auto}
-h1{color:#5ff;font-size:2.2em;margin:0 0 .2em;letter-spacing:.08em}
-h2{color:#f5f;font-size:1.1em;border-bottom:1px solid #555;padding-bottom:.2em;margin-top:2em}
-a{color:#ff5}
-code{color:#5f5}
-table{border-collapse:collapse;width:100%}
-th{color:#55f;text-align:left;padding:.3em .6em .3em 0}
-td{padding:.3em .6em .3em 0;color:#fff}
-td.act{color:#5ff}
-.dim{color:#555}
-pre.logo{font-family:Consolas,"Lucida Console","DejaVu Sans Mono",monospace;line-height:1;font-size:min(1.15vw,13px);margin:0 0 1em;overflow-x:auto;overflow-y:hidden;color:#aaa}
-h1.sub{font-size:1.4em}
+html,body{background:#000;margin:0}
+body{display:flex;justify-content:center;padding:1.5em 0}
+pre{font-family:"Perfect DOS VGA 437","Lucida Console",Consolas,"DejaVu Sans Mono",monospace;
+font-size:min(2.1vw,16px);line-height:1.05;color:#aaa;margin:0;white-space:pre}
+.scr{width:80ch;position:relative}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 3px)}
+a{text-decoration:none}a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<main>
-{{if .Logo}}<pre class="logo" aria-label="{{.Name}}">{{.Logo}}</pre>
-<h1 class="sub">{{.Name}}</h1>{{else}}<h1>{{.Name}}</h1>{{end}}
-<p class="dim">A bulletin board system. Call in with a terminal program.</p>
-
-<h2>How to call</h2>
-<p>Telnet: {{if .Host}}<a href="telnet://{{.Host}}:{{.TelnetPort}}">{{.Host}}</a> port <code>{{.TelnetPort}}</code>{{else}}this address, port <code>{{.TelnetPort}}</code>{{end}}</p>
-{{if .SSHPort}}<p>SSH: {{if .Host}}<code>ssh -p {{.SSHPort}} {{.Host}}</code>{{else}}this address, port <code>{{.SSHPort}}</code>{{end}}</p>{{end}}
-<p class="dim">SyncTERM, NetRunner or any ANSI terminal works best.</p>
-
-<h2>Online now</h2>
-{{if .Callers}}<table>
-<tr><th>Caller</th><th>Doing</th><th>On for</th></tr>
-{{range .Callers}}<tr><td>{{.Handle}}</td><td class="act">{{.Activity}}</td><td>{{.On}}</td></tr>
-{{end}}</table>{{else}}<p>Nobody online right now. Be the first.</p>{{end}}
-
-<h2>Board stats</h2>
-<table>
-{{if ge .TotalUsers 0}}<tr><th>Total users</th><td>{{.TotalUsers}}</td></tr>{{end}}
-{{if ge .CallsToday 0}}<tr><th>Calls today</th><td>{{.CallsToday}}</td></tr>{{end}}
-</table>
-<p class="dim">Updated {{.Updated}}. This page refreshes every 30 seconds.</p>
-</main>
+<pre class="scr" aria-label="{{.Name}}">{{if .Logo}}<span class="logo">{{.Logo}}</span>
+{{end}}{{.Screen}}</pre>
 </body>
 </html>
 `))
 
+type pageData struct {
+	Name   string
+	Logo   template.HTML
+	Screen template.HTML
+}
+
 // Page renders the status page from a board snapshot.
-func Page(s *admin.SystemSnapshot, info Info) ([]byte, error) {
-	now := s.Time
+func Page(snap *admin.SystemSnapshot, info Info) ([]byte, error) {
+	now := snap.Time
 	if now.IsZero() {
 		now = time.Now()
 	}
-	d := pageData{
-		Name:       s.SystemName,
-		Host:       info.Host,
-		TelnetPort: info.TelnetPort,
-		SSHPort:    info.SSHPort,
-		TotalUsers: s.Counters.TotalUsers,
-		CallsToday: s.Counters.CallsToday,
-		Updated:    now.Format("Jan 2 15:04 MST"),
+	name := snap.SystemName
+	if name == "" {
+		name = "AXiS/3K"
 	}
+	d := pageData{Name: name}
 	if len(info.Logo) > 0 {
 		// ANSIToHTML escapes all text and adds only its own spans.
 		d.Logo = template.HTML(ANSIToHTML(info.Logo)) //nolint:gosec
 	}
-	if d.Name == "" {
-		d.Name = "AXiS/3K"
+
+	var sc screen
+	sc.bar(fmt.Sprintf("%s ── web status ── %s", name, now.Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
+	sc.line()
+	sc.line(s("»» ", cDark), s(name, cLCyan), s(" ««", cDark))
+	sc.line(s("a bulletin board system ── call in with a terminal program", cDark))
+	sc.line()
+
+	var call [][]seg
+	if info.Host != "" {
+		url := fmt.Sprintf("telnet://%s:%d", info.Host, info.TelnetPort)
+		call = append(call, []seg{s("Telnet ", cLBlue), {text: info.Host, fg: cYellow, href: url},
+			s(fmt.Sprintf(" port %d", info.TelnetPort), cLGreen)})
+	} else {
+		call = append(call, []seg{s("Telnet ", cLBlue), s(fmt.Sprintf("this address, port %d", info.TelnetPort), cLGreen)})
 	}
-	for _, n := range s.Nodes {
+	if info.SSHPort != 0 {
+		where := fmt.Sprintf("this address, port %d", info.SSHPort)
+		if info.Host != "" {
+			where = fmt.Sprintf("ssh -p %d %s", info.SSHPort, info.Host)
+		}
+		call = append(call, []seg{s("SSH ", cLBlue), s(where, cLGreen)})
+	}
+	call = append(call, []seg{s("SyncTERM, NetRunner or any ANSI terminal works best", cDark)})
+	sc.box("How to call", call...)
+	sc.line()
+
+	var online [][]seg
+	for _, n := range snap.Nodes {
 		if n.Invisible || n.Handle == "" || n.Status == admin.StatusLogin {
 			continue
 		}
@@ -125,17 +217,63 @@ func Page(s *admin.SystemSnapshot, info Info) ([]byte, error) {
 		if act == "" {
 			act = "Online"
 		}
-		on := ""
+		row := []seg{s(clip(n.Handle, 20), cWhite), s(" ── ", cDark), s(clip(act, 28), cLCyan)}
 		if !n.ConnectedAt.IsZero() {
-			on = duration(now.Sub(n.ConnectedAt))
+			row = append(row, s(" ── ", cDark), s(duration(now.Sub(n.ConnectedAt)), cYellow))
 		}
-		d.Callers = append(d.Callers, caller{Handle: n.Handle, Activity: act, On: on})
+		online = append(online, row)
 	}
+	if len(online) == 0 {
+		online = [][]seg{{s("Nobody online right now. Be the first.", cGray)}}
+	}
+	sc.box("Online now", online...)
+	sc.line()
+
+	var stats []seg
+	add := func(label string, v int) {
+		if v < 0 {
+			return
+		}
+		if len(stats) > 0 {
+			stats = append(stats, s("   ", cGray))
+		}
+		stats = append(stats, s(label+" ", cLMagenta), s(fmt.Sprint(v), cWhite))
+	}
+	add("Total users", snap.Counters.TotalUsers)
+	add("Calls today", snap.Counters.CallsToday)
+	if len(stats) > 0 {
+		sc.box("Board stats", stats)
+		sc.line()
+	}
+
+	if info.Visitors > 0 {
+		row := []seg{s("Visitors ", cLMagenta)}
+		for i, ch := range fmt.Sprintf("%06d", info.Visitors) {
+			if i > 0 {
+				row = append(row, s(" ", cGray))
+			}
+			row = append(row, seg{text: string(ch), fg: cWhite, bg: cBlue})
+		}
+		sc.line(row...)
+		sc.line()
+	}
+
+	sc.line(s("this page refreshes every 30 seconds", cDark))
+	sc.bar(fmt.Sprintf("AXiS/3K ── telnet %s ── ANSI", hostOr(info)), cBlue, cCyan)
+	d.Screen = template.HTML(sc.b.String()) //nolint:gosec // every piece went through html.EscapeString
+
 	var buf bytes.Buffer
 	if err := pageTmpl.Execute(&buf, d); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil
+}
+
+func hostOr(info Info) string {
+	if info.Host == "" {
+		return fmt.Sprintf("port %d", info.TelnetPort)
+	}
+	return fmt.Sprintf("%s:%d", info.Host, info.TelnetPort)
 }
 
 func duration(d time.Duration) string {
