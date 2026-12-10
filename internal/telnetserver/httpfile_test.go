@@ -114,7 +114,13 @@ func TestTelnetPortServesRenderedPage(t *testing.T) {
 	}
 	defer func() { _ = l.Close() }()
 	page := HTTPFile{Path: "/", ContentType: "text/html; charset=utf-8",
-		Render: func(r *http.Request) ([]byte, error) { return []byte("<p>hi " + r.Host + "</p>"), nil }}
+		Render: func(r *http.Request) ([]byte, error) {
+			// the page's visitor counter needs the caller's address
+			if !strings.HasPrefix(r.RemoteAddr, "127.0.0.1:") {
+				return []byte("<p>no caller address: " + r.RemoteAddr + "</p>"), nil
+			}
+			return []byte("<p>hi " + r.Host + "</p>"), nil
+		}}
 	go func() {
 		c, err := l.Accept()
 		if err != nil {

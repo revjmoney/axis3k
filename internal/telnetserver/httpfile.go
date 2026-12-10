@@ -89,6 +89,7 @@ func serveHTTP(conn net.Conn, files []HTTPFile) {
 		slog.Info("telnet port: bad web request", "remote", remote, "error", err)
 		return
 	}
+	req.RemoteAddr = remote // http.ReadRequest leaves it empty; the page's visitor counter needs it
 	status, body, ctype := http.StatusNotFound, []byte("not found\n"), "text/plain; charset=utf-8"
 	for _, f := range files {
 		if req.URL.Path != f.Path {
