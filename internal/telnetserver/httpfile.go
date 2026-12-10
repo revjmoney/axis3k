@@ -19,6 +19,9 @@ type HTTPFile struct {
 	Path        string // URL path, e.g. /radnet/axis-latest.jsonl
 	File        string // file on disk, read fresh for each request
 	ContentType string
+	// Render, when set, builds the reply for each request instead of
+	// reading File (a live page such as the board's status page).
+	Render func(r *http.Request) ([]byte, error)
 }
 
 const (
@@ -91,8 +94,16 @@ func serveHTTP(conn net.Conn, files []HTTPFile) {
 		if req.URL.Path != f.Path {
 			continue
 		}
-		if data, err := readFileMax(f.File, httpFileMax); err == nil {
+		var data []byte
+		if f.Render != nil {
+			data, err = f.Render(req)
+		} else {
+			data, err = readFileMax(f.File, httpFileMax)
+		}
+		if err == nil {
 			status, body, ctype = http.StatusOK, data, f.ContentType
+		} else {
+			slog.Warn("telnet port: web page failed", "path", f.Path, "error", err)
 		}
 		break
 	}

@@ -3,6 +3,7 @@ package telnetserver
 import (
 	"bufio"
 	"io"
+	"net/http"
 	"net"
 	"os"
 	"path/filepath"
@@ -104,4 +105,28 @@ func TestTelnetPortKeepsTelnetBytes(t *testing.T) {
 		t.Errorf("quiet client got %q", got)
 	}
 	_ = c.Close()
+}
+
+func TestTelnetPortServesRenderedPage(t *testing.T) {
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = l.Close() }()
+	page := HTTPFile{Path: "/", ContentType: "text/html; charset=utf-8",
+		Render: func(r *http.Request) ([]byte, error) { return []byte("<p>hi " + r.Host + "</p>"), nil }}
+	go func() {
+		c, err := l.Accept()
+		if err != nil {
+			return
+		}
+		defer func() { _ = c.Close() }()
+		if isHTTP, pre := sniffHTTP(c); isHTTP {
+			serveHTTP(&prefixConn{Conn: c, pre: pre}, []HTTPFile{page})
+		}
+	}()
+	got := httpGet(t, l.Addr().String(), "GET / HTTP/1.1\r\nHost: board.example:2322\r\n\r\n")
+	if !strings.HasPrefix(got, "HTTP/1.1 200 OK\r\n") || !strings.Contains(got, "Content-Type: text/html") || !strings.HasSuffix(got, "<p>hi board.example:2322</p>") {
+		t.Errorf("rendered page = %q", got)
+	}
 }

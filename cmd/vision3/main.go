@@ -8,6 +8,7 @@ import (
 	"io"
 	"log/slog"
 	"net"
+	"net/http"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -42,6 +43,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/session"
 	"github.com/ViSiON-3/vision-3-bbs/internal/snoop"
 	"github.com/ViSiON-3/vision-3-bbs/internal/telnetserver"
+	"github.com/ViSiON-3/vision-3-bbs/internal/webstatus"
 	"github.com/ViSiON-3/vision-3-bbs/internal/terminalio"
 	"github.com/ViSiON-3/vision-3-bbs/internal/tosser"
 	"github.com/ViSiON-3/vision-3-bbs/internal/transfer"
@@ -2475,6 +2477,23 @@ func main() {
 		telnetHost := serverConfig.TelnetHost
 		slog.Info("configuring telnet server", "host", telnetHost, "port", telnetPort)
 
+		// The public web page a browser gets on the telnet port: who is
+		// online and how to call in. No addresses, no invisible callers.
+		sshPort := 0
+		if serverConfig.SSHEnabled {
+			sshPort = serverConfig.SSHPort
+		}
+		statusPage := func(r *http.Request) ([]byte, error) {
+			snap := adminServer.Snapshot()
+			if snap == nil {
+				snap = &admin.SystemSnapshot{Time: time.Now(), SystemName: serverConfig.BoardName,
+					Counters: admin.Counters{TotalUsers: -1, CallsToday: -1}}
+			}
+			return webstatus.Page(snap, webstatus.Info{
+				Host: webstatus.HostFromHeader(r.Host), TelnetPort: telnetPort, SSHPort: sshPort,
+			})
+		}
+
 		telnetSrv, telnetErr := telnetserver.NewServer(telnetserver.Config{
 			Port:           telnetPort,
 			Host:           telnetHost,
@@ -2485,6 +2504,14 @@ func main() {
 				Path:        "/radnet/axis-latest.jsonl",
 				File:        filepath.Join(dataPath, "radnet", "outbox", "axis-latest.jsonl"),
 				ContentType: "application/x-ndjson; charset=utf-8",
+			}, {
+				Path:        "/",
+				ContentType: "text/html; charset=utf-8",
+				Render:      statusPage,
+			}, {
+				Path:        "/index.html",
+				ContentType: "text/html; charset=utf-8",
+				Render:      statusPage,
 			}},
 		})
 		if telnetErr != nil {
