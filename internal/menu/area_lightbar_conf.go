@@ -30,6 +30,12 @@ func runChangeMsgConferenceLightbar(c *cmdCtx, args string) (*user.User, string,
 
 	slog.Debug("running CHANGEMSGCONF (lightbar)", "node", nodeNumber)
 
+	// An argument names a menu to open once a conference is picked, so a
+	// main menu key can show this picker first ("RUN:CHANGEMSGCONF MSGMENU":
+	// pick the kind of message bases, then read them). Quitting the picker
+	// stays on the menu it was started from.
+	thenMenu := strings.ToUpper(strings.TrimSpace(args))
+
 	termWidth, termHeight := resolveTermDims(currentUser, c.termWidth, c.termHeight)
 
 	if currentUser == nil {
@@ -121,10 +127,12 @@ func runChangeMsgConferenceLightbar(c *cmdCtx, args string) (*user.User, string,
 			confTag = conf.Tag
 		}
 
-		p.showConfirm("|08[ |15" + confName + " |08] |15Conference Joined!|07")
-
 		slog.Info("user changed conference",
 			"node", nodeNumber, "handle", currentUser.Handle, "id", chosen.id, "tag", confTag, "area", currentUser.CurrentMessageAreaTag)
+		if thenMenu != "" {
+			return true, currentUser, "GOTO:" + thenMenu, nil
+		}
+		p.showConfirm("|08[ |15" + confName + " |08] |15Conference Joined!|07")
 		return true, currentUser, "", nil
 	}
 

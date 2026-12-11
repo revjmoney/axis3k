@@ -104,6 +104,10 @@ type User struct {
 	// NumLogons is TimesCalled
 	TimeLimit   int    `json:"timeLimit"`   // Added for T (in minutes)
 	PrivateNote string `json:"privateNote"` // Added for Z
+	// ShopAnswers records a signup's answers to the shopVouch questions
+	// ("CNC owner: yes, RotatoCAM Pro: no"), for the sysop only; empty when
+	// the questions were not asked.
+	ShopAnswers string `json:"shopAnswers,omitempty"`
 	// Conference tracking for ACS codes C (message conference) and X (file conference)
 	CurrentMsgConferenceID   int            `json:"current_msg_conference_id,omitempty"`
 	CurrentMsgConferenceTag  string         `json:"current_msg_conference_tag,omitempty"`

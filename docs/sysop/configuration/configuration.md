@@ -694,6 +694,14 @@ The two page settings are picked up on config reload without a restart. See
 [Pages](how-to-guides/wfc-console.md#pages) for what the caller and the sysop
 see.
 
+`shopVouch` (off unless set to `true` in config.json) adds two yes/no
+questions to signup, after the location: "Do you own a CNC machine (router,
+mill, lathe, laser or 3D printer)?" and "Are you a RotatoCAM Pro user?". A yes
+to either validates the account at once at `regularUserLevel` and keeps it out
+of the NUV queue; two noes leave the usual review. The answers are kept on the
+account as `shopAnswers` (sysop only, never shown to callers) and in the log
+line for the new user.
+
 `notifySysopNewUser` is deliberately independent of `autoValidateNewUsers`. An
 auto-validated signup leaves nothing to review, but somebody joining is still
 worth knowing at the time it happens, so the page fires either way. The notice

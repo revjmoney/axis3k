@@ -188,6 +188,16 @@ func (e *MenuExecutor) handleNewUserApplication(
 		return nil, err
 	}
 
+	// 8b. The shop questions (shopVouch): a machine owner or RotatoCAM Pro
+	// user is in at once.
+	var shop shopAnswers
+	if e.GetServerConfig().ShopVouch {
+		shop, err = e.promptShopQuestions(s, terminal, outputMode, nodeNumber, termWidth, termHeight)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// 9. Create account. The signup fields go on the record before its
 	// first save, so a save that fails leaves no account rather than one
 	// without them.
@@ -209,6 +219,13 @@ func (e *MenuExecutor) handleNewUserApplication(
 		func(u *user.User) {
 			// The private note with creation date.
 			u.PrivateNote = userNote
+			if e.GetServerConfig().ShopVouch {
+				u.ShopAnswers = shop.summary()
+				if shop.vouched() {
+					u.AccessLevel = e.GetServerConfig().RegularUserLevel
+					u.Validated = true
+				}
+			}
 			u.CreatedAt = time.Now()
 			// Owed the welcome letter once validated; see deliverWelcomeMail.
 			u.WelcomePending = true
@@ -245,7 +262,7 @@ func (e *MenuExecutor) handleNewUserApplication(
 		slog.Info("auto-joining message areas for new user", "node", nodeNumber, "count", len(autoJoinTags), "handle", handle)
 	}
 
-	slog.Info("new user created", "node", nodeNumber, "handle", newUser.Handle, "id", newUser.ID)
+	slog.Info("new user created", "node", nodeNumber, "handle", newUser.Handle, "id", newUser.ID, "validated", newUser.Validated, "shop", newUser.ShopAnswers)
 
 	// Tell any sysop who is online right now. Fires regardless of
 	// AutoValidateNewUsers: an auto-validated signup leaves nothing to review,
@@ -255,7 +272,7 @@ func (e *MenuExecutor) handleNewUserApplication(
 
 	// Add to NUV queue if configured.
 	cfg := e.GetServerConfig()
-	if cfg.UseNUV && cfg.AutoAddNUV {
+	if cfg.UseNUV && cfg.AutoAddNUV && !newUser.Validated {
 		if err := nuvAddCandidate(e.dataDir(), newUser.Handle); err == nil {
 			terminalio.WriteStringCP437(terminal, ansi.ReplacePipeCodes([]byte("\r\n|07Your account has been submitted for community review.\r\n")), outputMode)
 		}

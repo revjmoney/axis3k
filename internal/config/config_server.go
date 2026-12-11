@@ -48,28 +48,28 @@ type ServerConfig struct {
 	// TwitListEnabled turns per-user Twit Lists on board-wide; read it
 	// through TwitListsOn. nil (the key omitted) means on, so upgraded
 	// boards keep filtering. Saved lists are kept while it is off.
-	TwitListEnabled          *bool  `json:"twitListEnabled,omitempty"`
-	TwitListMax              int    `json:"twitListMax"`     // <=0 defaults to 50
-	TwitExemptLevel          int    `json:"twitExemptLevel"` // <=0: only sysops and co-sysops are exempt
-	BoardName                string `json:"boardName"`
-	SysOpName                string `json:"sysOpName"`
-	QWKID                    string `json:"qwkID,omitempty"` // Explicit QWK packet ID; blank = derive from BoardName
-	BBSLocation              string `json:"bbsLocation,omitempty"`
-	Timezone                 string `json:"timezone,omitempty"`
-	SysOpLevel               int    `json:"sysOpLevel"`
-	CoSysOpLevel             int    `json:"coSysOpLevel"`
-	WFCEnabled               bool   `json:"wfcEnabled"`        // Allow remote WFC sysop console (wfc-admin subsystem)
+	TwitListEnabled *bool  `json:"twitListEnabled,omitempty"`
+	TwitListMax     int    `json:"twitListMax"`     // <=0 defaults to 50
+	TwitExemptLevel int    `json:"twitExemptLevel"` // <=0: only sysops and co-sysops are exempt
+	BoardName       string `json:"boardName"`
+	SysOpName       string `json:"sysOpName"`
+	QWKID           string `json:"qwkID,omitempty"` // Explicit QWK packet ID; blank = derive from BoardName
+	BBSLocation     string `json:"bbsLocation,omitempty"`
+	Timezone        string `json:"timezone,omitempty"`
+	SysOpLevel      int    `json:"sysOpLevel"`
+	CoSysOpLevel    int    `json:"coSysOpLevel"`
+	WFCEnabled      bool   `json:"wfcEnabled"` // Allow remote WFC sysop console (wfc-admin subsystem)
 	// WFCPasswordHash is the bcrypt hash of the WFC's optional password for
 	// its Sysop Tools menu and local login; empty means no password. Set it
 	// with `helper wfc password`.
 	WFCPasswordHash string `json:"wfcPasswordHash,omitempty"`
 	// WFCLocalLogin lets the WFC's own key log the sysop on locally from
 	// this machine without the password prompt. Unset means on.
-	WFCLocalLogin *bool `json:"wfcLocalLogin,omitempty"`
-	PageSysopTimeoutSeconds  int    `json:"pageSysopTimeout"`  // How long PAGESYSOP waits for an answer
-	PageSysopCooldownSeconds int    `json:"pageSysopCooldown"` // Minimum gap between one caller's pages
-	InvisibleLevel           int    `json:"invisibleLevel"`    // Access level for invisible logon prompt; 0 = use coSysOpLevel
-	NewUserLevel             int    `json:"newUserLevel"`      // Access level assigned to new signups
+	WFCLocalLogin            *bool `json:"wfcLocalLogin,omitempty"`
+	PageSysopTimeoutSeconds  int   `json:"pageSysopTimeout"`  // How long PAGESYSOP waits for an answer
+	PageSysopCooldownSeconds int   `json:"pageSysopCooldown"` // Minimum gap between one caller's pages
+	InvisibleLevel           int   `json:"invisibleLevel"`    // Access level for invisible logon prompt; 0 = use coSysOpLevel
+	NewUserLevel             int   `json:"newUserLevel"`      // Access level assigned to new signups
 	// AutoValidateNewUsers marks signups validated on creation. Off by
 	// default, so an upgrading system keeps its current behaviour. Note this
 	// does not affect whether they can log in — that is decided by
@@ -106,25 +106,30 @@ type ServerConfig struct {
 	// from the top or bottom edge, so a position holds on any terminal height.
 	// An empty edge reads as the bottom. ToastCenter centers on the caller's
 	// Konfig screen width in place of ToastCol, where column 0 reads as 1.
-	ToastEdge           string `json:"toastEdge"`
-	ToastOffset         int    `json:"toastOffset"`
-	ToastCenter         bool   `json:"toastCenter"`
-	ToastCol            int    `json:"toastCol"`
-	RegularUserLevel    int    `json:"regularUserLevel"`
-	LogonLevel          int    `json:"logonLevel"`
-	AnonymousLevel      int    `json:"anonymousLevel"`
-	SSHPort             int    `json:"sshPort"`
-	SSHHost             string `json:"sshHost"`
-	SSHEnabled          bool   `json:"sshEnabled"`
-	TelnetPort          int    `json:"telnetPort"`
-	TelnetHost          string `json:"telnetHost"`
-	TelnetEnabled       bool   `json:"telnetEnabled"`
+	ToastEdge        string `json:"toastEdge"`
+	ToastOffset      int    `json:"toastOffset"`
+	ToastCenter      bool   `json:"toastCenter"`
+	ToastCol         int    `json:"toastCol"`
+	RegularUserLevel int    `json:"regularUserLevel"`
+	LogonLevel       int    `json:"logonLevel"`
+	AnonymousLevel   int    `json:"anonymousLevel"`
+	SSHPort          int    `json:"sshPort"`
+	SSHHost          string `json:"sshHost"`
+	SSHEnabled       bool   `json:"sshEnabled"`
+	TelnetPort       int    `json:"telnetPort"`
+	TelnetHost       string `json:"telnetHost"`
+	TelnetEnabled    bool   `json:"telnetEnabled"`
 	// PublicHost is the name callers dial, shown on the web status page
 	// (AXiS/3K). Empty shows the address the browser used.
 	PublicHost string `json:"publicHost,omitempty"`
 	// WebTerminalOff turns off the LOG IN tab of the web page: the browser
 	// terminal that calls in over the telnet port (on by default).
 	WebTerminalOff bool `json:"webTerminalOff,omitempty"`
+	// ShopVouch asks every new user whether they own a CNC machine (router,
+	// mill, lathe, laser or 3D printer) and whether they use RotatoCAM Pro.
+	// A yes to either validates the account at once at RegularUserLevel;
+	// two noes leave the usual review (NUV or the sysop) in place.
+	ShopVouch           bool   `json:"shopVouch,omitempty"`
 	MaxNodes            int    `json:"maxNodes"`
 	MaxConnectionsPerIP int    `json:"maxConnectionsPerIP"`
 	IPBlocklistPath     string `json:"ipBlocklistPath"`
