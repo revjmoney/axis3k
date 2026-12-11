@@ -80,6 +80,26 @@ func registerPlaceholderRunnables(registry map[string]RunnableFunc) { // Use loc
 			return nil, "", nil
 		}
 
+		// AXiS/3K: a "builtin" door runs one of the board's own commands
+		// (commands[0], e.g. SHOPCALC), so it can sit in the door menu.
+		if doorConfig.Type == "builtin" {
+			target := ""
+			if len(doorConfig.Commands) > 0 {
+				target = strings.ToUpper(strings.TrimSpace(doorConfig.Commands[0]))
+			}
+			fn, ok := e.RunRegistry[target]
+			if !ok || target == "DOOR:" {
+				slog.Error("builtin door names no board command", "door", doorName, "command", target)
+				return nil, "", nil
+			}
+			args := ""
+			if len(doorConfig.Commands) > 1 {
+				args = strings.Join(doorConfig.Commands[1:], " ")
+			}
+			_, next, err := fn(c, args)
+			return currentUser, next, err
+		}
+
 		// Build door context and execute
 		// Use passed termWidth/termHeight (from user preferences) instead of reading from User struct
 		ctx := buildDoorCtx(e, s, terminal,
@@ -231,6 +251,7 @@ func registerAppRunnables(registry map[string]RunnableFunc) { // Use local Runna
 	registry["LISTNUV"] = runNUVList                                 // List NUV candidates and vote tallies
 	registry["SCANNUV"] = runNUVScan                                 // Vote on pending NUV candidates
 	registry["BBSLIST"] = runBBSList                                 // List BBS directory entries
+	registry["SHOPCALC"] = runShopCalc                               // AXiS/3K: machinist calculators
 	registry["BBSLISTADD"] = runBBSListAdd                           // Add new BBS listing
 	registry["BBSLISTEDIT"] = runBBSListEdit                         // Edit BBS listing (owner or sysop)
 	registry["BBSLISTDELETE"] = runBBSListDelete                     // Delete BBS listing (owner or sysop)

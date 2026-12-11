@@ -1338,7 +1338,7 @@ func checkDoors(configDir, root string, add func(string, doctorSeverity, string,
 			issues++
 			continue
 		}
-		if door.IsRemote() {
+		if door.IsRemote() || door.Type == "builtin" { // builtin: a board command, no program
 			continue
 		}
 		if door.Type == "synchronet_js" || door.Type == "v3_script" {
