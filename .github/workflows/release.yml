@@ -1,0 +1,125 @@
+name: Release
+
+# Builds every AXiS/3K bundle with scripts/release.sh, the same script used
+# by hand, and puts them on a DRAFT release for the sysop to check and
+# publish. A published release is never changed by this workflow.
+#
+#   Tag push:  git tag v1.3000.003 && git push origin v1.3000.003
+#   By hand:   Actions > Release > Run workflow, version 1.3000.003
+#              (builds main; the release and tag are made on publish)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without the v, e.g. 1.3000.003'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # sexyz, binkd and Info-ZIP come unchanged from the upstream ViSiON/3
+      # bundles of this version (see THIRD_PARTY_NOTICES.md).
+      UPSTREAM_REPO: ViSiON-3/vision-3-bbs
+      UPSTREAM_TAG: v0.9.8
+      AXIS3K_THIRDPARTY: ${{ github.workspace }}/.thirdparty
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Version
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            v="${{ inputs.version }}"
+          else
+            v="${GITHUB_REF_NAME}"
+          fi
+          v="${v#v}"
+          case "$v" in
+            *[!0-9.]*|'') echo "bad version: $v" >&2; exit 1 ;;
+          esac
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Cache third-party tools
+        id: tpcache
+        uses: actions/cache@v4
+        with:
+          path: .thirdparty
+          key: thirdparty-${{ env.UPSTREAM_TAG }}-v1
+
+      - name: Third-party tools from the upstream bundles
+        if: steps.tpcache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          dl=$(mktemp -d)
+          gh release download "$UPSTREAM_TAG" -R "$UPSTREAM_REPO" -D "$dl" \
+            -p SHA256SUMS \
+            -p "vision3-bundle-linux-amd64-*.tar.gz" \
+            -p "vision3-bundle-linux-arm64-*.tar.gz" \
+            -p "vision3-bundle-darwin-universal-*.tar.gz" \
+            -p "vision3-bundle-windows-amd64-*.zip"
+          (cd "$dl" && sha256sum --ignore-missing -c SHA256SUMS)
+          pick() { # pick <archive> <target> <names...>
+            local a="$1" t="$2"; shift 2
+            local x; x=$(mktemp -d)
+            case "$a" in *.zip) unzip -q "$a" -d "$x" ;; *) tar -xzf "$a" -C "$x" ;; esac
+            mkdir -p "$AXIS3K_THIRDPARTY/$t"
+            for n in "$@"; do
+              f=$(find "$x" -type f -name "$n" | head -1)
+              [ -n "$f" ] || { echo "no $n in $a" >&2; exit 1; }
+              cp -p "$f" "$AXIS3K_THIRDPARTY/$t/$n"
+            done
+            rm -rf "$x"
+          }
+          pick "$dl"/vision3-bundle-linux-amd64-*.tar.gz linux-amd64 sexyz binkd
+          pick "$dl"/vision3-bundle-linux-arm64-*.tar.gz linux-arm64 sexyz binkd
+          pick "$dl"/vision3-bundle-darwin-universal-*.tar.gz darwin-amd64 sexyz binkd
+          pick "$dl"/vision3-bundle-darwin-universal-*.tar.gz darwin-arm64 sexyz binkd
+          pick "$dl"/vision3-bundle-windows-amd64-*.zip windows-amd64 sexyz.exe binkd.exe zip.exe unzip.exe
+          cp "$dl/SHA256SUMS" "$AXIS3K_THIRDPARTY/upstream-SHA256SUMS"
+          rm -rf "$dl"
+          find "$AXIS3K_THIRDPARTY" -type f | sort
+
+      - name: Build bundles
+        run: bash scripts/release.sh "${{ steps.v.outputs.version }}"
+
+      - name: Keep the bundles as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: axis3k-v${{ steps.v.outputs.version }}
+          path: dist/*
+          retention-days: 14
+
+      - name: Draft release
+        run: |
+          set -euo pipefail
+          tag="v${{ steps.v.outputs.version }}"
+          if state=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$state" != true ]; then
+              echo "::warning::$tag is already published; its files were not changed. The new bundles are in the workflow artifact."
+              exit 0
+            fi
+            gh release upload "$tag" -R "$GITHUB_REPOSITORY" --clobber dist/*.tar.gz dist/*.zip dist/SHA256SUMS
+          else
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "AXiS/3K $tag" --generate-notes \
+              dist/*.tar.gz dist/*.zip dist/SHA256SUMS
+          fi
+          echo "Draft release $tag is ready to check and publish." >> "$GITHUB_STEP_SUMMARY"
