@@ -96,7 +96,7 @@ func writeBatchFile(ctx *DoorCtx, batchPath string) error {
 	for _, cmd := range ctx.Config.Commands {
 		processed := strings.ReplaceAll(cmd, "{NODE}", ctx.NodeNumStr)
 		for key, val := range ctx.Subs {
-			processed = strings.ReplaceAll(processed, key, val)
+			processed = strings.ReplaceAll(processed, key, dosBatchSafe(val))
 		}
 		// In DOS, running a .BAT without CALL replaces the current batch
 		// context — execution never returns, so exitemu would never run.
@@ -368,7 +368,14 @@ func executeDOSDoor(ctx *DoorCtx) error {
 	go func() {
 		defer close(inputDone)
 		var err error
-		left, err = copyDoorInput(ptmx, ctx.Session, readInterrupt, trailer)
+		// In terminal mode the caller's keys are the DOS keyboard, so a
+		// Ctrl-C could break EXTERNAL.BAT ("Terminate batch job") and leave
+		// them at a DOS prompt; those keys never reach dosemu.
+		var in io.Writer = ptmx
+		if !ctx.dosSerial() {
+			in = dosKeyFilter{ptmx}
+		}
+		left, err = copyDoorInput(in, ctx.Session, readInterrupt, trailer)
 		if err != nil && err != io.EOF && !errors.Is(err, os.ErrClosed) {
 			slog.Warn("error copying session stdin to dosemu PTY", "node", ctx.NodeNumber, "error", err)
 		}
@@ -445,4 +452,42 @@ func executeDOSDoor(ctx *DoorCtx) error {
 	executeCleanup(ctx)
 
 	return cmdErr
+}
+
+// dosKeyFilter drops the keys that can break out of a terminal-mode DOS
+// door's batch file: Ctrl-C (break) and Ctrl-^ (dosemu's terminal escape
+// prefix, which reaches its special keys).
+type dosKeyFilter struct{ w io.Writer }
+
+func (f dosKeyFilter) Write(p []byte) (int, error) {
+	out := make([]byte, 0, len(p))
+	for _, b := range p {
+		if b == 0x03 || b == 0x1E {
+			continue
+		}
+		out = append(out, b)
+	}
+	if len(out) > 0 {
+		if _, err := f.w.Write(out); err != nil {
+			return 0, err
+		}
+	}
+	return len(p), nil
+}
+
+// dosBatchSafe makes a substituted value (a caller's handle or real name,
+// say) plain text in EXTERNAL.BAT: characters the batch language acts on
+// (command separators, redirection, pipes, variables, quotes, line breaks)
+// are dropped, so a caller-chosen name cannot add a command.
+func dosBatchSafe(v string) string {
+	return strings.Map(func(r rune) rune {
+		switch r {
+		case '&', '|', '<', '>', '^', '%', '"', 0x7F:
+			return -1
+		}
+		if r < 0x20 {
+			return -1
+		}
+		return r
+	}, v)
 }

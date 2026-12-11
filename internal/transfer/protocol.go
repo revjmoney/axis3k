@@ -187,10 +187,11 @@ func (p *ProtocolConfig) NeedsFileName() bool {
 }
 
 // ValidUploadName reports whether name is safe to save an upload as: a plain
-// file name of letters, digits, '.', '_' and '-', not starting with '.', at
+// file name of letters, digits, '.', '_' and '-', not starting with '.' or
+// '-' (a leading dash would be read as an option by the receive program), at
 // most 64 characters.
 func ValidUploadName(name string) bool {
-	if name == "" || len(name) > 64 || name[0] == '.' {
+	if name == "" || len(name) > 64 || name[0] == '.' || name[0] == '-' {
 		return false
 	}
 	for _, r := range name {
