@@ -320,7 +320,7 @@ the other boards are new enough to sign. Then deploy the new programs, run
 change, and on an instance or bundle install you copy the menu files below.
 
 `bin/binkd` and `bin/sexyz` are unchanged. A source build now needs
-**Go 1.27.4**; with Go's default `GOTOOLCHAIN=auto`, an older installed Go
+**Go 1.27.5**; with Go's default `GOTOOLCHAIN=auto`, an older installed Go
 downloads it for you.
 
 ### 1. Fix ACS warnings before you upgrade
