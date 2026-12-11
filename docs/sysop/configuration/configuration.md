@@ -700,7 +700,33 @@ mill, lathe, laser or 3D printer)?" and "Are you a RotatoCAM Pro user?". A yes
 to either validates the account at once at `regularUserLevel` and keeps it out
 of the NUV queue; two noes leave the usual review. The answers are kept on the
 account as `shopAnswers` (sysop only, never shown to callers) and in the log
-line for the new user.
+line for the new user. A machine owner is also asked, optionally, which
+machines they run; that answer is public and starts their Shop Directory entry
+(`SHOPDIRECTORY`).
+
+`staffLoginLocalOnly` (off unless `true`) lets accounts at `coSysOpLevel` or
+above (`sysOpLevel` when `coSysOpLevel` is 0) log in only from this machine or
+a home network: loopback, private (10/8, 172.16/12, 192.168/16, fc00::/7) and
+link-local addresses. From anywhere else, modem lines included, the login is
+refused with the access-denied string and logged as a security event, so a
+sysop password read off plain telnet is no use to whoever read it. Calling the
+board's public name from inside the house usually arrives from the router's
+public address and is refused too: use the LAN address or the WFC.
+
+`tlsCertFile` and `tlsKeyFile` (PEM; relative paths are from the board folder)
+make the telnet port also answer TLS. A connection that starts a TLS handshake
+gets the web page over `https://`, an encrypted web terminal (`wss://`), or
+telnet over TLS; plain telnet and `http://` keep working on the same port. The
+files are rechecked every minute, so a renewed certificate (from certbot or
+another ACME client) is used without a restart. A pair that fails to load at
+startup leaves the port plain and logs why.
+
+`alertWebhookURL` (empty = off, read at startup) also sends the WFC's sysop
+alerts (new user, page, feedback, upload, board error, failed timed event) to
+the URL as one line of plain text, the way [ntfy](https://ntfy.sh) takes them.
+The text names what happened and the node, never a caller's handle, address or
+message, and at most 20 are sent an hour. An ntfy topic can be read by anyone
+who knows its name, so use a long random one.
 
 `notifySysopNewUser` is deliberately independent of `autoValidateNewUsers`. An
 auto-validated signup leaves nothing to review, but somebody joining is still

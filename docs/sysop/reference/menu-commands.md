@@ -196,6 +196,15 @@ All of these apply to the logged-in user. The stock main menu binds `K` to `USER
 | `BBSLISTDELETE` | none | Asks for an entry number, confirms, and removes it. Owners cannot delete their own entries. | CoSysOp+ |
 | `BBSLISTVERIFY` | none | Toggles the verified flag on an entry. | CoSysOp+ |
 
+## Shop tools (AXiS/3K)
+
+| Command | Data | What it does | Access |
+| --- | --- | --- | --- |
+| `SHOPCALC` | none | Shop Calculator: spindle RPM and surface speed, feed and chip load (inch and metric), tap drills, bolt circle hole positions, inch/mm, a G-code and M-code list and lookup, and starting carbide SFM by material. Results are labelled starting points. | |
+| `SHOPDIRECTORY` | none | Shop Directory: lists validated members by the machines, controller and CAM software they entered, searches by any word, and lets the caller edit their own (public) entry. | |
+
+Both also work from the generated door menu as a door of type `builtin`, whose `commands[0]` names the board command: `{"name": "Shop Calculator", "type": "builtin", "commands": ["SHOPCALC"]}`. A builtin door runs no program and needs no dropfile.
+
 ## Rumors
 
 | Command | Data | What it does | Access |
