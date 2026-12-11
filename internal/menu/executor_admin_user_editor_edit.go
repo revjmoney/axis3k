@@ -190,11 +190,12 @@ func (st *userEditorState) stageRoles() {
 	}
 }
 
-// stageNamedFlags stages an edit of the selected user's named flags, typed
-// as perm.FormatFlagList writes them (beta, donor=2027-01-01) with times in
-// the board's zone, and checked as typed: an undeclared flag, or a new
-// expiry that has already passed, is refused. Leaving a flag out revokes it.
-func (st *userEditorState) stageNamedFlags() {
+// stageNamedFlagsTyped stages an edit of the selected user's named flags,
+// typed as perm.FormatFlagList writes them (beta, donor=2027-01-01) with
+// times in the board's zone, and checked as typed: an undeclared flag, or a
+// new expiry that has already passed, is refused. Leaving a flag out
+// revokes it. The checklist (stageNamedFlags) opens this on T, for expiries.
+func (st *userEditorState) stageNamedFlagsTyped() {
 	sel := st.users[st.selectedIndex]
 	loc := boardLocation()
 	orig := perm.FormatFlagList(sel, loc)

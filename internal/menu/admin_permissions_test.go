@@ -340,9 +340,9 @@ func TestUserEditor_GrantsAndRevokesNamedFlags(t *testing.T) {
 	useRoles(t, `{"roles": [], "flags": [{"name": "donor"}, {"name": "beta"}]}`)
 	env := newMenuEnv(t)
 	input := "j" +
-		"l" + "donr\r" +
-		"l" + "donor=2001-01-01\r" +
-		"l" + "donor=2099-01-01, BETA\r" +
+		"lT" + "donr\r" +
+		"lT" + "donor=2001-01-01\r" +
+		"lT" + "donor=2099-01-01, BETA\r" +
 		"s" + "q"
 	r := env.runCmd("ADMINLISTUSERS", env.sysop, "", input)
 	if r.err != nil {
@@ -372,7 +372,7 @@ func TestUserEditor_GrantsAndRevokesNamedFlags(t *testing.T) {
 		t.Error("FLAG:donor still passes at its expiry")
 	}
 
-	r = env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"l"+strings.Repeat(ueBS, 40)+"beta\r"+"s"+"q")
+	r = env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"lT"+strings.Repeat(ueBS, 40)+"beta\r"+"s"+"q")
 	if r.err != nil {
 		t.Fatalf("err = %v", r.err)
 	}
@@ -382,13 +382,40 @@ func TestUserEditor_GrantsAndRevokesNamedFlags(t *testing.T) {
 	}
 }
 
+// TestUserEditor_NamedFlagsChecklist: [L] opens a checklist of the declared
+// flags; Space ticks, j moves down, Enter stages, and the save grants them
+// with no expiry. Ticking off a flag the user holds revokes it.
+func TestUserEditor_NamedFlagsChecklist(t *testing.T) {
+	useRoles(t, `{"roles": [], "flags": [{"name": "donor", "description": "gave money"}, {"name": "beta"}]}`)
+	env := newMenuEnv(t)
+	r := env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"l"+" "+"j"+" "+"\r"+"s"+"q")
+	if r.err != nil {
+		t.Fatalf("err = %v", r.err)
+	}
+	if !r.has("Named Flags for Caller", "gave money", "Changes saved for Caller.") {
+		t.Errorf("output:\n%s", r.text())
+	}
+	u, _ := env.diskUser(2)
+	if len(u.NamedFlags) != 2 || u.NamedFlags["donor"] != "" || u.NamedFlags["beta"] != "" {
+		t.Fatalf("saved flags = %v", u.NamedFlags)
+	}
+	r = env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"l"+" "+"\r"+"s"+"q")
+	if r.err != nil {
+		t.Fatalf("err = %v", r.err)
+	}
+	u, _ = env.diskUser(2)
+	if _, kept := u.NamedFlags["donor"]; kept || len(u.NamedFlags) != 1 {
+		t.Errorf("after unticking donor: %v", u.NamedFlags)
+	}
+}
+
 // A value longer than the status row scrolls sideways in it rather than
 // wrapping onto the rows below.
 func TestUserEditor_LongFieldInputScrolls(t *testing.T) {
 	useRoles(t, `{"roles": [], "flags": [{"name": "donor"}]}`)
 	env := newMenuEnv(t)
 	long := strings.Repeat("a", 120) + strings.Repeat("b", 30)
-	r := env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"l"+long+ueEsc+"q")
+	r := env.runCmd("ADMINLISTUSERS", env.sysop, "", "j"+"lT"+long+ueEsc+"q")
 	if r.err != nil {
 		t.Fatalf("err = %v", r.err)
 	}

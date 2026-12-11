@@ -53,20 +53,36 @@ func namedFlagsSummary(u *user.User, now time.Time) string {
 // rest are counted.
 const flagsDialogShown = 5
 
-// flagsDialog is the named flags dialog's state.
+// flagsDialog is the named flags dialog's state. It opens as a checklist
+// of the flags configs/roles.json declares; T switches to typing the list
+// (for setting expiries).
 type flagsDialog struct {
-	input textinput.Model
-	err   string
+	choices []perm.FlagChoice
+	cursor  int
+	typing  bool
+	input   textinput.Model
+	err     string
 	// now is when the dialog opened: the grants it lists as live or
 	// expired, and the moment a new expiry must come after.
 	now time.Time
 }
 
-// openFlagsDialog switches to modeNamedFlags with the user's flags.
+// openFlagsDialog switches to modeNamedFlags with the user's flags, as a
+// checklist of the declared flags.
 func (m *Model) openFlagsDialog() {
 	d := &m.flags
 	d.now = time.Now()
-	v := perm.FormatFlagList(m.editingUser(), m.boardLocation)
+	d.choices = perm.FlagChoices(m.roles, m.editingUser(), m.boardLocation, d.now)
+	d.cursor = 0
+	d.typing = false
+	d.err = ""
+	m.mode = modeNamedFlags
+}
+
+// startTyping switches the dialog to the typed list, filled in from the
+// record, for flags with expiries.
+func (d *flagsDialog) startTyping(u *user.User, loc *time.Location) {
+	v := perm.FormatFlagList(u, loc)
 	ti := textinput.New()
 	ti.Prompt = ""
 	// As in the roles and groups dialog: never below what is stored.
@@ -76,26 +92,59 @@ func (m *Model) openFlagsDialog() {
 	ti.CursorEnd()
 	ti.Focus()
 	d.input = ti
+	d.typing = true
 	d.err = ""
-	m.mode = modeNamedFlags
 }
 
-// updateFlags handles keys in the dialog. Enter checks the list against
-// configs/roles.json and the expiries against the clock and, when they are
-// good, stores the flags on the user. Leaving a flag out revokes it. Esc
-// leaves the user as they were.
+// updateFlags handles keys in the dialog. In the checklist Up/Down move,
+// Space ticks or unticks, and Enter stores the ticked flags (a flag kept
+// keeps its expiry). Typed, Enter checks the list against roles.json and
+// the clock. Leaving a flag out revokes it; Esc leaves the user as they
+// were.
 func (m Model) updateFlags(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	d := &m.flags
-	switch msg.Type {
-	case tea.KeyEscape:
+	u := m.editingUser()
+	if msg.Type == tea.KeyEscape {
 		m.mode = modeEdit
 		return m, nil
-	case tea.KeyEnter:
-		if m.rolesErr != nil {
-			d.err = fmt.Sprintf("configs/roles.json can't be read: %v", m.rolesErr)
-			return m, nil
+	}
+	if m.rolesErr != nil && msg.Type == tea.KeyEnter {
+		d.err = fmt.Sprintf("configs/roles.json can't be read: %v", m.rolesErr)
+		return m, nil
+	}
+	if !d.typing {
+		switch msg.String() {
+		case "up", "k":
+			if d.cursor > 0 {
+				d.cursor--
+			}
+		case "down", "j":
+			if d.cursor < len(d.choices)-1 {
+				d.cursor++
+			}
+		case " ", "x":
+			if d.cursor < len(d.choices) {
+				d.choices[d.cursor].On = !d.choices[d.cursor].On
+			}
+		case "t", "T":
+			d.startTyping(u, m.boardLocation)
+		case "enter":
+			var on []string
+			for _, c := range d.choices {
+				if c.On {
+					on = append(on, c.Name)
+				}
+			}
+			flags := perm.ApplyFlagChoices(m.roles, u, on, time.Now())
+			if !perm.SameFlags(flags, u.NamedFlags) {
+				u.NamedFlags = flags
+				m.dirty, m.editDirty = true, true
+			}
+			m.mode = modeEdit
 		}
-		u := m.editingUser()
+		return m, nil
+	}
+	if msg.Type == tea.KeyEnter {
 		flags, err := perm.ParseFlagList(d.input.Value(), m.roles, m.boardLocation, time.Now(), u)
 		if err != nil {
 			d.err = err.Error()
@@ -127,50 +176,76 @@ func (m Model) overlayFlagsDialog(background string) string {
 		pad := (inner - runewidth.StringWidth(text)) / 2
 		return side + dialogTitleStyle.Render(strings.Repeat(" ", pad)+fitCells(text, inner-pad)) + side
 	}
-	head := " Flags   : "
-	view := m.flags.input.View()
-	pad := max(0, inner-runewidth.StringWidth(head)-uitext.ApproximateVisibleLen(view))
-	input := side + dialogTextStyle.Render(head) + view + dialogTextStyle.Render(strings.Repeat(" ", pad)) + side
-
 	u := m.editingUser()
-	zone := "the server's zone"
-	if m.boardLocation != nil && m.boardLocation != time.Local {
-		zone = m.boardLocation.String()
-	}
 	rows := []string{
 		dialogBorderStyle.Render("╔" + strings.Repeat("═", inner) + "╗"),
 		centered("Named Flags for " + u.Handle),
 		line(""),
 	}
-	grants := perm.FlagGrants(u)
-	if len(grants) == 0 {
-		rows = append(rows, line("Has: none"))
-	}
-	for i, g := range grants {
-		if i == flagsDialogShown {
-			rows = append(rows, line(fmt.Sprintf("     and %d more", len(grants)-i)))
-			break
+	if !m.flags.typing {
+		if len(m.flags.choices) == 0 {
+			rows = append(rows, line("No flags are declared in configs/roles.json."))
 		}
-		label := "     "
-		if i == 0 {
-			label = "Has: "
+		for i, c := range m.flags.choices {
+			box := "[ ]"
+			if c.On {
+				box = "[x]"
+			}
+			text := fmt.Sprintf(" %s %-14s %s", box, runewidth.Truncate(c.Name, 14, ""), c.Description)
+			if c.Note != "" {
+				text += " (" + c.Note + ")"
+			}
+			if i == m.flags.cursor {
+				rows = append(rows, side+buttonActiveStyle.Render(fitCells(text, inner))+side)
+			} else {
+				rows = append(rows, line(text[1:]))
+			}
 		}
-		rows = append(rows, line(label+perm.DescribeGrant(g, m.boardLocation, m.flags.now)))
+		rows = append(rows,
+			line(""),
+			line(m.flags.err),
+			centered("[Up/Dn] move  [Space] tick  [Enter] save  [T] type  [Esc] cancel"),
+			dialogBorderStyle.Render("╚"+strings.Repeat("═", inner)+"╝"),
+		)
+	} else {
+		head := " Flags   : "
+		view := m.flags.input.View()
+		pad := max(0, inner-runewidth.StringWidth(head)-uitext.ApproximateVisibleLen(view))
+		input := side + dialogTextStyle.Render(head) + view + dialogTextStyle.Render(strings.Repeat(" ", pad)) + side
+		zone := "the server's zone"
+		if m.boardLocation != nil && m.boardLocation != time.Local {
+			zone = m.boardLocation.String()
+		}
+		grants := perm.FlagGrants(u)
+		if len(grants) == 0 {
+			rows = append(rows, line("Has: none"))
+		}
+		for i, g := range grants {
+			if i == flagsDialogShown {
+				rows = append(rows, line(fmt.Sprintf("     and %d more", len(grants)-i)))
+				break
+			}
+			label := "     "
+			if i == 0 {
+				label = "Has: "
+			}
+			rows = append(rows, line(label+perm.DescribeGrant(g, m.boardLocation, m.flags.now)))
+		}
+		declared := "none"
+		if names := m.roles.FlagNames(); len(names) > 0 {
+			declared = strings.Join(names, ", ")
+		}
+		rows = append(rows,
+			line(""),
+			input,
+			line("Each: name, or name=YYYY-MM-DD or name=YYYY-MM-DD HH:MM to expire"),
+			line("Times: "+zone+"; a date alone is midnight at its start"),
+			line("Declared: "+declared),
+			line(m.flags.err),
+			centered("Leave a flag out to revoke it  [Enter] OK  [Esc] cancel"),
+			dialogBorderStyle.Render("╚"+strings.Repeat("═", inner)+"╝"),
+		)
 	}
-	declared := "none"
-	if names := m.roles.FlagNames(); len(names) > 0 {
-		declared = strings.Join(names, ", ")
-	}
-	rows = append(rows,
-		line(""),
-		input,
-		line("Each: name, or name=YYYY-MM-DD or name=YYYY-MM-DD HH:MM to expire"),
-		line("Times: "+zone+"; a date alone is midnight at its start"),
-		line("Declared: "+declared),
-		line(m.flags.err),
-		centered("Leave a flag out to revoke it  [Enter] OK  [Esc] cancel"),
-		dialogBorderStyle.Render("╚"+strings.Repeat("═", inner)+"╝"),
-	)
 
 	lines := strings.Split(background, "\n")
 	startRow := max((m.height-len(rows))/2, 0)

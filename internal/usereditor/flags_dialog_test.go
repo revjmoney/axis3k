@@ -23,6 +23,9 @@ func flagsModel(t *testing.T, rolesJSON string, u *user.User) Model {
 
 func typeFlags(t *testing.T, m Model, s string) Model {
 	t.Helper()
+	if !m.flags.typing {
+		m = press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("T")})
+	}
 	m.flags.input.SetValue("")
 	return press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(s)})
 }
@@ -32,9 +35,16 @@ func TestFlagsDialogGrantsExpiresAndRevokes(t *testing.T) {
 	u := &user.User{ID: 2, Handle: "Val", AccessLevel: 20, NamedFlags: map[string]string{"beta": past}}
 	m := flagsModel(t, flagsRoles, u)
 	view := m.View()
-	for _, want := range []string{"Named Flags for Val", "Has: beta expired ", "Declared: donor, beta"} {
+	for _, want := range []string{"Named Flags for Val", "[ ] donor", "[ ] beta", "(expired "} {
 		if !strings.Contains(view, want) {
-			t.Errorf("dialog lacks %q:\n%s", want, view)
+			t.Errorf("checklist lacks %q:\n%s", want, view)
+		}
+	}
+	m = press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("T")})
+	view = m.View()
+	for _, want := range []string{"Has: beta expired ", "Declared: donor, beta"} {
+		if !strings.Contains(view, want) {
+			t.Errorf("typed dialog lacks %q:\n%s", want, view)
 		}
 	}
 	// Opening and pressing Enter keeps the expired grant as stored.
@@ -79,6 +89,26 @@ func TestFlagsDialogGrantsExpiresAndRevokes(t *testing.T) {
 	m = press(t, m, key(tea.KeyEscape))
 	if len(m.editingUser().NamedFlags) != 1 {
 		t.Errorf("Esc changed the flags: %v", m.editingUser().NamedFlags)
+	}
+}
+
+func TestFlagsDialogChecklistTicks(t *testing.T) {
+	u := &user.User{ID: 2, Handle: "Val", AccessLevel: 20}
+	m := flagsModel(t, flagsRoles, u)
+	m = press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(" ")})
+	m = press(t, m, key(tea.KeyDown))
+	m = press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(" ")})
+	if !strings.Contains(m.View(), "[x] beta") {
+		t.Fatalf("beta not ticked:\n%s", m.View())
+	}
+	m = press(t, m, tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(" ")})
+	m = press(t, m, key(tea.KeyEnter))
+	got := m.editingUser().NamedFlags
+	if m.mode != modeEdit || !m.dirty || len(got) != 1 || got["donor"] != "" {
+		t.Fatalf("ticked: mode %v, dirty %v, flags %v", m.mode, m.dirty, got)
+	}
+	if _, ok := got["donor"]; !ok {
+		t.Fatalf("donor not granted: %v", got)
 	}
 }
 
