@@ -3,8 +3,8 @@ package telnetserver
 import (
 	"bufio"
 	"io"
-	"net/http"
 	"net"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"

@@ -72,7 +72,9 @@ func FlagUses(root, name string) ([]string, error) {
 		}
 		return err
 	}
-	isJSON := func(p string) bool { return strings.EqualFold(filepath.Ext(p), ".json") && filepath.Base(p) != "roles.json" }
+	isJSON := func(p string) bool {
+		return strings.EqualFold(filepath.Ext(p), ".json") && filepath.Base(p) != "roles.json"
+	}
 	isMenu := func(p string) bool {
 		switch strings.ToLower(filepath.Ext(p)) {
 		case ".cfg", ".mnu", ".bar", ".json":

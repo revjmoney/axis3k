@@ -164,7 +164,9 @@ func TestRunnerDryRunThenReal(t *testing.T) {
 	if !strings.Contains(m.View(), "--dry-run") {
 		t.Errorf("dry run did not pass --dry-run:\n%s", m.View())
 	}
-	m = d.send(keyRune('y'), func(m tea.Model) bool { return len(calls) == 2 && strings.Contains(m.View(), "Finished (exit 0)") && !strings.Contains(m.View(), "for real") })
+	m = d.send(keyRune('y'), func(m tea.Model) bool {
+		return len(calls) == 2 && strings.Contains(m.View(), "Finished (exit 0)") && !strings.Contains(m.View(), "for real")
+	})
 	if len(calls) != 2 || calls[0] != true || calls[1] != false {
 		t.Errorf("Args calls = %v, want [true false]", calls)
 	}

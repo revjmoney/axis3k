@@ -47,7 +47,7 @@ func TestQuoteBannerMatcher(t *testing.T) {
 		"\x1b[1;30m[\x1b[1;37mJ0hnny A1pha \x1b[0;37mSaid\x1b[1;30m]": true, // built-in default
 		"--- Mickey Done ---":           true,
 		"Bucko wrote:":                  true,
-		"--- AXiS/3K v0.9.4/Linux":     false, // tearline
+		"--- AXiS/3K v0.9.4/Linux":      false, // tearline
 		"I said it was done":            false,
 		"":                              false,
 		"Some text that says Done ---x": false,

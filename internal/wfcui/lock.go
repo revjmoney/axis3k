@@ -127,4 +127,3 @@ func (m Model) drawPassword(s *screen, g geometry) {
 	stars := strings.Repeat("*", min(len(m.pwInput), boxW-20))
 	s.textPad(x+2, y+3, boxW-4, "Password: "+stars+"_", cWhite, cBlack)
 }
-

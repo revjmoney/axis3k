@@ -12,10 +12,10 @@ import (
 type step int
 
 const (
-	stepList step = iota
-	stepName      // typing a new flag's name
-	stepDesc      // typing a description (new flag or edit)
-	stepConfirm   // Y/N to delete
+	stepList    step = iota
+	stepName         // typing a new flag's name
+	stepDesc         // typing a description (new flag or edit)
+	stepConfirm      // Y/N to delete
 )
 
 // Model is the Named Flags editor screen.
