@@ -60,7 +60,7 @@ const defaultVersionTemplate = "|15AXiS/3K by Rev. J. Money - %s|07"
 var supersededVersionTemplates = []string{
 	"|15ViSiON/3 Go Edition - v0.1.0 (Pre-Alpha)|07",
 	"|15ViSiON/3 Go Edition - %s|07",
-	"|15AXIS/3K by Rev J Money - %s|07",
+	"|15AXIS/3K by Rev. J. Money - %s|07",
 }
 
 // upgradeVersionTemplate returns the template to use, replacing a superseded

@@ -1,5 +1,5 @@
 // Command axisimport copies the user list from an AXIS BBS users.dat into an
-// AXiS/3K users.json. It is fork-only (AXiS/3K by Rev J Money).
+// AXiS/3K users.json. It is fork-only (AXiS/3K by Rev. J. Money).
 //
 // Every imported account except the sysop's gets one test password, read
 // from standard input so it never lands in a shell history or the process

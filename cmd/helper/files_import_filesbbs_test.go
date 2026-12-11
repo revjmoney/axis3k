@@ -9,7 +9,7 @@ import (
 // AXiS/3K: --files-bbs takes descriptions from the area's FILES.BBS.
 func TestReadFilesBBS(t *testing.T) {
 	dir := t.TempDir()
-	list := "SEVENCRS.MP3 Rev J Money - Seven Crosses Deep\r\n" +
+	list := "SEVENCRS.MP3 Rev. J. Money - Seven Crosses Deep\r\n" +
 		"tool.zip A CNC tool\r\n" +
 		"  | second line\r\n" +
 		"\r\n" +
@@ -22,7 +22,7 @@ func TestReadFilesBBS(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string]string{
-		"SEVENCRS.MP3": "Rev J Money - Seven Crosses Deep",
+		"SEVENCRS.MP3": "Rev. J. Money - Seven Crosses Deep",
 		"TOOL.ZIP":     "A CNC tool\nsecond line",
 		"BARE.TXT":     "",
 	}

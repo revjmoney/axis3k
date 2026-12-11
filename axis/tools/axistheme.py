@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build an AXiS/3K theme folder from an AXIS BBS look.
 
-AXiS/3K by Rev J Money. Starts from a full copy of the stock v3 theme (so
+AXiS/3K by Rev. J. Money. Starts from a full copy of the stock v3 theme (so
 every screen the BBS needs exists), then puts the AXIS look's art on the
 screens AXIS has, and v3's own lightbars where the AXIS art leaves room for
 them (Rev: "the vision lightbars are better"). Menu commands and prompts stay
@@ -196,7 +196,7 @@ def convert_art(data: bytes, screen: str, cfg: dict) -> bytes:
     data = data.replace(b"|{P}", b"|P").replace(b"|{O}", b"|O")
     data = data.replace(b"AXIS MICRO BBS", b"AXiS/3K BBS   ")
     data = data.replace(b"A X I S   M I C R O   B B S", b"A X I S / 3 K   B B S      ")
-    data = data.replace(b"Axis Micro BBS Firmware", b"AXiS/3K by Rev J Money ")
+    data = data.replace(b"Axis Micro BBS Firmware", b"AXiS/3K - Rev. J. Money")
     return data
 
 

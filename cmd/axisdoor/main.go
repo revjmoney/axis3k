@@ -1,5 +1,5 @@
 // Command axisdoor runs a DOS door for AXiS/3K on Windows, where the BBS has
-// no DOS emulator of its own. It is fork-only (AXiS/3K by Rev J Money).
+// no DOS emulator of its own. It is fork-only (AXiS/3K by Rev. J. Money).
 //
 // The BBS starts axisdoor as a native door (STDIO). axisdoor starts the AXIS
 // door runtime (doorhost.exe, an 8086 emulator with a built-in FOSSIL driver

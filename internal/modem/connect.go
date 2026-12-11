@@ -2,7 +2,7 @@
 // the LFD3K-SM LoRa radio modem over USB serial) and turns each call into
 // a normal BBS session.
 //
-// Part of AXiS/3K by Rev J Money (fork of ViSiON/3).
+// Part of AXiS/3K by Rev. J. Money (fork of ViSiON/3).
 package modem
 
 import (
