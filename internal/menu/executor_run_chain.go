@@ -120,6 +120,9 @@ func (st *runLoopState) drawChainedLightbar(result ansi.ProcessAnsiResult) {
 		return
 	}
 	options, err := loadLightbarOptions(st.currentMenuName, st.e)
+	if err == nil {
+		options = st.visibleLightbarOptions(options)
+	}
 	if err != nil || len(options) == 0 {
 		return
 	}

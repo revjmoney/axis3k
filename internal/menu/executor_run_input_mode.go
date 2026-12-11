@@ -42,6 +42,9 @@ func (st *runLoopState) readMenuInput(ansiProcessResult ansi.ProcessAnsiResult, 
 
 		// Load lightbar options from the config directory
 		lightbarOptions, loadErr := loadLightbarOptions(st.currentMenuName, e)
+		if loadErr == nil {
+			lightbarOptions = st.visibleLightbarOptions(lightbarOptions)
+		}
 		if loadErr != nil {
 			slog.Error("failed to load lightbar options", "menu", st.currentMenuName, "error", loadErr)
 			st.isLightbarMenu = false
