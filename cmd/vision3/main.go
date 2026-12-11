@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/tls"
 	"errors"
 	"flag"
 	"fmt"
@@ -2586,12 +2587,33 @@ func main() {
 			}
 		}
 
+		// AXiS/3K: TLS on the telnet port when a certificate is configured.
+		// A bad certificate is logged and the port runs plain, so a failed
+		// renewal can't keep callers out.
+		var telnetTLS *tls.Config
+		if serverConfig.TLSCertFile != "" && serverConfig.TLSKeyFile != "" {
+			boardPath := func(p string) string {
+				if filepath.IsAbs(p) {
+					return p
+				}
+				return filepath.Join(basePath, p)
+			}
+			certFile := boardPath(serverConfig.TLSCertFile)
+			keyFile := boardPath(serverConfig.TLSKeyFile)
+			if c, tlsErr := telnetserver.TLSFromFiles(certFile, keyFile); tlsErr != nil {
+				slog.Error("telnet port TLS off: certificate did not load", "error", tlsErr)
+			} else {
+				telnetTLS = c
+				slog.Info("telnet port also answers TLS (https and wss)", "cert", certFile)
+			}
+		}
 		telnetSrv, telnetErr := telnetserver.NewServer(telnetserver.Config{
 			Port:           telnetPort,
 			Host:           telnetHost,
 			SessionHandler: telnetSessionHandler,
 			HTTPFiles:      httpFiles,
 			WebTerminal:    webTerminal,
+			TLS:            telnetTLS,
 		})
 		if telnetErr != nil {
 			logging.Fatal("failed to create telnet server", "error", telnetErr)

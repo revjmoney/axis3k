@@ -1,6 +1,7 @@
 package telnetserver
 
 import (
+	"crypto/tls"
 	"fmt"
 	"log/slog"
 	"net"
@@ -26,7 +27,15 @@ type Config struct {
 	// WebSocket at WebTerminalPath runs as a telnet connection (see
 	// websocket.go). Needs HTTPFiles.
 	WebTerminal bool
+	// TLS, when set, also accepts encrypted connections on the same port: a
+	// client whose first byte starts a TLS handshake is answered with TLS,
+	// and what it sends inside (a web request, the web terminal's
+	// WebSocket, or telnet) is handled as on a plain connection.
+	TLS *tls.Config
 }
+
+// tlsHandshakeWait bounds a TLS client's handshake.
+const tlsHandshakeWait = 15 * time.Second
 
 // Server is a telnet server that listens for TCP connections
 // and wraps them with telnet protocol handling.
@@ -98,8 +107,23 @@ func (s *Server) handleConnection(conn net.Conn) {
 		slog.Info("telnet connection closed", "remote", remoteAddr)
 	}()
 
-	if len(s.config.HTTPFiles) > 0 {
+	if s.config.TLS != nil || len(s.config.HTTPFiles) > 0 {
 		isHTTP, pre := sniffHTTP(conn)
+		if !isHTTP && s.config.TLS != nil && len(pre) > 0 && pre[0] == tlsRecordHandshake {
+			tc := tls.Server(&prefixConn{Conn: conn, pre: pre}, s.config.TLS)
+			_ = tc.SetDeadline(time.Now().Add(tlsHandshakeWait)) // best-effort handshake deadline
+			if err := tc.Handshake(); err != nil {
+				slog.Info("telnet port: TLS handshake failed", "remote", remoteAddr, "error", err)
+				return
+			}
+			_ = tc.SetDeadline(time.Time{})
+			slog.Info("telnet port: TLS connection", "remote", remoteAddr, "sni", tc.ConnectionState().ServerName)
+			conn = tc
+			isHTTP, pre = false, nil
+			if len(s.config.HTTPFiles) > 0 {
+				isHTTP, pre = sniffHTTP(conn)
+			}
+		}
 		if isHTTP {
 			ws := serveHTTP(&prefixConn{Conn: conn, pre: pre}, s.config.HTTPFiles, s.config.WebTerminal)
 			if ws == nil {
