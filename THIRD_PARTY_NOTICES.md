@@ -61,6 +61,14 @@ https://infozip.sourceforge.net/license.html
 
 ---
 
+## Built into the board
+
+### xterm.js 6.0.0
+
+- **Used for:** the web page's LOG IN tab (the browser terminal), served by the board from the telnet port
+- **License:** MIT, full text in `internal/webterm/assets/XTERM-LICENSE.txt` (also served at `/xterm-license.txt`)
+- **Source:** npm `@xterm/xterm` 6.0.0 (https://github.com/xtermjs/xterm.js), `lib/xterm.js` and `css/xterm.css` unchanged except the source map comment removed
+
 ## Where the bundled binaries come from
 
 AXiS/3K release bundles ship `bin/sexyz` and `bin/binkd` (plus `zip.exe` and
