@@ -221,6 +221,7 @@ func (e *MenuExecutor) handleNewUserApplication(
 			u.PrivateNote = userNote
 			if e.GetServerConfig().ShopVouch {
 				u.ShopAnswers = shop.summary()
+				u.Machines = shop.machines
 				if shop.vouched() {
 					u.AccessLevel = e.GetServerConfig().RegularUserLevel
 					u.Validated = true

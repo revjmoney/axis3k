@@ -252,6 +252,7 @@ func registerAppRunnables(registry map[string]RunnableFunc) { // Use local Runna
 	registry["SCANNUV"] = runNUVScan                                 // Vote on pending NUV candidates
 	registry["BBSLIST"] = runBBSList                                 // List BBS directory entries
 	registry["SHOPCALC"] = runShopCalc                               // AXiS/3K: machinist calculators
+	registry["SHOPDIRECTORY"] = runShopDirectory                     // AXiS/3K: who builds with what
 	registry["BBSLISTADD"] = runBBSListAdd                           // Add new BBS listing
 	registry["BBSLISTEDIT"] = runBBSListEdit                         // Edit BBS listing (owner or sysop)
 	registry["BBSLISTDELETE"] = runBBSListDelete                     // Delete BBS listing (owner or sysop)

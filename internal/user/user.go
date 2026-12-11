@@ -108,6 +108,12 @@ type User struct {
 	// ("CNC owner: yes, RotatoCAM Pro: no"), for the sysop only; empty when
 	// the questions were not asked.
 	ShopAnswers string `json:"shopAnswers,omitempty"`
+	// The shop profile (AXiS/3K): what the caller builds with, free text
+	// they typed, shown to every caller in the Shop Directory. Empty = not
+	// given. Each is at most ShopFieldMax characters.
+	Machines    string `json:"machines,omitempty"`
+	Controller  string `json:"controller,omitempty"`
+	CAMSoftware string `json:"camSoftware,omitempty"`
 	// Conference tracking for ACS codes C (message conference) and X (file conference)
 	CurrentMsgConferenceID   int            `json:"current_msg_conference_id,omitempty"`
 	CurrentMsgConferenceTag  string         `json:"current_msg_conference_tag,omitempty"`
