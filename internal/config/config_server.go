@@ -141,6 +141,11 @@ type ServerConfig struct {
 	// page and an encrypted web terminal (wss://), and telnet over TLS for
 	// clients that offer it. Both empty = off. A renewed certificate is
 	// picked up within a minute, without a restart.
+	// AlertWebhookURL, when set, also sends the WFC's sysop alerts (new
+	// user, page, feedback, upload, board error, failed event) to this URL
+	// as one line of plain text, ntfy style. No handles or addresses are
+	// sent. Read at startup.
+	AlertWebhookURL     string `json:"alertWebhookURL,omitempty"`
 	TLSCertFile         string `json:"tlsCertFile,omitempty"`
 	TLSKeyFile          string `json:"tlsKeyFile,omitempty"`
 	MaxNodes            int    `json:"maxNodes"`

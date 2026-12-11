@@ -2222,6 +2222,10 @@ func main() {
 	menuExecutor.Pager = adminServer
 	errorAlerts.Store(adminServer)
 	go adminServer.Run(context.Background())
+	if serverConfig.AlertWebhookURL != "" {
+		go runAlertWebhook(context.Background(), adminServer, serverConfig.AlertWebhookURL, serverConfig.BoardName)
+		slog.Info("sysop alerts also go to the alert webhook")
+	}
 
 	if ftnErr == nil && len(ftnConfig.Networks) > 0 && !ftnConfig.Binkd.Enabled {
 		slog.Info("internal FTN tosser disabled, use v3mail for toss/scan or enable the binkd mailer")
