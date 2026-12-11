@@ -129,7 +129,20 @@ type ServerConfig struct {
 	// mill, lathe, laser or 3D printer) and whether they use RotatoCAM Pro.
 	// A yes to either validates the account at once at RegularUserLevel;
 	// two noes leave the usual review (NUV or the sysop) in place.
-	ShopVouch           bool   `json:"shopVouch,omitempty"`
+	ShopVouch bool `json:"shopVouch,omitempty"`
+	// StaffLoginLocalOnly lets accounts at coSysOpLevel or above log in only
+	// from this machine or a home network (loopback, private and link-local
+	// addresses). From anywhere else, including modem lines, their login is
+	// refused like a wrong password, so a sysop password sent in the clear
+	// over the internet is useless to whoever reads it.
+	StaffLoginLocalOnly bool `json:"staffLoginLocalOnly,omitempty"`
+	// TLSCertFile and TLSKeyFile (PEM; relative paths are from the board
+	// folder) make the telnet port also answer TLS: https:// for the web
+	// page and an encrypted web terminal (wss://), and telnet over TLS for
+	// clients that offer it. Both empty = off. A renewed certificate is
+	// picked up within a minute, without a restart.
+	TLSCertFile         string `json:"tlsCertFile,omitempty"`
+	TLSKeyFile          string `json:"tlsKeyFile,omitempty"`
 	MaxNodes            int    `json:"maxNodes"`
 	MaxConnectionsPerIP int    `json:"maxConnectionsPerIP"`
 	IPBlocklistPath     string `json:"ipBlocklistPath"`

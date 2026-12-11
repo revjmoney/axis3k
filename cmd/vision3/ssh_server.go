@@ -67,7 +67,16 @@ func sshPasswordHandler(ctx ssh.Context, password string) bool {
 
 	// The connection is always accepted: a caller whose SSH login doesn't
 	// pre-authenticate gets the BBS LOGIN menu instead.
-	if authedUser := sshPreAuthenticate(userMgr, connectionTracker, username, password, extractIP(ctx.RemoteAddr())); authedUser != nil {
+	ip := extractIP(ctx.RemoteAddr())
+	// staffLoginLocalOnly: a sysop-level account from outside home is not
+	// pre-authenticated; the LOGIN menu refuses it there.
+	if userMgr != nil && menuExecutor != nil {
+		if u, found := userMgr.GetUser(username); found && u != nil && menuExecutor.GetServerConfig().StaffLoginRefused(u.AccessLevel, ip) {
+			logging.Security("staff SSH pre-auth skipped from outside the home network", "user", username, "ip", ip)
+			return true
+		}
+	}
+	if authedUser := sshPreAuthenticate(userMgr, connectionTracker, username, password, ip); authedUser != nil {
 		ctx.SetValue(sshAuthUserKey{}, authedUser)
 	}
 	return true

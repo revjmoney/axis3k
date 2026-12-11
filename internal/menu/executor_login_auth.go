@@ -202,6 +202,17 @@ func runAuthenticate(c *cmdCtx, args string) (*user.User, string, error) {
 		return nil, "", nil // Insufficient level, treat as failed login
 	}
 
+	// AXiS/3K: sysop-level accounts log in only from home (staffLoginLocalOnly).
+	if cfg.StaffLoginRefused(authUser.AccessLevel, remoteIP) {
+		logging.Security("staff login refused from outside the home network", "node", nodeNumber, "handle", username, "ip", remoteIP)
+		terminalio.WriteProcessedBytes(terminal, []byte(ansi.MoveCursor(errorRow, 1)), outputMode)
+		if wErr := e.writeString(terminal, outputMode, e.Strings().ExecAccessDenied); wErr != nil {
+			slog.Error("failed writing access denied message", "error", wErr)
+		}
+		uiPause(1 * time.Second)
+		return nil, "", nil
+	}
+
 	// Admit the login: the IP's failed attempts are cleared and the call is
 	// recorded, unless another login locked the IP out meanwhile.
 	authUser, admitted := e.admitLogin(userManager, authUser.Handle, remoteIP, nodeNumber)
