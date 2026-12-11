@@ -80,16 +80,35 @@ func (c *prefixConn) Read(p []byte) (int, error) {
 	return c.Conn.Read(p)
 }
 
-// serveHTTP answers one web request on conn from files, then returns.
-func serveHTTP(conn net.Conn, files []HTTPFile) {
+// serveHTTP answers one web request on conn from files, then returns. When
+// webTerminal is on and the request opens a WebSocket at WebTerminalPath
+// from the board's own page, it returns the socket instead, for the caller
+// to run as a telnet connection; otherwise it returns nil.
+func serveHTTP(conn net.Conn, files []HTTPFile, webTerminal bool) net.Conn {
 	remote := conn.RemoteAddr().String()
 	_ = conn.SetDeadline(time.Now().Add(httpRequestWait)) // best-effort request deadline
-	req, err := http.ReadRequest(bufio.NewReader(io.LimitReader(conn, httpHeaderMax)))
+	br := bufio.NewReader(io.LimitReader(conn, httpHeaderMax))
+	req, err := http.ReadRequest(br)
 	if err != nil {
 		slog.Info("telnet port: bad web request", "remote", remote, "error", err)
-		return
+		return nil
 	}
 	req.RemoteAddr = remote // http.ReadRequest leaves it empty; the page's visitor counter needs it
+	if webTerminal && req.URL.Path == WebTerminalPath && isWebSocketUpgrade(req) {
+		if !sameOrigin(req) {
+			slog.Warn("telnet port: web terminal refused, foreign page", "remote", remote, "origin", req.Header.Get("Origin"))
+			_, _ = conn.Write([]byte("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")) // best-effort reply
+			return nil
+		}
+		_ = conn.SetDeadline(time.Time{}) // the session sets its own
+		ws, err := upgradeWebSocket(conn, br, req)
+		if err != nil {
+			slog.Info("telnet port: web terminal handshake failed", "remote", remote, "error", err)
+			return nil
+		}
+		slog.Info("telnet port: web terminal connection", "remote", remote)
+		return ws
+	}
 	status, body, ctype := http.StatusNotFound, []byte("not found\n"), "text/plain; charset=utf-8"
 	for _, f := range files {
 		if req.URL.Path != f.Path {
@@ -115,6 +134,7 @@ func serveHTTP(conn net.Conn, files []HTTPFile) {
 		body = nil
 	}
 	_, _ = conn.Write(append([]byte(head), body...)) // best-effort reply
+	return nil
 }
 
 func readFileMax(path string, max int64) ([]byte, error) {

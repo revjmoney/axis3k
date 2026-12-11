@@ -122,6 +122,9 @@ type ServerConfig struct {
 	// PublicHost is the name callers dial, shown on the web status page
 	// (AXiS/3K). Empty shows the address the browser used.
 	PublicHost string `json:"publicHost,omitempty"`
+	// WebTerminalOff turns off the LOG IN tab of the web page: the browser
+	// terminal that calls in over the telnet port (on by default).
+	WebTerminalOff bool `json:"webTerminalOff,omitempty"`
 	MaxNodes            int    `json:"maxNodes"`
 	MaxConnectionsPerIP int    `json:"maxConnectionsPerIP"`
 	IPBlocklistPath     string `json:"ipBlocklistPath"`

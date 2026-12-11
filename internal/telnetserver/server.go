@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net"
 	"sync"
+	"time"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/util"
 )
@@ -21,6 +22,10 @@ type Config struct {
 	// telnet port (see httpfile.go). Each new connection then waits up to
 	// httpSniffWait for a web request before telnet starts.
 	HTTPFiles []HTTPFile
+	// WebTerminal lets the board's web page call in from a browser: a
+	// WebSocket at WebTerminalPath runs as a telnet connection (see
+	// websocket.go). Needs HTTPFiles.
+	WebTerminal bool
 }
 
 // Server is a telnet server that listens for TCP connections
@@ -71,6 +76,8 @@ func (s *Server) ListenAndServe() error {
 				return nil // Clean shutdown
 			}
 			slog.Error("telnet accept error", "error", err)
+			// Out of file descriptors and the like: don't spin.
+			time.Sleep(100 * time.Millisecond)
 			continue
 		}
 
@@ -94,10 +101,12 @@ func (s *Server) handleConnection(conn net.Conn) {
 	if len(s.config.HTTPFiles) > 0 {
 		isHTTP, pre := sniffHTTP(conn)
 		if isHTTP {
-			serveHTTP(&prefixConn{Conn: conn, pre: pre}, s.config.HTTPFiles)
-			return
-		}
-		if len(pre) > 0 {
+			ws := serveHTTP(&prefixConn{Conn: conn, pre: pre}, s.config.HTTPFiles, s.config.WebTerminal)
+			if ws == nil {
+				return
+			}
+			conn = ws
+		} else if len(pre) > 0 {
 			conn = &prefixConn{Conn: conn, pre: pre}
 		}
 	}

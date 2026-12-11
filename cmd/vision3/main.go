@@ -54,6 +54,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/v3net/protocol"
 	"github.com/ViSiON-3/vision-3-bbs/internal/version"
 	"github.com/ViSiON-3/vision-3-bbs/internal/webstatus"
+	"github.com/ViSiON-3/vision-3-bbs/internal/webterm"
 	"github.com/ViSiON-3/vision-3-bbs/internal/winch"
 )
 
@@ -2499,6 +2500,9 @@ func main() {
 		// Visitor counter: the total lives in data/webstatus/visitors.txt;
 		// caller addresses stay in memory only (repeat loads within 30
 		// minutes, such as the page's own refresh, are not counted).
+		// The LOG IN tab: a browser terminal over the telnet port, which
+		// runs every web caller through the normal telnet session.
+		webTerminal := !serverConfig.WebTerminalOff
 		visitors := webstatus.NewCounter(filepath.Join(dataPath, "webstatus", "visitors.txt"))
 		weatherTab := func() string {
 			if place, ok := menuExecutor.WeatherPlace(); ok {
@@ -2527,13 +2531,13 @@ func main() {
 			}
 			return webstatus.Page(snap, webstatus.Info{
 				Host: pageHost(r), TelnetPort: telnetPort, Logo: logo, Visitors: count,
-				WeatherTab: weatherTab(),
+				WeatherTab: weatherTab(), LoginTab: webTerminal,
 			})
 		}
 		// The weather tab shows the login WEATHER step's screen; with no
 		// WEATHER step in login.json there is no tab (and /weather is empty).
 		weatherPage := func(r *http.Request) ([]byte, error) {
-			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab()}
+			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: webTerminal}
 			if info.WeatherTab == "" {
 				return nil, errors.New("no WEATHER step in login.json")
 			}
@@ -2544,30 +2548,50 @@ func main() {
 			}
 			return webstatus.WeatherPage(serverConfig.BoardName, screen, info)
 		}
+		httpFiles := []telnetserver.HTTPFile{{
+			// The nightly RadNet exchange's newest export, for RadNet
+			// stations to fetch (helper radnet exchange writes it).
+			Path:        "/radnet/axis-latest.jsonl",
+			File:        filepath.Join(dataPath, "radnet", "outbox", "axis-latest.jsonl"),
+			ContentType: "application/x-ndjson; charset=utf-8",
+		}, {
+			Path:        "/",
+			ContentType: "text/html; charset=utf-8",
+			Render:      statusPage,
+		}, {
+			Path:        "/index.html",
+			ContentType: "text/html; charset=utf-8",
+			Render:      statusPage,
+		}, {
+			Path:        "/weather",
+			ContentType: "text/html; charset=utf-8",
+			Render:      weatherPage,
+		}}
+		if webTerminal {
+			httpFiles = append(httpFiles, telnetserver.HTTPFile{
+				Path:        "/login",
+				ContentType: "text/html; charset=utf-8",
+				Render: func(r *http.Request) ([]byte, error) {
+					return webstatus.LoginPage(serverConfig.BoardName, webstatus.Info{
+						Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: true,
+					})
+				},
+			})
+			for _, a := range webterm.Assets() {
+				data := a.Data
+				httpFiles = append(httpFiles, telnetserver.HTTPFile{
+					Path: a.Path, ContentType: a.ContentType,
+					Render: func(*http.Request) ([]byte, error) { return data, nil },
+				})
+			}
+		}
 
 		telnetSrv, telnetErr := telnetserver.NewServer(telnetserver.Config{
 			Port:           telnetPort,
 			Host:           telnetHost,
 			SessionHandler: telnetSessionHandler,
-			// The nightly RadNet exchange's newest export, for RadNet
-			// stations to fetch (helper radnet exchange writes it).
-			HTTPFiles: []telnetserver.HTTPFile{{
-				Path:        "/radnet/axis-latest.jsonl",
-				File:        filepath.Join(dataPath, "radnet", "outbox", "axis-latest.jsonl"),
-				ContentType: "application/x-ndjson; charset=utf-8",
-			}, {
-				Path:        "/",
-				ContentType: "text/html; charset=utf-8",
-				Render:      statusPage,
-			}, {
-				Path:        "/index.html",
-				ContentType: "text/html; charset=utf-8",
-				Render:      statusPage,
-			}, {
-				Path:        "/weather",
-				ContentType: "text/html; charset=utf-8",
-				Render:      weatherPage,
-			}},
+			HTTPFiles:      httpFiles,
+			WebTerminal:    webTerminal,
 		})
 		if telnetErr != nil {
 			logging.Fatal("failed to create telnet server", "error", telnetErr)

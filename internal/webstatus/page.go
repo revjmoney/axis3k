@@ -26,9 +26,18 @@ type Info struct {
 	Logo []byte
 	// Visitors is the web page's visitor count; 0 hides the counter.
 	Visitors int
-	// WeatherTab names the weather tab (/weather); empty for no tabs.
+	// WeatherTab names the weather tab (/weather); empty for none.
 	WeatherTab string
+	// LoginTab adds the LOG IN tab (/login, the web terminal).
+	LoginTab bool
 }
+
+// Which page a tab row is drawn on.
+const (
+	tabStatus = iota
+	tabWeather
+	tabLogin
+)
 
 // DOS color indexes (SGR order, as dosColors).
 const (
@@ -127,10 +136,13 @@ func (sc *screen) box(title string, rows ...[]seg) {
 	sc.line(s("╚"+strings.Repeat("═", boxW-2)+"╝", edge))
 }
 
+// hasTabs reports whether the board's pages have a tab row.
+func (info Info) hasTabs() bool { return info.WeatherTab != "" || info.LoginTab }
+
 // tabs writes the page tabs, the current one lit; nothing when the board
-// has no weather tab.
-func (sc *screen) tabs(info Info, weather bool) {
-	if info.WeatherTab == "" {
+// has neither a weather nor a login tab.
+func (sc *screen) tabs(info Info, current int) {
+	if !info.hasTabs() {
 		return
 	}
 	tab := func(label, href string, on bool) seg {
@@ -139,8 +151,15 @@ func (sc *screen) tabs(info Info, weather bool) {
 		}
 		return seg{text: "[ " + label + " ]", fg: cLCyan, href: href}
 	}
+	row := []seg{tab("BBS STATUS", "/", current == tabStatus)}
+	if info.WeatherTab != "" {
+		row = append(row, s("   ", cGray), tab(info.WeatherTab, "/weather", current == tabWeather))
+	}
+	if info.LoginTab {
+		row = append(row, s("   ", cGray), tab("LOG IN", "/login", current == tabLogin))
+	}
 	sc.line()
-	sc.line(tab("BBS STATUS", "/", !weather), s("   ", cGray), tab(info.WeatherTab, "/weather", weather))
+	sc.line(row...)
 	sc.line()
 }
 
@@ -200,8 +219,8 @@ func Page(snap *admin.SystemSnapshot, info Info) ([]byte, error) {
 
 	var sc screen
 	sc.bar(fmt.Sprintf("%s ── web status ── %s", name, now.Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
-	sc.tabs(info, false)
-	if info.WeatherTab == "" {
+	sc.tabs(info, tabStatus)
+	if !info.hasTabs() {
 		sc.line()
 	}
 	sc.line(s("»» ", cDark), s(name, cLCyan), s(" ««", cDark))
@@ -301,7 +320,7 @@ func WeatherPage(name string, screenANS []byte, info Info) ([]byte, error) {
 	d := pageData{Name: name}
 	var sc screen
 	sc.bar(fmt.Sprintf("%s ── %s ── %s", name, strings.ToLower(info.WeatherTab), time.Now().Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
-	sc.tabs(info, true)
+	sc.tabs(info, tabWeather)
 	if len(screenANS) > 0 {
 		// ANSIToHTML escapes all text and adds only its own spans.
 		sc.b.Write(ANSIToHTML(screenANS))

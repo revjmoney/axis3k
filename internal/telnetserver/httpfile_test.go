@@ -36,7 +36,7 @@ func httpTestServer(t *testing.T) (string, chan string) {
 				defer func() { _ = c.Close() }()
 				isHTTP, pre := sniffHTTP(c)
 				if isHTTP {
-					serveHTTP(&prefixConn{Conn: c, pre: pre}, s.config.HTTPFiles)
+					serveHTTP(&prefixConn{Conn: c, pre: pre}, s.config.HTTPFiles, false)
 					return
 				}
 				pc := &prefixConn{Conn: c, pre: pre}
@@ -128,7 +128,7 @@ func TestTelnetPortServesRenderedPage(t *testing.T) {
 		}
 		defer func() { _ = c.Close() }()
 		if isHTTP, pre := sniffHTTP(c); isHTTP {
-			serveHTTP(&prefixConn{Conn: c, pre: pre}, []HTTPFile{page})
+			serveHTTP(&prefixConn{Conn: c, pre: pre}, []HTTPFile{page}, false)
 		}
 	}()
 	got := httpGet(t, l.Addr().String(), "GET / HTTP/1.1\r\nHost: board.example:2322\r\n\r\n")
