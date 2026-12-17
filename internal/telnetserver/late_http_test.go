@@ -3,6 +3,7 @@ package telnetserver
 import (
 	"io"
 	"net"
+	"strings"
 	"testing"
 	"time"
 )
@@ -69,5 +70,24 @@ func TestLateWebRequestHangsUp(t *testing.T) {
 func TestLateKeystrokesStillReachTheSession(t *testing.T) {
 	if got := lateHTTPSession(t, "GET LOST\r"); got != "GET LOST\r" {
 		t.Errorf("session read %q, want the keys", got)
+	}
+}
+
+// A browser's spare connection that is used a few seconds after it opened
+// (Chrome opens several with a page and retries on them) gets the page: the
+// port waits long enough for it before starting telnet.
+func TestWebRequestAFewSecondsLateIsServed(t *testing.T) {
+	addr, _ := httpTestServer(t)
+	c, err := net.Dial("tcp", addr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = c.Close() }()
+	time.Sleep(2 * time.Second)
+	_, _ = c.Write([]byte("GET /radnet/latest.jsonl HTTP/1.1\r\nHost: x\r\n\r\n"))
+	_ = c.SetReadDeadline(time.Now().Add(3 * time.Second))
+	b, _ := io.ReadAll(c)
+	if !strings.HasPrefix(string(b), "HTTP/1.1 200 OK\r\n") {
+		t.Errorf("late GET = %q", b)
 	}
 }

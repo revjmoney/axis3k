@@ -26,10 +26,13 @@ type HTTPFile struct {
 }
 
 const (
-	// httpSniffWait is how long a new connection is watched for a web
-	// request before telnet negotiation starts. A web client speaks first;
-	// telnet clients and modems wait for the board, or send telnet codes.
-	httpSniffWait   = 250 * time.Millisecond
+	// httpSniffWait is how long a new connection that sends nothing is
+	// watched for a web request before telnet negotiation starts. A client
+	// that sends telnet codes or keys goes on at once; only a silent one
+	// waits. It is long because Chrome opens spare connections with a page
+	// and uses them seconds later (1 to 5 s seen); one that got the telnet
+	// greeting first could not be used for the page or the web terminal.
+	httpSniffWait   = 6 * time.Second
 	httpRequestWait = 10 * time.Second
 	httpHeaderMax   = 16 << 10
 	httpFileMax     = 16 << 20

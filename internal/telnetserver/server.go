@@ -21,7 +21,8 @@ type Config struct {
 	SessionHandler SessionHandler
 	// HTTPFiles, when set, lets a web client download these files from the
 	// telnet port (see httpfile.go). Each new connection then waits up to
-	// httpSniffWait for a web request before telnet starts.
+	// httpSniffWait, if it sends nothing, for a web request before telnet
+	// starts.
 	HTTPFiles []HTTPFile
 	// WebTerminal lets the board's web page call in from a browser: a
 	// WebSocket at WebTerminalPath runs as a telnet connection (see
@@ -109,6 +110,10 @@ func (s *Server) handleConnection(conn net.Conn) {
 
 	if s.config.TLS != nil || len(s.config.HTTPFiles) > 0 {
 		isHTTP, pre := sniffHTTP(conn)
+		if len(pre) == 0 {
+			// Tells the sysop which callers' clients wait out httpSniffWait.
+			slog.Info("telnet port: client sent nothing, telnet starts after the web wait", "remote", remoteAddr, "wait", httpSniffWait)
+		}
 		if !isHTTP && s.config.TLS != nil && len(pre) > 0 && pre[0] == tlsRecordHandshake {
 			tc := tls.Server(&prefixConn{Conn: conn, pre: pre}, s.config.TLS)
 			_ = tc.SetDeadline(time.Now().Add(tlsHandshakeWait)) // best-effort handshake deadline

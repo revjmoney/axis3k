@@ -101,7 +101,7 @@ func TestTelnetPortKeepsTelnetBytes(t *testing.T) {
 	start := time.Now()
 	time.Sleep(httpSniffWait + 100*time.Millisecond)
 	_, _ = c.Write([]byte("late!"))
-	if got := <-sessions; got != "late!" || time.Since(start) > 2*time.Second {
+	if got := <-sessions; got != "late!" || time.Since(start) > httpSniffWait+2*time.Second {
 		t.Errorf("quiet client got %q", got)
 	}
 	_ = c.Close()
