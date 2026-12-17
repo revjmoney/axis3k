@@ -680,12 +680,17 @@ func remoteIPFromSession(s ssh.Session) string {
 	return strings.Trim(host, "[]")
 }
 
-func (e *MenuExecutor) showUndefinedMenuInput(terminal *term.Terminal, outputMode ansi.OutputMode, nodeNumber int) {
+// showUndefinedMenuInput tells the caller the key is not a command. It
+// returns the write error, if any: a caller who can't be written to has
+// usually hung up, and the notice is not shown or paused on.
+func (e *MenuExecutor) showUndefinedMenuInput(terminal *term.Terminal, outputMode ansi.OutputMode, nodeNumber int) error {
 	errMsg := e.Strings().ExecUnknownCommand
 	if wErr := e.writeString(terminal, outputMode, errMsg); wErr != nil {
 		slog.Error("failed writing unknown command message", "node", nodeNumber, "error", wErr)
+		return wErr
 	}
 	uiPause(500 * time.Millisecond)
+	return nil
 }
 
 // setUserMsgConference updates the user's current message conference based on a conference ID.

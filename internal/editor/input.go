@@ -579,6 +579,11 @@ func (ih *InputHandler) Close() {
 func (ih *InputHandler) CloseAndWait() {
 	ih.Close()
 	if ih.readInterrupt != nil {
+		// The goroutine may be blocked queueing a byte (the queue is full),
+		// where it cannot see the interrupt; the bytes are dropped with the
+		// handler anyway, so empty the queue until it closes it.
+		for range ih.incoming {
+		}
 		<-ih.done
 	}
 }

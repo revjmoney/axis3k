@@ -141,7 +141,12 @@ func (e *MenuExecutor) RunMatrixScreen(
 				newIndex = idx
 				selectionMade = true
 			} else {
-				e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
+				if e.showUndefinedMenuInput(terminal, outputMode, nodeNumber) != nil {
+					// The caller has gone; what is still queued (a browser's
+					// request sent to the telnet port, say) is not theirs to
+					// answer key by key.
+					return "DISCONNECT", nil, io.EOF
+				}
 				_ = drawMatrixScreen(terminal, ansBackground, options, selectedIndex, outputMode) // best-effort redraw
 			}
 		}
