@@ -130,8 +130,13 @@ func (s *Server) handleConnection(conn net.Conn) {
 				return
 			}
 			conn = ws
-		} else if len(pre) > 0 {
-			conn = &prefixConn{Conn: conn, pre: pre}
+		} else {
+			if len(pre) > 0 {
+				conn = &prefixConn{Conn: conn, pre: pre}
+			}
+			if len(s.config.HTTPFiles) > 0 {
+				conn = &lateHTTPConn{Conn: conn}
+			}
 		}
 	}
 

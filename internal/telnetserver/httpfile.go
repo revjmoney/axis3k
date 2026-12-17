@@ -2,6 +2,7 @@ package telnetserver
 
 import (
 	"bufio"
+	"bytes"
 	"fmt"
 	"io"
 	"log/slog"
@@ -62,6 +63,45 @@ func sniffHTTP(conn net.Conn) (bool, []byte) {
 			return false, got
 		}
 	}
+}
+
+// lateHTTPConn hangs up on a connection whose first bytes are a web request
+// that came after sniffHTTP stopped waiting. A browser opens a spare
+// connection with a page and sends its next request on it much later (the
+// board's own page reloads every 30 seconds); by then it is a telnet
+// session, and the request used to reach the board as a burst of keys.
+// Telnet commands and typing pass through untouched.
+type lateHTTPConn struct {
+	net.Conn
+	checked bool
+	hungUp  bool
+}
+
+func (c *lateHTTPConn) Read(p []byte) (int, error) {
+	if c.hungUp {
+		return 0, io.EOF
+	}
+	n, err := c.Conn.Read(p)
+	if !c.checked && n > 0 {
+		c.checked = true
+		if isLateHTTPRequest(p[:n]) {
+			c.hungUp = true
+			slog.Info("telnet port: web request on an idle connection, hanging up", "remote", c.RemoteAddr().String())
+			return 0, io.EOF
+		}
+	}
+	return n, err
+}
+
+// isLateHTTPRequest reports whether b starts with a GET or HEAD request
+// line, which no one types as their first keys.
+func isLateHTTPRequest(b []byte) bool {
+	for _, m := range httpMethods {
+		if bytes.HasPrefix(b, []byte(m+"/")) {
+			return true
+		}
+	}
+	return false
 }
 
 // prefixConn is a connection whose first reads return bytes already taken
