@@ -120,7 +120,10 @@ func (p *Processor) ScanFile(path string, statusFn StatusCallback) ScanResult {
 			line = strings.TrimSpace(line)
 			if strings.HasSuffix(line, "FOUND") {
 				// Name what was found inside the file, not the temp folder.
-				res.Found = append(res.Found, strings.ReplaceAll(line, workDir+string(filepath.Separator), ""))
+				found := strings.ReplaceAll(line, workDir+string(filepath.Separator), "")
+				// Scanners such as clamscan print paths with "/" on Windows too.
+				found = strings.ReplaceAll(found, filepath.ToSlash(workDir)+"/", "")
+				res.Found = append(res.Found, found)
 			}
 		}
 		slog.Warn("caller scan found a virus", "path", path, "found", res.Found)

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
@@ -135,7 +136,14 @@ func (b *Board) event(id string) (config.EventConfig, bool) {
 	return config.EventConfig{}, false
 }
 
-func (b *Board) expand(s string) string { return strings.ReplaceAll(s, "{BBS_ROOT}", b.Root) }
+// expand fills in {BBS_ROOT}. A value that named the board root is a path,
+// so its slashes become the OS separator (events.json writes them as "/").
+func (b *Board) expand(s string) string {
+	if !strings.Contains(s, "{BBS_ROOT}") {
+		return s
+	}
+	return filepath.FromSlash(strings.ReplaceAll(s, "{BBS_ROOT}", b.Root))
+}
 
 func axisUsersImport() Utility {
 	return Utility{
