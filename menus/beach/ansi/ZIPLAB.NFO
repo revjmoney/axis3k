@@ -1,65 +1,29 @@
-; Configurable ZIPLAB Screen By Crimson Blade. (C) RE 1993
-;
-; This Script File Defines X and Y Locations, What to Display, and what
-; Color to Display it in.  3 Descriptions for each ZIPLAB activity..
-; the first one is displayed while the software [D]oes the activity,
-; second one defines where to go if it [P]asses the current test, and
-; the third defines where to go it it [F]ails the test.  If you want
-; the software to skip one of a the tests simply remove it from the file.
-;
-; Activity Types
-; 1 = Test File Integrity
-; 2 = UnZIP File to Work Dir.
-; 3 = Scan for Virus via SCAN.EXE
-; 4 = Strip AV from ZIP's
-; 5 = Remove other Board Adds (Need REMOVE.TXT in main dir)
-; 6 = Add Comment to ZIP Header (ZCOMMENT.TXT in /MENUS)
-; 7 = Include specified file (in Config) to ZIP
-;
-; Each number is difined three times time followed by a D,P,F.
-; D = Where to go while [D]oing, P = Where to go if [P]asses, F = If [F]ails
-;
-; Paramters = #x = XX,YY,Normal Color,Hi Color,<What to Display>
-;
-; Colors = BackGround * 16 + Foreground
-;
-; Test File Integrity
-;
-1D = 45,10,112,116,ﬂﬂﬂ
-1P = 58,10,112,114,ﬂﬂﬂ
-1F = 64,10,112,126,ﬂﬂﬂ
-;
-; UnZIP File to Work Dir
-;
-2D = 45,11,112,116,ﬂﬂﬂ
-2P = 58,11,112,114,ﬂﬂﬂ
-2F = 64,11,112,126,ﬂﬂﬂ
-;
-; Scan for naughty Virii
-;
-3D = 45,12,112,116,ﬂﬂﬂ
-3P = 58,12,112,114,ﬂﬂﬂ
-3F = 64,12,112,126,ﬂﬂﬂ
-;
-; Strip AV
-;
-; Not using it..
-;
-; Remove ZIP Adds
-;
-5D = 45,13,112,116,ﬂﬂﬂ
-5P = 58,13,112,114,ﬂﬂﬂ
-5F = 64,13,112,126,ﬂﬂﬂ
-;
-; Add ZIP Comment to ZIP Header
-;
-6D = 45,14,112,116,ﬂﬂﬂ
-6P = 58,14,112,114,ﬂﬂﬂ
-6F = 64,14,112,126,ﬂﬂﬂ
-;
-; Include File in ZIP
-;
-7D = 45,15,112,116,ﬂﬂﬂ
-7P = 58,15,112,114,ﬂﬂﬂ
-7F = 64,15,112,126,ﬂﬂﬂ
-;
+; AXiS/3K ZipLab status screen - beach theme
+; step+state = column,row,normal color,highlight color,text
+; colors are DOS attributes (bg*16+fg). D uses normal color, P/F use highlight color.
+; D = working lamp (attr 11), P = passed lamp bright green (10), F = failed lamp bright red (12)
+; idle lamps on ZIPLAB.ANS are dim shaded blocks (attr 1) on black
+; step 1  test archive integrity
+1D = 47,12,11,11,€€€
+1P = 60,12,10,10,€€€
+1F = 71,12,12,12,€€€
+; step 2  unpack to work dir
+2D = 47,13,11,11,€€€
+2P = 60,13,10,10,€€€
+2F = 71,13,12,12,€€€
+; step 3  scan for viruses
+3D = 47,14,11,11,€€€
+3P = 60,14,10,10,€€€
+3F = 71,14,12,12,€€€
+; step 5  strip other board ads
+5D = 47,15,11,11,€€€
+5P = 60,15,10,10,€€€
+5F = 71,15,12,12,€€€
+; step 6  add AXiS/3K comment
+6D = 47,16,11,11,€€€
+6P = 60,16,10,10,€€€
+6F = 71,16,12,12,€€€
+; step 7  add AXiS/3K BBS.AD
+7D = 47,17,11,11,€€€
+7P = 60,17,10,10,€€€
+7F = 71,17,12,12,€€€
