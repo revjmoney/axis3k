@@ -3,7 +3,7 @@
 2,11,96,14,T,UNUSED, (T) Transfer Menu 
 2,12,96,14,D,UNUSED, (D) Doors Menu    
 2,13,96,14,E,UNUSED, (E) Private Email 
-2,14,96,14,C,UNUSED, (C) SysOp Chat    
+2,14,96,14,C,UNUSED, (C) Chat / V3Net  
 2,15,96,14,O,UNUSED, (O) One-Liners    
 2,16,96,14,R,UNUSED, (R) Rumors        
 2,17,96,14,B,UNUSED, (B) BBS Listings  
@@ -16,3 +16,5 @@
 21,16,96,14,G,UNUSED, (G) Logoff        
 21,17,96,14,A,UNUSED, (A) About         
 2,18,96,14,Z,UNUSED, (Z) Adult (18+)   
+2,19,96,14,P,UNUSED, (P) Page SysOp    
+21,19,96,14,Q,UNUSED, (Q) V3Net Central 

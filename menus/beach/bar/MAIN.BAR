@@ -3,7 +3,7 @@
 42,11,30,11,T,UNUSED, (T) Transfer Menu 
 42,12,30,11,D,UNUSED, (D) Doors Menu    
 42,13,30,11,E,UNUSED, (E) Private Email 
-42,14,30,11,C,UNUSED, (C) SysOp Chat    
+42,14,30,11,C,UNUSED, (C) Chat / V3Net  
 42,15,30,11,O,UNUSED, (O) One-Liners    
 42,16,30,11,R,UNUSED, (R) Rumors        
 42,17,30,11,B,UNUSED, (B) BBS Listings  
@@ -16,3 +16,5 @@
 61,16,30,11,G,UNUSED, (G) Logoff        
 61,17,30,11,A,UNUSED, (A) About         
 42,18,30,11,Z,UNUSED, (Z) Adult (18+)   
+42,19,30,11,P,UNUSED, (P) Page SysOp    
+61,19,30,11,Q,UNUSED, (Q) V3Net Central 
