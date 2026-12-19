@@ -72,16 +72,20 @@ func (e *MenuExecutor) registerUploadedFiles(
 			nfoPath := e.menuFile("ansi", "ZIPLAB.NFO")
 
 			ansiContent, _ := ansi.GetAnsiFileContent(ansiPath)
+			ansiContent = ziplab.FillClamAVUpdated(ansiContent)
 			if ansiContent != nil {
-				// DisplayPipeline writes the art raw, one byte per cell.
+				// DisplayPipeline writes the art raw, so put it in the
+				// encoding the caller's terminal expects first.
+				utf8Out := outputMode != ansi.OutputModeCP437
+				ansiContent = ansi.ArtForOutput(ansiContent, outputMode)
 				_, termWidth := resolveTermSize(s)
-				ansiContent = fitArt(terminal, ansiContent, termWidth, false)
+				ansiContent = fitArt(terminal, ansiContent, termWidth, utf8Out)
 			}
 			nfo, _ := ziplab.ParseNFO(nfoPath)
 
 			var result ziplab.PipelineResult
 			if ansiContent != nil {
-				result = proc.DisplayPipeline(terminal, nfo, ansiContent, filePath)
+				result = proc.DisplayPipeline(terminal, nfo, ansiContent, filePath, outputMode)
 			} else {
 				result = proc.RunPipeline(filePath, nil)
 			}

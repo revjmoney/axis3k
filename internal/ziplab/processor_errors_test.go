@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
+
 	"github.com/ViSiON-3/vision-3-bbs/internal/archiver"
 )
 
@@ -577,7 +579,7 @@ func TestDisplayPipeline_NoScreenAssets(t *testing.T) {
 
 	// Without ZIPLAB.ANS or ZIPLAB.NFO the pipeline runs silently.
 	var screen bytes.Buffer
-	result := NewProcessor(cfg, dir).DisplayPipeline(&screen, nil, nil, zipPath)
+	result := NewProcessor(cfg, dir).DisplayPipeline(&screen, nil, nil, zipPath, ansi.OutputModeCP437)
 	if !result.Success {
 		t.Fatalf("pipeline failed: %v", result.Error)
 	}

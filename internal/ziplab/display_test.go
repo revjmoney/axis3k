@@ -3,7 +3,10 @@ package ziplab
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 )
 
 func TestParseNFO_ValidFile(t *testing.T) {
@@ -175,5 +178,23 @@ func TestBuildStatusSequence(t *testing.T) {
 	// Should contain cursor positioning escape
 	if len(seq) < 5 {
 		t.Errorf("sequence too short: %q", seq)
+	}
+}
+
+// A UTF-8 terminal gets the CP437 lamp characters converted; a CP437
+// terminal gets them as they are.
+func TestBuildStatusSequenceForOutputMode(t *testing.T) {
+	nfo := &NFOConfig{
+		Entries: map[string]NFOEntry{
+			"1D": {Step: 1, Status: StatusDoing, Col: 45, Row: 10, NormalColor: 112, HiColor: 116, DisplayChars: "\xdb\xdb\xdb"},
+		},
+	}
+	cp437 := nfo.BuildStatusSequenceFor(1, StatusDoing, ansi.OutputModeCP437)
+	if cp437 != nfo.BuildStatusSequence(1, StatusDoing) || !strings.Contains(cp437, "\xdb\xdb\xdb") {
+		t.Errorf("CP437 sequence = %q, want the raw CP437 lamps", cp437)
+	}
+	utf8Seq := nfo.BuildStatusSequenceFor(1, StatusDoing, ansi.OutputModeUTF8)
+	if strings.Contains(utf8Seq, "\xdb") || !strings.Contains(utf8Seq, "███") {
+		t.Errorf("UTF-8 sequence = %q, want the lamps as UTF-8 blocks", utf8Seq)
 	}
 }

@@ -56,8 +56,20 @@ func (n *NFOConfig) HasStep(step int) bool {
 }
 
 // BuildStatusSequence generates an ANSI escape sequence that positions the cursor
-// and renders the status indicator for a given step+status.
+// and renders the status indicator for a given step+status, with the
+// indicator text in CP437.
 func (n *NFOConfig) BuildStatusSequence(step int, status Status) string {
+	return n.buildStatusSequence(step, status, ansi.OutputModeCP437)
+}
+
+// BuildStatusSequenceFor is BuildStatusSequence with the indicator text put
+// in the encoding the caller's terminal expects: a UTF-8 terminal gets the
+// CP437 lamp characters converted, so they draw as blocks, not stray bytes.
+func (n *NFOConfig) BuildStatusSequenceFor(step int, status Status, outputMode ansi.OutputMode) string {
+	return n.buildStatusSequence(step, status, outputMode)
+}
+
+func (n *NFOConfig) buildStatusSequence(step int, status Status, outputMode ansi.OutputMode) string {
 	entry, ok := n.GetEntry(step, status)
 	if !ok {
 		return ""
@@ -81,7 +93,7 @@ func (n *NFOConfig) BuildStatusSequence(step int, status Status) string {
 		fmt.Fprintf(&sb, "\x1b[0;%d;%dm", 30+fg, 40+bg)
 	}
 	// Display chars
-	sb.WriteString(entry.DisplayChars)
+	sb.Write(ansi.ArtForOutput([]byte(entry.DisplayChars), outputMode))
 	// Reset
 	sb.WriteString("\x1b[0m")
 

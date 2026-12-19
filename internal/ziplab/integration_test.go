@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 )
 
 // resolveProjectRoot walks up from internal/ziplab/ to find the project root.
@@ -168,7 +170,7 @@ func TestZipLabPipeline_Integration(t *testing.T) {
 			}
 
 			var buf bytes.Buffer
-			dispResult := dispProcessor.DisplayPipeline(&buf, nfo, ansiContent, dispZipPath)
+			dispResult := dispProcessor.DisplayPipeline(&buf, nfo, ansiContent, dispZipPath, ansi.OutputModeCP437)
 			if !dispResult.Success {
 				t.Fatalf("display pipeline should succeed: %v", dispResult.Error)
 			}

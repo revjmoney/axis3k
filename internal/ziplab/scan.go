@@ -2,6 +2,7 @@ package ziplab
 
 import (
 	"errors"
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 	"fmt"
 	"io"
 	"log/slog"
@@ -132,15 +133,17 @@ func (p *Processor) ScanFile(path string, statusFn StatusCallback) ScanResult {
 
 // DisplayScan shows the ZIPLAB.ANS screen and runs ScanFile, lighting each
 // step's NFO indicator as it goes, the way DisplayPipeline does for uploads.
-func (p *Processor) DisplayScan(w io.Writer, nfo *NFOConfig, ansiContent []byte, path string) ScanResult {
+// outputMode is the encoding the caller's terminal expects; ansiContent
+// should already be in it (see ansi.ArtForOutput).
+func (p *Processor) DisplayScan(w io.Writer, nfo *NFOConfig, ansiContent []byte, path string, outputMode ansi.OutputMode) ScanResult {
 	if ansiContent != nil {
-		_, _ = w.Write(ansiContent) // best-effort display
+		_, _ = w.Write(ansi.ArtForOutput(ansiContent, outputMode)) // best-effort display
 	}
 	statusFn := func(step StepNumber, status Status) {
 		if nfo == nil {
 			return
 		}
-		if seq := nfo.BuildStatusSequence(int(step), status); seq != "" {
+		if seq := nfo.BuildStatusSequenceFor(int(step), status, outputMode); seq != "" {
 			_, _ = w.Write([]byte(seq)) // best-effort display
 		}
 	}

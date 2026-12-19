@@ -2,6 +2,7 @@ package ziplab
 
 import (
 	"fmt"
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 	"github.com/ViSiON-3/vision-3-bbs/internal/atomicfile"
 	"io"
 	"log/slog"
@@ -214,11 +215,13 @@ func (p *Processor) handleScanFailure(archivePath string) {
 
 // DisplayPipeline shows the ZIPLAB.ANS screen and runs the pipeline,
 // updating NFO status indicators in real time. This is the main entry point
-// for the visual ZipLab experience.
-func (p *Processor) DisplayPipeline(w io.Writer, nfo *NFOConfig, ansiContent []byte, archivePath string) PipelineResult {
+// for the visual ZipLab experience. outputMode is the encoding the
+// caller's terminal expects; ansiContent should already be in it (see
+// ansi.ArtForOutput).
+func (p *Processor) DisplayPipeline(w io.Writer, nfo *NFOConfig, ansiContent []byte, archivePath string, outputMode ansi.OutputMode) PipelineResult {
 	// Display the ZIPLAB.ANS background
 	if ansiContent != nil {
-		_, _ = w.Write(ansiContent) // best-effort display
+		_, _ = w.Write(ansi.ArtForOutput(ansiContent, outputMode)) // best-effort display
 	}
 
 	// Build the status callback that writes ANSI sequences to the terminal
@@ -226,7 +229,7 @@ func (p *Processor) DisplayPipeline(w io.Writer, nfo *NFOConfig, ansiContent []b
 		if nfo == nil {
 			return
 		}
-		seq := nfo.BuildStatusSequence(int(step), status)
+		seq := nfo.BuildStatusSequenceFor(int(step), status, outputMode)
 		if seq != "" {
 			_, _ = w.Write([]byte(seq)) // best-effort display
 		}

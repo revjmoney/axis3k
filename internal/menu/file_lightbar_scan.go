@@ -44,11 +44,16 @@ func (lb *fileLightbar) scanFile() (refresh bool) {
 	slog.Info("caller scan", "node", lb.nodeNumber, "user", lb.currentUser.Handle, "file", sel.Filename)
 	var res ziplab.ScanResult
 	ansiContent, _ := ansi.GetAnsiFileContent(e.menuFile("ansi", "ZIPLAB.ANS"))
+	ansiContent = ziplab.FillClamAVUpdated(ansiContent)
 	if ansiContent != nil {
+		// DisplayScan writes the art raw, so put it in the encoding
+		// the caller's terminal expects first.
+		utf8Out := lb.outputMode != ansi.OutputModeCP437
+		ansiContent = ansi.ArtForOutput(ansiContent, lb.outputMode)
 		_, termWidth := resolveTermSize(lb.s)
-		ansiContent = fitArt(lb.terminal, ansiContent, termWidth, false)
+		ansiContent = fitArt(lb.terminal, ansiContent, termWidth, utf8Out)
 		nfo, _ := ziplab.ParseNFO(e.menuFile("ansi", "ZIPLAB.NFO"))
-		res = proc.DisplayScan(lb.terminal, nfo, ansiContent, path)
+		res = proc.DisplayScan(lb.terminal, nfo, ansiContent, path, lb.outputMode)
 	} else {
 		write(fmt.Sprintf("\r\n|11Scanning |15%s|11...|07\r\n", callerText(sel.Filename)))
 		res = proc.ScanFile(path, nil)

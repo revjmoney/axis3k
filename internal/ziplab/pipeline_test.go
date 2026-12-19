@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 )
 
 func TestRunPipeline_ValidZip_AllStepsPass(t *testing.T) {
@@ -156,7 +158,7 @@ func TestDisplayPipeline_WritesANSIAndStatus(t *testing.T) {
 	ansiContent := []byte("ZIPLAB SCREEN CONTENT")
 	var buf bytes.Buffer
 
-	result := p.DisplayPipeline(&buf, nfo, ansiContent, zipPath)
+	result := p.DisplayPipeline(&buf, nfo, ansiContent, zipPath, ansi.OutputModeCP437)
 	if !result.Success {
 		t.Fatalf("display pipeline should succeed: %v", result.Error)
 	}
