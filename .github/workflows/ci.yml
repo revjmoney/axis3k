@@ -190,7 +190,7 @@ jobs:
       - name: Wait for the BBS to come up
         run: |
           for _ in $(seq 1 90); do
-            if docker compose logs --no-color 2>&1 | grep -q "Vision/3 BBS running"; then
+            if docker compose logs --no-color 2>&1 | grep -q "AXiS/3K BBS running"; then
               echo "BBS reported ready"
               exit 0
             fi
