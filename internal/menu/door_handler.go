@@ -104,23 +104,6 @@ func executeDoor(ctx *DoorCtx) error {
 	return runDoorWatched(ctx, runDoorByType)
 }
 
-// alertDoor sends the WFC's door start alert and returns the call that
-// sends the end alert. Script and viewer doors (NoAlert) send neither.
-func (ctx *DoorCtx) alertDoor() func() {
-	if ctx.NoAlert || ctx.Executor == nil {
-		return func() {}
-	}
-	handle := ""
-	if ctx.CurrentUser != nil {
-		handle = ctx.CurrentUser.Handle
-	}
-	ctx.Executor.notifySysop(SysopDoorStart, handle, ctx.NodeNumber, ctx.DoorName)
-	started := time.Now()
-	return func() {
-		ctx.Executor.notifySysop(SysopDoorEnd, handle, ctx.NodeNumber, doorEndAlert(ctx.DoorName, time.Since(started), ctx.ExitCode))
-	}
-}
-
 // runDoorByType runs the door with the executor for its type.
 func runDoorByType(ctx *DoorCtx) error {
 	switch {

@@ -212,6 +212,7 @@ func executeDoor(ctx *DoorCtx) error {
 	// The idle timeout and time limit are enforced in the BBS's input loops,
 	// which a door bypasses, and the door can't see the caller hang up, so
 	// the BBS watches for all three while the door runs (see door_watch.go).
+	defer ctx.alertDoor()()
 	return runDoorWatched(ctx, runDoorByType)
 }
 
