@@ -42,7 +42,7 @@ type AddCommentConfig struct {
 // IncludeFileConfig extends StepConfig with the file to include.
 type IncludeFileConfig struct {
 	StepConfig
-	FilePath string `json:"filePath"` // Path to BBS.AD or similar
+	FilePath string `json:"filePath"` // Path to AXIS3K.BBS or similar
 }
 
 // StepsConfig holds all pipeline step configurations.
@@ -93,7 +93,7 @@ func DefaultConfig() Config {
 			VirusScan:     VirusScanConfig{StepConfig: StepConfig{Enabled: false}, Command: "clamscan", Args: []string{"--stdout", "--no-summary", "{WORKDIR}"}, Timeout: 120},
 			RemoveAds:     RemoveAdsConfig{StepConfig: StepConfig{Enabled: true}, PatternsFile: "REMOVE.TXT"},
 			AddComment:    AddCommentConfig{StepConfig: StepConfig{Enabled: true}, CommentFile: "ZCOMMENT.TXT"},
-			IncludeFile:   IncludeFileConfig{StepConfig: StepConfig{Enabled: true}, FilePath: "BBS.AD"},
+			IncludeFile:   IncludeFileConfig{StepConfig: StepConfig{Enabled: true}, FilePath: "AXIS3K.BBS"},
 		},
 		ArchiveTypes: []ArchiveType{
 			{Extension: ".zip", Native: true},

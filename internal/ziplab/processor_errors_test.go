@@ -311,7 +311,7 @@ func TestStepIncludeFile_KeepsCommentAndDropsDuplicateEntries(t *testing.T) {
 		{"b.txt", "b"},
 		{"a.txt", "second a"},
 	})
-	adFile := filepath.Join(dir, "BBS.AD")
+	adFile := filepath.Join(dir, "AXIS3K.BBS")
 	if err := os.WriteFile(adFile, []byte("Call the BBS"), 0644); err != nil {
 		t.Fatal(err)
 	}
@@ -323,7 +323,7 @@ func TestStepIncludeFile_KeepsCommentAndDropsDuplicateEntries(t *testing.T) {
 	if comment != "sysop comment" {
 		t.Errorf("comment = %q, want it preserved", comment)
 	}
-	want := []zipEntry{{"a.txt", "first a"}, {"b.txt", "b"}, {"BBS.AD", "Call the BBS"}}
+	want := []zipEntry{{"a.txt", "first a"}, {"b.txt", "b"}, {"AXIS3K.BBS", "Call the BBS"}}
 	if len(got) != len(want) {
 		t.Fatalf("entries = %s, want %s", entryNames(got), entryNames(want))
 	}
@@ -436,7 +436,7 @@ func TestSteps_MissingSupportFiles(t *testing.T) {
 	zipPath := filepath.Join(dir, "plain.zip")
 	writeOrderedZip(t, zipPath, "", []zipEntry{{"readme.txt", "docs"}})
 	before, _ := os.ReadFile(zipPath)
-	p := NewProcessor(DefaultConfig(), dir) // no ZCOMMENT.TXT or BBS.AD in dir
+	p := NewProcessor(DefaultConfig(), dir) // no ZCOMMENT.TXT or AXIS3K.BBS in dir
 
 	if err := p.StepAddComment(zipPath); err == nil || !strings.Contains(err.Error(), "failed to read comment file") {
 		t.Errorf("StepAddComment = %v, want comment file error", err)
@@ -556,7 +556,7 @@ func TestRunPipeline_LateStepFailuresAreNotFatal(t *testing.T) {
 	zipPath := filepath.Join(dir, "ok.zip")
 	writeOrderedZip(t, zipPath, "", []zipEntry{{"FILE_ID.DIZ", "A fine upload"}, {"prog.exe", "bin"}})
 
-	// No ZCOMMENT.TXT or BBS.AD exists, so steps 6 and 7 fail.
+	// No ZCOMMENT.TXT or AXIS3K.BBS exists, so steps 6 and 7 fail.
 	result := NewProcessor(DefaultConfig(), dir).RunPipeline(zipPath, nil)
 	if !result.Success || result.Error != nil {
 		t.Errorf("result success=%v error=%v, want success despite late failures", result.Success, result.Error)

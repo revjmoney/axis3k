@@ -1,0 +1,15 @@
+{
+    "TITLE": "SysOp Diagnostics & Tools",
+    "CLR": true,
+    "USEPROMPT": true,
+    "PROMPT1": "|08[|07|TIME|08] |07SysOp|07 Diagnostics |08-|15> |07",
+    "PROMPT2": "",
+    "FALLBACK": "SYSOPDIAG",
+    "ACS": "S255",
+    "PASS": "",
+    "HELPMENU": "",
+    "FORCEHELPLEVEL": 0,
+    "MES_CONF": 0,
+    "FILE_CONF": 0,
+    "FORCEHOTKEY": false
+}

@@ -45,7 +45,7 @@ func TestExternalArchiverPlaceholders(t *testing.T) {
 	if err := os.WriteFile(archive, []byte("rar"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"ZCOMMENT.TXT", "BBS.AD"} {
+	for _, name := range []string{"ZCOMMENT.TXT", "AXIS3K.BBS"} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte("x"), 0644); err != nil {
 			t.Fatal(err)
 		}
@@ -84,7 +84,7 @@ func TestExternalArchiverPlaceholders(t *testing.T) {
 		"t", archive,
 		"x", archive, workDir,
 		"c", archive, filepath.Join(dir, "ZCOMMENT.TXT"),
-		"a", archive, filepath.Join(dir, "BBS.AD"),
+		"a", archive, filepath.Join(dir, "AXIS3K.BBS"),
 	}
 	got := readLog(t, log)
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
@@ -126,7 +126,7 @@ func TestExternalArchiverLegacyPlaceholders(t *testing.T) {
 	if err := os.WriteFile(archive, []byte("rar"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "BBS.AD"), []byte("x"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "AXIS3K.BBS"), []byte("x"), 0644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -157,7 +157,7 @@ func TestExternalArchiverLegacyPlaceholders(t *testing.T) {
 	want := []string{
 		"t", archive,
 		"x", archive, workDir,
-		"a", archive, filepath.Join(dir, "BBS.AD"),
+		"a", archive, filepath.Join(dir, "AXIS3K.BBS"),
 	}
 	if got := readLog(t, log); strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("tool arguments:\n got  %q\n want %q", got, want)

@@ -240,7 +240,8 @@ func TestNewViewCopiesEveryField(t *testing.T) {
 	copied := []string{
 		"AssetsPath", "ChatLeaves", "ConferenceMgr", "ConfigPath", "FileMgr", "IPLockoutCheck",
 		"MenuSetPath", "MessageMgr", "Nodelists", "OneLiners", "Pager", "RootAssetsPath",
-		"RootConfigPath", "RunRegistry", "SessionRegistry", "V3NetCentral", "V3NetReload", "V3NetStatus",
+		"RootConfigPath", "RunRegistry", "SessionRegistry", "SysopConsole", "SysopSnoop", "V3NetCentral",
+		"V3NetReload", "V3NetStatus",
 	}
 	sort.Strings(copied)
 	var exported []string

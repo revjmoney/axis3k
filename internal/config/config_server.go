@@ -63,6 +63,12 @@ type ServerConfig struct {
 	// its Sysop Tools menu and local login; empty means no password. Set it
 	// with `helper wfc password`.
 	WFCPasswordHash string `json:"wfcPasswordHash,omitempty"`
+	// SysopTerminalPasswordHash is the bcrypt hash of the password the
+	// in-BBS SysOp menu asks for, every time, before it opens a board editor
+	// (config, ue, strings, menuedit, flagedit) or changes this password.
+	// Empty means the shipped default, "coolsysop". Set it with
+	// `helper sysop password` or from the SysOp menu.
+	SysopTerminalPasswordHash string `json:"sysopTerminalPasswordHash,omitempty"`
 	// WFCLocalLogin lets the WFC's own key log the sysop on locally from
 	// this machine without the password prompt. Unset means on.
 	WFCLocalLogin            *bool `json:"wfcLocalLogin,omitempty"`

@@ -2220,6 +2220,8 @@ func main() {
 		Snoop:      snoopTarget(sessionRegistry, boardChatScreens),
 	})
 	menuExecutor.Pager = adminServer
+	menuExecutor.SysopConsole = adminServer
+	menuExecutor.SysopSnoop = snoopTarget(sessionRegistry, boardChatScreens)
 	errorAlerts.Store(adminServer)
 	go adminServer.Run(context.Background())
 	if serverConfig.AlertWebhookURL != "" {

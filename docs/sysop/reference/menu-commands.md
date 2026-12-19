@@ -261,12 +261,27 @@ Caller-facing. The stock main menu binds `V3NETCENTRAL` to `/V` and the word `CE
 | `SYSOPNOTICES` | none | Shows queued sysop notices such as new user joins. Shipped as the first login step. | CoSysOp+ |
 | `VALIDATEUSER` | none | The user editor, filtered to accounts awaiting validation. Below SysOp level, with `users.validate`, approving only. | SysOp, or `users.validate` ([admin roles](users/admin-roles.md)) |
 | `ADMINLISTUSERS` | none | The full user editor. Below SysOp level, a holder of [`users.edit` or `users.ban`](users/admin-roles.md#permissions) gets a limited view of accounts below `coSysOpLevel`. | SysOp, `users.edit` or `users.ban` |
-| `UNVALIDATEUSER` | none | Lightbar user picker, then removes validation. Below SysOp level, `users.ban` lists accounts below `coSysOpLevel` only. Not bound in the stock menus. | SysOp or `users.ban` |
-| `BANUSER` | none | Lightbar user picker, then bans the account. Below SysOp level, `users.ban` lists accounts below `coSysOpLevel` only, never the caller. Not bound in the stock menus. | SysOp or `users.ban` |
-| `DELETEUSER` | none | Lightbar user picker, then soft-deletes the account. Not bound in the stock menus. | SysOp |
+| `UNVALIDATEUSER` | none | Lightbar user picker, then removes validation. Below SysOp level, `users.ban` lists accounts below `coSysOpLevel` only. Bound on the stock SysOp Users menu. | SysOp or `users.ban` |
+| `BANUSER` | none | Lightbar user picker, then bans the account. Below SysOp level, `users.ban` lists accounts below `coSysOpLevel` only, never the caller. Bound on the stock SysOp Users menu. | SysOp or `users.ban` |
+| `DELETEUSER` | none | Lightbar user picker, then soft-deletes the account. Bound on the stock SysOp Users menu. | SysOp |
 | `PURGEUSERS` | none | Permanently removes soft-deleted users older than `deletedUserRetentionDays`. A negative value disables purging. | SysOp |
 | `TOGGLEALLOWNEWUSERS` | none | Flips `allowNewUsers` in `config.json` and reports the new state. | SysOp |
-| `MAILPOLL` | optional `v3mail poll` flags, e.g. `--network fsxnet` or `--qwk-only` | Runs [`v3mail poll`](messages/v3mail.md#poll) and shows its output: sends and fetches mail for every enabled FTN and QWK network now instead of waiting for the scheduled polls. Bound to `M` on the stock admin menu. | SysOp, checked in code regardless of `sec_level` |
+| `MAILPOLL` | optional `v3mail poll` flags, e.g. `--network fsxnet` or `--qwk-only` | Runs [`v3mail poll`](messages/v3mail.md#poll) and shows its output: sends and fetches mail for every enabled FTN and QWK network now instead of waiting for the scheduled polls. Bound to `M` on the stock SysOp Messages menu. | SysOp, checked in code regardless of `sec_level` |
+| `SYSOPCHPASS` | none | Changes the SysOp terminal password (`sysopTerminalPasswordHash` in `config.json`) after asking for the current one. The default is `coolsysop` until it is changed; `helper sysop password` changes it from the server and `--reset` puts the default back. | SysOp |
+| `SYSOPEDITOR` | `config`, `ue`, `strings`, `menuedit` or `flagedit` | Asks for the SysOp terminal password, then runs that full-screen editor inside the session: board config, user editor, string editor, menu editor or flag editor. Three wrong passwords lock the node out of the password for a minute; every try is logged. | SysOp, plus the terminal password |
+| `SYSOPTOOL` | `radnet`, `v3mail-fix`, `axisimport-users`, `axisimport-msgs` or `sshkeys` | Runs that WFC SysOp tool inside the session, with its form and live output. Asks for the SysOp terminal password first. | SysOp, plus the terminal password |
+| `SYSOPNODES` | none | Every node with its caller, activity, time on and address, refreshed until a key is pressed. | SysOp |
+| `SYSOPKICK` | none | Picks a node and disconnects it after a Y/N confirm. Never your own node. | SysOp |
+| `SYSOPSNOOP` | none | Picks a node and shows its screen live. `Ctrl-T` toggles typing into it, `Ctrl-C` breaks in to chat, `Ctrl-Q` or `ESC` detaches. | SysOp |
+| `SYSOPPAGES` | none | Callers waiting on a sysop page; answering one opens chat with that node. | SysOp |
+| `SYSOPALERTS` | none | Recent board events (logons, pages, errors and others), then the queued sysop notices. | SysOp |
+| `SYSOPEVENTS` | none | Scheduled events with their next and last run. | SysOp |
+| `SYSOPDOCTOR` | none | Runs the board doctor and shows its report. | SysOp |
+| `SYSOPDOCTORFIX` | none | Shows what the board doctor would repair, asks Y/N, then repairs it. | SysOp |
+| `SYSOPLOGS` | none | Scrolls the end of the board log, with an optional text filter. | SysOp |
+| `SYSOPRELOAD` | none | Asks the board to reload its config files now, with an optional forced reload. | SysOp |
+| `SYSOPFILEIMPORT` | none | Interactive batch import: a folder, a file area, then options (move or copy, FILES.BBS, keep dates, ZipLab scan, dry run first). ZipLab tests and virus-scans every file with a live progress line, then shows a summary; after a dry run it asks before the real import. Infected or damaged files are never added and never deleted from the folder. | SysOp |
+| `SYSOPZIPLAB` | none | ZipLab status and switches: ZipLab on or off, the virus scan step and scanning uploads. | SysOp |
 | `SPONSORMENU` | none | Sponsor menu for the current message area: edit the area, step through sponsored areas, reorder. | Area sponsor, or CoSysOp+ |
 | `SPONSOREDITAREA` | none | Field editor for the current message area. Tag, base path, type, echo and network fields need CoSysOp+. | Area sponsor, or CoSysOp+ |
 

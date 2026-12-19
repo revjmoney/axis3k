@@ -1,27 +1,18 @@
 package main
 
 import (
-	"encoding/json"
+	"context"
 	"flag"
 	"fmt"
-	"io"
 	"os"
-	"path/filepath"
+	"os/signal"
 	"strings"
-	"time"
 
-	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
-	"github.com/ViSiON-3/vision-3-bbs/internal/archiver"
+	"golang.org/x/term"
+
 	"github.com/ViSiON-3/vision-3-bbs/internal/file"
-	"github.com/ViSiON-3/vision-3-bbs/internal/ziplab"
-	"github.com/google/uuid"
+	"github.com/ViSiON-3/vision-3-bbs/internal/fileimport"
 )
-
-type importStats struct {
-	imported int
-	skipped  int
-	errors   int
-}
 
 func cmdFilesImport(args []string) {
 	fs := flag.NewFlagSet("files import", flag.ExitOnError)
@@ -30,15 +21,20 @@ func cmdFilesImport(args []string) {
 	uploader := fs.String("uploader", "Sysop", "Uploader handle")
 	dataDir := fs.String("data", "data", "Data directory")
 	configDir := fs.String("config", "configs", "Config directory")
-	moveFiles := fs.Bool("move", false, "Move files instead of copying")
-	dryRun := fs.Bool("dry-run", false, "Show what would be imported without making changes")
+	zipLabDir := fs.String("ziplab-dir", "", "ZipLab files folder (default: ziplab beside --config)")
+	moveFiles := fs.Bool("move", false, "Move files instead of copying (each source file is removed only after it is imported)")
+	dryRun := fs.Bool("dry-run", false, "Show what would be imported without making changes (scans read-only)")
 	noDIZ := fs.Bool("no-diz", false, "Skip FILE_ID.DIZ extraction from archives")
 	preserveDates := fs.Bool("preserve-dates", false, "Use file modification time as upload date")
 	filesBBS := fs.Bool("files-bbs", false, "Take descriptions from a FILES.BBS list in --dir (FILE_ID.DIZ is used for files it does not describe)")
+	noZipLab := fs.Bool("no-ziplab", false, "Do not run ZipLab (virus scan, ad file) on the files")
+	progress := fs.String("progress", "", "Progress display: live (redrawn in place) or plain (default: live on a terminal)")
 
 	fs.Usage = func() {
 		fmt.Fprintf(os.Stderr, "Usage: helper files import [options]\n\n")
-		fmt.Fprintf(os.Stderr, "Bulk import files from a directory into a file area.\n\n")
+		fmt.Fprintf(os.Stderr, "Bulk import files from a directory into a file area. Each file is staged\n")
+		fmt.Fprintf(os.Stderr, "in a temp folder and run through ZipLab (when ziplab.json has it on) before\n")
+		fmt.Fprintf(os.Stderr, "it goes in; infected or damaged files are left out.\n\n")
 		fmt.Fprintf(os.Stderr, "Options:\n")
 		fs.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nExamples:\n")
@@ -53,15 +49,16 @@ func cmdFilesImport(args []string) {
 		fs.Usage()
 		os.Exit(1)
 	}
-
-	srcInfo, err := os.Stat(*dir)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error: %s: %v\n", *dir, err)
-		os.Exit(1)
-	}
-	if !srcInfo.IsDir() {
-		fmt.Fprintf(os.Stderr, "Error: %s is not a directory\n", *dir)
-		os.Exit(1)
+	live := term.IsTerminal(int(os.Stdout.Fd()))
+	switch strings.ToLower(*progress) {
+	case "":
+	case "live":
+		live = true
+	case "plain":
+		live = false
+	default:
+		fmt.Fprintf(os.Stderr, "Error: --progress must be live or plain\n")
+		os.Exit(2)
 	}
 
 	areas, err := loadFileAreas(*configDir)
@@ -69,7 +66,6 @@ func cmdFilesImport(args []string) {
 		fmt.Fprintf(os.Stderr, "Error loading file areas: %v\n", err)
 		os.Exit(1)
 	}
-
 	area := findAreaByTag(areas, *areaTag)
 	if area == nil {
 		fmt.Fprintf(os.Stderr, "Error: file area %q not found\n", *areaTag)
@@ -80,301 +76,93 @@ func cmdFilesImport(args []string) {
 		os.Exit(1)
 	}
 
-	areaDir := filepath.Join(*dataDir, "files", area.Path)
-	if err := os.MkdirAll(areaDir, 0755); err != nil {
-		fmt.Fprintf(os.Stderr, "Error creating area directory %s: %v\n", areaDir, err)
-		os.Exit(1)
+	opts := fileimport.Options{
+		SourceDir: *dir, AreaTag: area.Tag, Uploader: *uploader, DataDir: *dataDir, ConfigDir: *configDir,
+		ZipLabDir: *zipLabDir, Move: *moveFiles, DryRun: *dryRun, NoDIZ: *noDIZ, PreserveDates: *preserveDates,
+		FilesBBS: *filesBBS, Scan: !*noZipLab && fileimport.ScanDefault(*configDir),
 	}
-
-	existingRecords, err := file.ReadAreaMetadata(areaDir)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error loading metadata for area %s: %v\n", area.Tag, err)
-		os.Exit(1)
+	mode := "COPY"
+	switch {
+	case *dryRun:
+		mode = "DRY RUN"
+	case *moveFiles:
+		mode = "MOVE"
 	}
-
-	existingNames := make(map[string]bool, len(existingRecords))
-	for _, r := range existingRecords {
-		existingNames[strings.ToUpper(r.Filename)] = true
+	scan := "off"
+	if opts.Scan {
+		scan = "on (each file is staged and scanned first)"
 	}
-
-	entries, err := os.ReadDir(*dir)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error reading source directory: %v\n", err)
-		os.Exit(1)
-	}
-
-	var candidates []os.DirEntry
-	for _, entry := range entries {
-		if entry.IsDir() {
-			continue
-		}
-		name := entry.Name()
-		if shouldSkipFile(name) {
-			continue
-		}
-		candidates = append(candidates, entry)
-	}
-
-	if len(candidates) == 0 {
-		fmt.Println("No importable files found in source directory.")
-		return
-	}
-
-	arcCfg, err := archiver.LoadConfig(*configDir)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Warning: failed to load archiver config from %s: %v (using defaults)\n", *configDir, err)
-	}
-
 	fmt.Printf("Import to: %s (%s)\n", area.Name, area.Tag)
-	fmt.Printf("Area path: %s\n", areaDir)
 	fmt.Printf("Source:    %s\n", *dir)
 	fmt.Printf("Uploader:  %s\n", *uploader)
-	fmt.Printf("Files:     %d candidates\n", len(candidates))
-	if *dryRun {
-		fmt.Println("Mode:      DRY RUN")
-	} else if *moveFiles {
-		fmt.Println("Mode:      MOVE")
-	} else {
-		fmt.Println("Mode:      COPY")
+	fmt.Printf("Mode:      %s\n", mode)
+	fmt.Printf("ZipLab:    %s\n\n", scan)
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	width := 79
+	if w, _, err := term.GetSize(int(os.Stdout.Fd())); err == nil && w > 20 {
+		width = w - 1
 	}
-	fmt.Println()
-
-	var listed map[string]string
-	if *filesBBS {
-		listed, err = readFilesBBS(*dir)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error reading FILES.BBS: %v\n", err)
-			os.Exit(1)
-		}
-		fmt.Printf("FILES.BBS: %d descriptions\n\n", len(listed))
-	}
-
-	stats := importStats{}
-	var newRecords []file.FileRecord
-
-	for _, entry := range candidates {
-		name := entry.Name()
-		srcPath := filepath.Join(*dir, name)
-
-		if existingNames[strings.ToUpper(name)] {
-			fmt.Printf("  SKIP  %-40s (duplicate)\n", name)
-			stats.skipped++
-			continue
-		}
-
-		info, err := entry.Info()
-		if err != nil {
-			fmt.Printf("  ERR   %-40s %v\n", name, err)
-			stats.errors++
-			continue
-		}
-
-		uploadTime := time.Now()
-		if *preserveDates {
-			uploadTime = info.ModTime()
-		}
-
-		description := listed[strings.ToUpper(name)]
-		if description == "" && !*noDIZ && arcCfg.IsSupported(name) {
-			diz, dizErr := ziplab.ExtractDIZFromArchive(srcPath, *configDir)
-			if dizErr != nil {
-				fmt.Printf("  WARN  %-40s DIZ extraction failed: %v\n", name, dizErr)
-			} else if diz != "" {
-				description = diz
+	shown := false
+	hooks := fileimport.Hooks{
+		Result: func(r fileimport.Result) {
+			if live && shown {
+				fmt.Print("\r\x1b[K")
 			}
-		}
-
-		if *dryRun {
-			dizNote := ""
-			if description != "" {
-				dizNote = fmt.Sprintf(" [DIZ: %s]", dizPreview(description, 50))
-			}
-			fmt.Printf("  ADD   %-40s %10s%s\n", name, formatSize(info.Size()), dizNote)
-			stats.imported++
-			continue
-		}
-
-		destPath := filepath.Join(areaDir, name)
-		if *moveFiles {
-			err = moveFile(srcPath, destPath)
-		} else {
-			err = copyFile(srcPath, destPath)
-		}
-		if err != nil {
-			fmt.Printf("  ERR   %-40s %v\n", name, err)
-			stats.errors++
-			continue
-		}
-
-		record := file.FileRecord{
-			ID:          uuid.New(),
-			AreaID:      area.ID,
-			Filename:    name,
-			Description: description,
-			Size:        info.Size(),
-			UploadedAt:  uploadTime,
-			UploadedBy:  *uploader,
-			// Imported by the sysop, so no caller owns it, whatever
-			// --uploader names.
-			UploadedByID: file.NoUploaderID,
-		}
-		newRecords = append(newRecords, record)
-		existingNames[strings.ToUpper(name)] = true
-
-		dizTag := ""
-		if description != "" {
-			dizTag = " +DIZ"
-		}
-		fmt.Printf("  OK    %-40s %10s%s\n", name, formatSize(info.Size()), dizTag)
-		stats.imported++
+			fmt.Println(fileimport.ResultLine(r))
+			shown = false
+		},
 	}
-
-	if !*dryRun && len(newRecords) > 0 {
-		// Appended to the list as it is on disk now, under its lock: the BBS
-		// or v3mail may have changed it since it was read above.
-		err := file.UpdateAreaMetadata(areaDir, func(records []file.FileRecord) ([]file.FileRecord, error) {
-			return append(records, newRecords...), nil
-		})
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "\nError saving metadata: %v\n", err)
-			os.Exit(1)
+	if live {
+		hooks.Progress = func(p fileimport.Progress) {
+			fmt.Print("\r\x1b[K" + fileimport.ProgressLine(p, width))
+			shown = true
 		}
 	}
-
-	fmt.Printf("\nSummary: %d imported, %d skipped, %d errors\n", stats.imported, stats.skipped, stats.errors)
-	if *dryRun {
-		fmt.Println("(dry run — no files were modified)")
+	sum, err := fileimport.Run(ctx, opts, hooks)
+	if live && shown {
+		fmt.Print("\r\x1b[K")
+	}
+	if sum != nil {
+		if sum.Candidates == 0 {
+			fmt.Println("No importable files found in source directory.")
+		}
+		fmt.Println()
+		for _, l := range fileimport.SummaryLines(sum) {
+			fmt.Println(l)
+		}
+	}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "\nError: %v\n", err)
+		os.Exit(1)
+	}
+	if sum.Counts.Infected > 0 || sum.Counts.Errors > 0 {
+		os.Exit(3)
 	}
 }
 
-func shouldSkipFile(name string) bool {
-	lower := strings.ToLower(name)
-	if strings.HasPrefix(name, ".") || file.IsMetadataFile(name) {
-		return true
-	}
-	skipNames := []string{"files.bbs", "thumbs.db", ".ds_store", "desktop.ini"}
-	for _, skip := range skipNames {
-		if lower == skip {
-			return true
-		}
-	}
-	return false
-}
+// The helpers below are the engine's, under the names this command's tests
+// and the reextractdiz command use.
+
+func shouldSkipFile(name string) bool { return fileimport.ShouldSkipFile(name) }
 
 func findAreaByTag(areas []file.FileArea, tag string) *file.FileArea {
-	upper := strings.ToUpper(tag)
-	for i := range areas {
-		if strings.ToUpper(areas[i].Tag) == upper {
-			return &areas[i]
-		}
-	}
-	return nil
+	return fileimport.FindAreaByTag(areas, tag)
 }
 
 func loadFileAreas(configDir string) ([]file.FileArea, error) {
-	path := filepath.Join(configDir, "file_areas.json")
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("reading %s: %w", path, err)
-	}
-	var areas []file.FileArea
-	if err := json.Unmarshal(data, &areas); err != nil {
-		return nil, fmt.Errorf("parsing %s: %w", path, err)
-	}
-	return areas, nil
+	return fileimport.LoadFileAreas(configDir)
 }
 
-func copyFile(src, dst string) error {
-	in, err := os.Open(src)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = in.Close() }() // read-only
+func copyFile(src, dst string) error { return fileimport.CopyFile(src, dst) }
 
-	out, err := os.Create(dst)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = out.Close() }() // error path cleanup; success path closes explicitly
+func moveFile(src, dst string) error { return fileimport.MoveFile(src, dst) }
 
-	if _, err := io.Copy(out, in); err != nil {
-		return err
-	}
-	return out.Close()
-}
-
-func moveFile(src, dst string) error {
-	if err := os.Rename(src, dst); err != nil {
-		if err := copyFile(src, dst); err != nil {
-			return err
-		}
-		return os.Remove(src)
-	}
-	return nil
-}
-
-func formatSize(bytes int64) string {
-	switch {
-	case bytes >= 1024*1024*1024:
-		return fmt.Sprintf("%.1f GB", float64(bytes)/(1024*1024*1024))
-	case bytes >= 1024*1024:
-		return fmt.Sprintf("%.1f MB", float64(bytes)/(1024*1024))
-	case bytes >= 1024:
-		return fmt.Sprintf("%.1f KB", float64(bytes)/1024)
-	default:
-		return fmt.Sprintf("%d B", bytes)
-	}
-}
+func formatSize(bytes int64) string { return fileimport.FormatSize(bytes) }
 
 // dizPreview returns the first line of a FILE_ID.DIZ description for dry-run
 // output, cut to maxRunes characters with a trailing "..." when it is longer.
-// The cut counts runes, so a multi-byte character is never split.
-func dizPreview(desc string, maxRunes int) string {
-	firstLine := strings.SplitN(desc, "\n", 2)[0]
-	return ansi.TruncateRunes(firstLine, maxRunes, "...")
-}
+func dizPreview(desc string, maxRunes int) string { return fileimport.DIZPreview(desc, maxRunes) }
 
-// readFilesBBS reads the FILES.BBS list in dir (any letter case) into
-// descriptions keyed by upper-case file name. A line is "NAME description";
-// a line that starts with a space, tab, '|' or '+' continues the previous
-// file's description. A missing list gives no descriptions.
-func readFilesBBS(dir string) (map[string]string, error) {
-	out := map[string]string{}
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		return nil, err
-	}
-	path := ""
-	for _, e := range entries {
-		if !e.IsDir() && strings.EqualFold(e.Name(), "files.bbs") {
-			path = filepath.Join(dir, e.Name())
-			break
-		}
-	}
-	if path == "" {
-		return out, nil
-	}
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	last := ""
-	for _, line := range strings.Split(string(b), "\n") {
-		line = strings.TrimRight(line, "\r \t")
-		if line == "" {
-			continue
-		}
-		if c := line[0]; c == ' ' || c == '\t' || c == '|' || c == '+' {
-			if last != "" {
-				if more := strings.TrimSpace(strings.TrimLeft(line, " \t|+")); more != "" {
-					out[last] = strings.TrimSpace(out[last] + "\n" + more)
-				}
-			}
-			continue
-		}
-		name, desc, _ := strings.Cut(line, " ")
-		last = strings.ToUpper(name)
-		out[last] = strings.TrimSpace(desc)
-	}
-	return out, nil
-}
+func readFilesBBS(dir string) (map[string]string, error) { return fileimport.ReadFilesBBS(dir) }

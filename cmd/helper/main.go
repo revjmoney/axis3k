@@ -125,6 +125,8 @@ func main() {
 		cmdRadnet(os.Args[2:])
 	case "wfc":
 		cmdWFC(os.Args[2:])
+	case "sysop":
+		cmdSysop(os.Args[2:])
 	default:
 		printUsage(fmt.Sprintf("Unknown command: %s", os.Args[1]))
 		os.Exit(1)
@@ -156,6 +158,7 @@ func printUsage(errMsg string) {
 	_, _ = fmt.Fprintln(w, helpcmd("POST", "Post a text file (.ANS/.ASC/.TXT) to a message area or as netmail"))
 	_, _ = fmt.Fprintln(w, helpcmd("RADNET", "Export/import RadNet-flagged areas as a radnet-bridge v1 bundle"))
 	_, _ = fmt.Fprintln(w, helpcmd("WFC PASSWORD", "Set (or --clear) the WFC console's optional password"))
+	_, _ = fmt.Fprintln(w, helpcmd("SYSOP PASSWORD", "Set (or --reset) the SysOp menu's terminal password"))
 	_, _ = fmt.Fprintln(w)
 	_, _ = fmt.Fprintf(w, "  %sUser Commands:%s\n", clrBold, clrReset)
 	_, _ = fmt.Fprintln(w, helpcmd("USERS PURGE", "Permanently remove soft-deleted users past retention"))
@@ -252,6 +255,10 @@ func printFilesHelp(errMsg string) {
 	_, _ = fmt.Fprintln(w, helpopt("--preserve-dates", "Use file modification time as upload date"))
 	_, _ = fmt.Fprintln(w, helpopt("--no-diz", "Skip FILE_ID.DIZ extraction from archives"))
 	_, _ = fmt.Fprintln(w, helpopt("--dry-run", "Show what would happen without making changes"))
+	_, _ = fmt.Fprintln(w, helpopt("--files-bbs", "Take descriptions from a FILES.BBS list in --dir"))
+	_, _ = fmt.Fprintln(w, helpopt("--no-ziplab", "Do not run ZipLab (test, virus scan, ad strip) on each file"))
+	_, _ = fmt.Fprintln(w, helpopt("--ziplab-dir DIR", "ZipLab files folder (default: ziplab beside --config)"))
+	_, _ = fmt.Fprintln(w, helpopt("--progress MODE", "live (one updating line) or plain (a line per file)"))
 	_, _ = fmt.Fprintln(w)
 	_, _ = fmt.Fprintf(w, "  %sGlobal Options:%s\n", clrBold, clrReset)
 	_, _ = fmt.Fprintln(w, helpopt("--config DIR", "Config directory (default: configs)"))

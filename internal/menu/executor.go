@@ -10,6 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/ViSiON-3/vision-3-bbs/internal/admin"
 	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 	"github.com/ViSiON-3/vision-3-bbs/internal/conference"
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
@@ -88,6 +89,13 @@ type MenuExecutor struct {
 	V3NetCentral    V3NetCentralProvider          // V3Net Central: board directory and per-network state (nil if disabled)
 	Pager           SysopPager                    // WFC side of PAGESYSOP (nil = no console)
 	Nodelists       *ftn.NodelistIndex            // Compiled FTN nodelists (nil = netmail addresses are not looked up)
+
+	// SysopConsole is the live node view and control (who is on, kick,
+	// type-in, chat, pages, alerts, events) the in-BBS SysOp menu uses; nil
+	// means those items report that it is not available. SysopSnoop opens a
+	// live view of a node for it.
+	SysopConsole SysopConsole
+	SysopSnoop   admin.SnoopTarget
 
 	// Hot-reloadable configuration.
 	//

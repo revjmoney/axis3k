@@ -136,6 +136,8 @@ func (e *MenuExecutor) newView(forTheme, dir string, theme *config.ThemeConfig) 
 		V3NetStatus:     e.V3NetStatus,
 		V3NetCentral:    e.V3NetCentral,
 		Pager:           e.Pager,
+		SysopConsole:    e.SysopConsole,
+		SysopSnoop:      e.SysopSnoop,
 		Nodelists:       e.Nodelists,
 		parent:          e,
 		forTheme:        forTheme,

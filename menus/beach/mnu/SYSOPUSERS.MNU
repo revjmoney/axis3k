@@ -1,0 +1,15 @@
+{
+    "TITLE": "SysOp User Management",
+    "CLR": true,
+    "USEPROMPT": true,
+    "PROMPT1": "|08[|07|TIME|08] |14SysOp|07 Users |08-|15> |07",
+    "PROMPT2": "",
+    "FALLBACK": "SYSOPUSERS",
+    "ACS": "S255",
+    "PASS": "",
+    "HELPMENU": "",
+    "FORCEHELPLEVEL": 0,
+    "MES_CONF": 0,
+    "FILE_CONF": 0,
+    "FORCEHOTKEY": false
+}

@@ -54,6 +54,32 @@ Import and move files from a staging directory:
 ./helper files import --dir /tmp/incoming --area UPLOADS --move
 ```
 
+### ZipLab scanning and progress
+
+When ZipLab is on in `ziplab.json`, every file goes through it before it is
+added: archives get the integrity test, the virus scan, ad stripping (the
+patterns in `ziplab/REMOVE.TXT`), the archive comment and the AXiS/3K ad file
+(`ziplab/AXIS3K.BBS`); other files get the virus scan. A dry run scans a
+copy and changes nothing. Infected and damaged files are reported and never
+added, and their source file is left where it was even with `--move`; with
+`--move` a source file is removed only once it is in the area.
+
+```
+[12/48] GAME.ZIP | Step: Virus Scan... | OK:9 Skip:2 Inf:1 Bad:0 Err:0
+```
+
+`--no-ziplab` imports without ZipLab. `--progress plain` prints a line per
+file instead of the one updating line (the default when the output is not a
+terminal). The run ends with a summary of every file that was not imported,
+and exits with status 3 when any file was infected or failed.
+
+### From the BBS
+
+SysOps can run the same import from the SysOp menu (`;X` on the main menu,
+then `F` Files, `I` Batch File Import). It asks for the folder on the server,
+the file area and the options, always runs a dry run first, and asks before
+the real import.
+
 ### What the import does
 
 **File scanning:**

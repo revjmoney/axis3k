@@ -3,6 +3,7 @@
 ; Case-insensitive matching.
 ;
 BBS.AD
+AXIS3K.BBS
 BBS.NFO
 VENDOR.TXT
 VENDOR.NFO

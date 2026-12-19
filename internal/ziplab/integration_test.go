@@ -49,7 +49,7 @@ func setupIntegrationProcessor(t *testing.T, root string) *Processor {
 	t.Helper()
 
 	cfg := DefaultConfig()
-	// Default config uses relative paths (REMOVE.TXT, ZCOMMENT.TXT, BBS.AD)
+	// Default config uses relative paths (REMOVE.TXT, ZCOMMENT.TXT, AXIS3K.BBS)
 	// which resolvePath resolves against baseDir (the ziplab/ directory).
 	return NewProcessor(cfg, filepath.Join(root, "ziplab"))
 }
@@ -125,7 +125,7 @@ func TestZipLabPipeline_Integration(t *testing.T) {
 		foundVendor := false
 		for _, f := range r.File {
 			switch {
-			case f.Name == "BBS.AD":
+			case f.Name == "AXIS3K.BBS":
 				foundBBSAD = true
 			case strings.EqualFold(f.Name, "readme.txt"):
 				foundReadme = true
@@ -136,7 +136,7 @@ func TestZipLabPipeline_Integration(t *testing.T) {
 			}
 		}
 		if !foundBBSAD {
-			t.Error("BBS.AD should be present in final zip")
+			t.Error("AXIS3K.BBS should be present in final zip")
 		}
 		if !foundReadme {
 			t.Error("readme.txt should be present in final zip")
@@ -236,7 +236,7 @@ func TestZipLabPipeline_Integration(t *testing.T) {
 			t.Errorf("expected empty description, got %q", result.Description)
 		}
 
-		// Open final ZIP and verify comment + BBS.AD
+		// Open final ZIP and verify comment + AXIS3K.BBS
 		r, err := zip.OpenReader(zipPath)
 		if err != nil {
 			t.Fatalf("failed to open final zip: %v", err)
@@ -256,24 +256,24 @@ func TestZipLabPipeline_Integration(t *testing.T) {
 
 		foundBBSAD := false
 		for _, f := range r.File {
-			if f.Name == "BBS.AD" {
+			if f.Name == "AXIS3K.BBS" {
 				foundBBSAD = true
 				rc, err := f.Open()
 				if err != nil {
-					t.Fatalf("failed to open BBS.AD entry: %v", err)
+					t.Fatalf("failed to open AXIS3K.BBS entry: %v", err)
 				}
 				data, err := io.ReadAll(rc)
 				rc.Close()
 				if err != nil {
-					t.Fatalf("failed to read BBS.AD entry: %v", err)
+					t.Fatalf("failed to read AXIS3K.BBS entry: %v", err)
 				}
 				if len(data) == 0 {
-					t.Error("BBS.AD should have content")
+					t.Error("AXIS3K.BBS should have content")
 				}
 			}
 		}
 		if !foundBBSAD {
-			t.Error("BBS.AD should be present in final zip")
+			t.Error("AXIS3K.BBS should be present in final zip")
 		}
 	})
 }

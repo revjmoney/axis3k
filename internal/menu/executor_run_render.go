@@ -75,7 +75,7 @@ func (st *runLoopState) renderMenuAnsi() (ansi.ProcessAnsiResult, error) {
 		}
 		keywords := resolveRegionKeywords(st.currentUser, areas, e.GetServerConfig())
 		rawAnsiContent = applyConditionalRegions(rawAnsiContent, st.currentUser, st.s, st.sessionStartTime, keywords)
-		if st.currentMenuName == "ADMIN" {
+		if st.currentMenuName == "ADMIN" || st.currentMenuName == "SYSOPUSERS" {
 			pendingCount := pendingValidationCount(userManager)
 			rawAnsiContent = bytes.ReplaceAll(rawAnsiContent, []byte("{{PENDING_VALIDATIONS}}"), []byte(strconv.Itoa(pendingCount)))
 		}
