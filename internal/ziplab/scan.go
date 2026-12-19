@@ -120,8 +120,10 @@ func (p *Processor) ScanFile(path string, statusFn StatusCallback) ScanResult {
 			line = strings.TrimSpace(line)
 			if strings.HasSuffix(line, "FOUND") {
 				// Name what was found inside the file, not the temp folder.
+				// The temp folder can be followed by either separator: the test
+				// scanner's shell prints "<workdir>/hello.txt" on Windows.
 				found := strings.ReplaceAll(line, workDir+string(filepath.Separator), "")
-				// Scanners such as clamscan print paths with "/" on Windows too.
+				found = strings.ReplaceAll(found, workDir+"/", "")
 				found = strings.ReplaceAll(found, filepath.ToSlash(workDir)+"/", "")
 				res.Found = append(res.Found, found)
 			}
