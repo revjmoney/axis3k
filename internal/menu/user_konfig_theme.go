@@ -40,6 +40,12 @@ func (e *MenuExecutor) boardThemeName() string {
 // run on (checkCallerTheme), the board's own among them, sorted. A theme installed as a symlink to a
 // directory counts, as it does for the board (menuset.ListThemes).
 func (e *MenuExecutor) installedThemes() []string {
+	return e.installedThemesFor(nil)
+}
+
+// installedThemesFor is installedThemes limited to the themes st's
+// caller may choose (theme.restricted). With st nil it lists them all.
+func (e *MenuExecutor) installedThemesFor(st *konfigState) []string {
 	parent := filepath.Dir(e.shared().MenuSetPath)
 	entries, err := os.ReadDir(parent)
 	if err != nil {
@@ -49,6 +55,9 @@ func (e *MenuExecutor) installedThemes() []string {
 	for _, de := range entries {
 		name := de.Name()
 		if menuset.ValidThemeName(name) != nil || checkCallerTheme(filepath.Join(parent, name)) != nil {
+			continue
+		}
+		if st != nil && !e.themeAllowed(st.user(), st.c.s, st.c.sessionStartTime, name) {
 			continue
 		}
 		names = append(names, name)
@@ -77,6 +86,9 @@ func (st *konfigState) shownTheme() string {
 	if t == "" || t == board || !slices.Contains(st.c.e.installedThemes(), t) {
 		return board
 	}
+	if !st.c.e.themeAllowed(st.user(), st.c.s, st.c.sessionStartTime, t) {
+		return board
+	}
 	return t
 }
 
@@ -87,7 +99,7 @@ func (st *konfigState) shownTheme() string {
 func editTheme(st *konfigState) error {
 	str := st.c.e.Strings()
 	board := st.c.e.boardThemeName()
-	themes := st.c.e.installedThemes()
+	themes := st.c.e.installedThemesFor(st)
 	if len(themes) < 2 {
 		st.status = fmt.Sprintf(str.KonfigThemeOnlyOne, board)
 		return nil
@@ -183,6 +195,9 @@ func editTheme(st *konfigState) error {
 // theme, so its art, bars and colours change at once; the menu loop
 // switches to it when Konfig closes (Run, SwitchTheme).
 func (st *konfigState) chooseTheme(theme, board string) error {
+	if !st.c.e.themeAllowed(st.user(), st.c.s, st.c.sessionStartTime, theme) {
+		return nil
+	}
 	if theme == board {
 		theme = ""
 	}

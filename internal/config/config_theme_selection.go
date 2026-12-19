@@ -26,6 +26,13 @@ type ThemeSelection struct {
 	// Konfig (#1099). Omitted means they may; false keeps every caller on
 	// Name. See CallersChooseTheme.
 	CallerChoice *bool `json:"callerChoice,omitempty"`
+	// Restricted limits who may choose a theme in User Konfig: theme name
+	// to the ACS a caller must pass to choose it, for example
+	// {"matrix": "s255"}. A theme not listed, or listed with an empty ACS,
+	// is open to every caller who may choose themes. A caller who doesn't
+	// pass a saved theme's ACS sees the board's theme; the saved choice is
+	// kept. The board's own theme is never restricted.
+	Restricted map[string]string `json:"restricted,omitempty"`
 }
 
 // CallersChooseTheme reports whether callers may choose their own theme:

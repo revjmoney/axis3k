@@ -392,3 +392,34 @@ func TestLoginDestinationMissingFromCallersTheme(t *testing.T) {
 		t.Errorf("amber, which has no MSGMENU: %q, want MAIN", menuName)
 	}
 }
+
+// A saved theme that theme.restricted limits to callers the user doesn't
+// pass is not used: the session runs on the board's theme. The saved
+// choice itself is left alone.
+func TestCallerThemeRestricted(t *testing.T) {
+	board, _ := themeViewBoard(t)
+	cfg := board.GetServerConfig()
+	cfg.Theme.Restricted = map[string]string{"amber": "s255", "v3": "s255"}
+	board.SetServerConfig(cfg)
+
+	low := &user.User{Theme: "amber", AccessLevel: 10}
+	if got := board.CallerTheme(low); got != "" {
+		t.Errorf("level 10 on restricted amber: %q, want the board's", got)
+	}
+	if low.Theme != "amber" {
+		t.Errorf("saved theme changed to %q", low.Theme)
+	}
+	if got := board.CallerTheme(&user.User{Theme: "amber", AccessLevel: 255}); got != "amber" {
+		t.Errorf("level 255 on restricted amber: %q, want amber", got)
+	}
+	// The board's own theme is never restricted.
+	if !board.themeAllowed(&user.User{AccessLevel: 10}, nil, time.Time{}, "v3") {
+		t.Error("the board's own theme was restricted")
+	}
+	// A theme with no entry, or an empty one, is open.
+	cfg.Theme.Restricted = map[string]string{"amber": ""}
+	board.SetServerConfig(cfg)
+	if got := board.CallerTheme(low); got != "amber" {
+		t.Errorf("amber with an empty restriction: %q, want amber", got)
+	}
+}

@@ -11,6 +11,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"github.com/ViSiON-3/vision-3-bbs/internal/editor/testterm"
+	"github.com/ViSiON-3/vision-3-bbs/internal/user"
 	"golang.org/x/term"
 )
 
@@ -310,5 +311,44 @@ func TestKonfigThemeRemoved(t *testing.T) {
 	runKonfigOn(t, e, um, reloadUser(t, um), "v\rq")
 	if got := reloadUser(t, um).Theme; got != "" {
 		t.Errorf("Theme = %q after picking the board's, want none", got)
+	}
+}
+
+// Themes that theme.restricted limits to callers the user doesn't pass
+// are left out of the caller's list, and picking one anyway doesn't
+// change the caller's theme.
+func TestKonfigThemeRestricted(t *testing.T) {
+	e := konfigThemeExecutor(t, "amber", "zed")
+	cfg := e.GetServerConfig()
+	cfg.Theme.Restricted = map[string]string{"zed": "s255"}
+	e.SetServerConfig(cfg)
+
+	low := &user.User{AccessLevel: 10}
+	st := &konfigState{c: &cmdCtx{e: e, currentUser: low}}
+	if got := e.installedThemesFor(st); !slices.Equal(got, []string{"amber", "v3"}) {
+		t.Errorf("level 10 sees %v, want [amber v3]", got)
+	}
+	high := &user.User{AccessLevel: 255}
+	st = &konfigState{c: &cmdCtx{e: e, currentUser: high}}
+	if got := e.installedThemesFor(st); !slices.Equal(got, []string{"amber", "v3", "zed"}) {
+		t.Errorf("level 255 sees %v, want [amber v3 zed]", got)
+	}
+	if got := e.installedThemes(); !slices.Equal(got, []string{"amber", "v3", "zed"}) {
+		t.Errorf("unfiltered list = %v", got)
+	}
+
+	st = &konfigState{c: &cmdCtx{e: e, currentUser: low}}
+	if err := st.chooseTheme("zed", "v3"); err != nil {
+		t.Fatal(err)
+	}
+	if low.Theme != "" {
+		t.Errorf("level 10 picked restricted zed: Theme = %q", low.Theme)
+	}
+	low.Theme = "zed"
+	if got := st.shownTheme(); got != "v3" {
+		t.Errorf("level 10 with zed saved shows %q, want v3", got)
+	}
+	if low.Theme != "zed" {
+		t.Errorf("saved theme changed to %q", low.Theme)
 	}
 }

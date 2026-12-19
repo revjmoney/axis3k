@@ -6,6 +6,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
+
+	"github.com/gliderlabs/ssh"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"github.com/ViSiON-3/vision-3-bbs/internal/editor"
@@ -35,7 +38,27 @@ func (e *MenuExecutor) CallerTheme(u *user.User) string {
 	if !b.GetServerConfig().Theme.CallersChooseTheme() || u.Theme == filepath.Base(b.MenuSetPath) {
 		return ""
 	}
+	if !b.themeAllowed(u, nil, time.Time{}, u.Theme) {
+		return ""
+	}
 	return u.Theme
+}
+
+// themeAllowed reports whether u may use theme name: true unless
+// theme.restricted gives the theme an ACS that u doesn't pass. The
+// board's own theme is always allowed. s and startTime are u's session
+// and call start, for ACS terms that read the session; both may be
+// zero when there is no session.
+func (e *MenuExecutor) themeAllowed(u *user.User, s ssh.Session, startTime time.Time, name string) bool {
+	b := e.shared()
+	if name == "" || name == filepath.Base(b.MenuSetPath) {
+		return true
+	}
+	req := strings.TrimSpace(b.GetServerConfig().Theme.Restricted[name])
+	if req == "" || u == nil {
+		return req == ""
+	}
+	return checkACS(req, u, s, nil, startTime)
 }
 
 // ForUser returns the executor u's session runs on: the board's when
