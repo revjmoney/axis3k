@@ -428,11 +428,12 @@ func (c ServerConfig) TwitListsOn() bool {
 	return c.TwitListEnabled == nil || *c.TwitListEnabled
 }
 
-// LoadServerConfig loads the server configuration from config.json
 // LocalLoginOn reports whether the WFC local sysop login is allowed
 // (wfcLocalLogin, on unless set to false).
 func (c ServerConfig) LocalLoginOn() bool { return c.WFCLocalLogin == nil || *c.WFCLocalLogin }
 
+// LoadServerConfig loads the server configuration from config.json
+// in configPath, falling back to the default settings when it is missing.
 func LoadServerConfig(configPath string) (ServerConfig, error) {
 	filePath := filepath.Join(configPath, "config.json")
 	slog.Info("loading server configuration", "path", filePath)

@@ -21,6 +21,7 @@ type Addr struct {
 	Info ConnectInfo
 }
 
+// Network returns "modem".
 func (a *Addr) Network() string { return "modem" }
 func (a *Addr) String() string  { return a.Key() + " " + a.Info.Summary() }
 
@@ -197,25 +198,60 @@ func (a *SessionAdapter) IsTransferActive() bool { return a.transferActive.Load(
 // Info is what the modem said when the call connected.
 func (a *SessionAdapter) Info() ConnectInfo { return a.call.Info }
 
+// CloseWrite does nothing: a modem call has no half-close.
 func (a *SessionAdapter) CloseWrite() error { return nil }
+
+// SendRequest always fails: a modem call has no SSH requests.
 func (a *SessionAdapter) SendRequest(string, bool, []byte) (bool, error) {
 	return false, errors.New("SendRequest not supported on a modem")
 }
-func (a *SessionAdapter) Stderr() io.ReadWriter        { return a }
-func (a *SessionAdapter) User() string                 { return "" }
-func (a *SessionAdapter) RemoteAddr() net.Addr         { return a.addr }
-func (a *SessionAdapter) LocalAddr() net.Addr          { return a.addr }
-func (a *SessionAdapter) Environ() []string            { return []string{} }
-func (a *SessionAdapter) Command() []string            { return []string{} }
-func (a *SessionAdapter) RawCommand() string           { return "" }
-func (a *SessionAdapter) Subsystem() string            { return "" }
-func (a *SessionAdapter) PublicKey() ssh.PublicKey     { return nil }
-func (a *SessionAdapter) Context() ssh.Context         { return a.ctx }
-func (a *SessionAdapter) SessionID() string            { return a.ctx.sessionID }
+
+// Stderr returns the session itself; a modem has one data stream.
+func (a *SessionAdapter) Stderr() io.ReadWriter { return a }
+
+// User returns an empty string: the caller logs in on the BBS.
+func (a *SessionAdapter) User() string { return "" }
+
+// RemoteAddr returns the line's address.
+func (a *SessionAdapter) RemoteAddr() net.Addr { return a.addr }
+
+// LocalAddr returns the line's address.
+func (a *SessionAdapter) LocalAddr() net.Addr { return a.addr }
+
+// Environ returns no variables.
+func (a *SessionAdapter) Environ() []string { return []string{} }
+
+// Command returns no command.
+func (a *SessionAdapter) Command() []string { return []string{} }
+
+// RawCommand returns an empty string.
+func (a *SessionAdapter) RawCommand() string { return "" }
+
+// Subsystem returns an empty string.
+func (a *SessionAdapter) Subsystem() string { return "" }
+
+// PublicKey returns nil: a modem caller has no SSH key.
+func (a *SessionAdapter) PublicKey() ssh.PublicKey { return nil }
+
+// Context returns the session context.
+func (a *SessionAdapter) Context() ssh.Context { return a.ctx }
+
+// SessionID returns the ID of this call.
+func (a *SessionAdapter) SessionID() string { return a.ctx.sessionID }
+
+// Permissions returns empty permissions.
 func (a *SessionAdapter) Permissions() ssh.Permissions { return ssh.Permissions{} }
-func (a *SessionAdapter) Exit(int) error               { return a.Close() }
-func (a *SessionAdapter) Signals(chan<- ssh.Signal)    {}
-func (a *SessionAdapter) Break(chan<- bool)            {}
+
+// Exit closes the session.
+func (a *SessionAdapter) Exit(int) error { return a.Close() }
+
+// Signals does nothing: a modem call has no SSH signals.
+func (a *SessionAdapter) Signals(chan<- ssh.Signal) {}
+
+// Break does nothing.
+func (a *SessionAdapter) Break(chan<- bool) {}
+
+// Pty reports a default 80x24 ANSI terminal.
 func (a *SessionAdapter) Pty() (ssh.Pty, <-chan ssh.Window, bool) {
 	return ssh.Pty{Term: "ansi", Window: ssh.Window{Width: 80, Height: 24}}, a.winCh, true
 }

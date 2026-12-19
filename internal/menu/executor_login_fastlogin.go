@@ -233,7 +233,7 @@ func runFastLogin(c *cmdCtx, args string) (*user.User, string, error) {
 			return u, action, err
 		}
 
-		e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
+		_ = e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
 		renderFastLoginScreen()
 	}
 }

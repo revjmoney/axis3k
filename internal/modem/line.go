@@ -67,6 +67,7 @@ func (c *LineConfig) fill() {
 // State is where a Line is.
 type State int32
 
+// Line states, as State.String names them.
 const (
 	StateOpening State = iota
 	StateInit
@@ -149,7 +150,7 @@ func (l *Line) Run(ctx context.Context, onCall func(*Call)) {
 		p, err := l.open()
 		if err != nil {
 			l.log.Warn("modem port open failed", "error", err)
-			sleepCtx(ctx, l.cfg.ReopenDelay)
+			_ = sleepCtx(ctx, l.cfg.ReopenDelay)
 			continue
 		}
 		err = l.serve(ctx, p, onCall)
@@ -159,7 +160,7 @@ func (l *Line) Run(ctx context.Context, onCall func(*Call)) {
 			return
 		}
 		l.log.Warn("modem line restarting", "error", err)
-		sleepCtx(ctx, l.cfg.ReopenDelay)
+		_ = sleepCtx(ctx, l.cfg.ReopenDelay)
 	}
 }
 

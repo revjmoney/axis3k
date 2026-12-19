@@ -414,9 +414,9 @@ func (c *snoopCmd) loop(in <-chan byte, inEnd, outDone <-chan struct{}) string {
 			case 'h', 'H':
 				c.toggleStatus()
 			case 0x1b:
-				c.forward("")
+				c.forward("\x1b")
 			default:
-				c.forward("" + string([]byte{b}))
+				c.forward("\x1b" + string([]byte{b}))
 			}
 			continue
 		}
@@ -941,9 +941,9 @@ func (c *snoopCmd) drawLocalStatusLocked(back string) {
 	text = string(r) + strings.Repeat(" ", c.w-len(r))
 	bell := ""
 	if c.bellPending {
-		bell = ""
+		bell = "\a"
 		c.bellPending = false
 	}
-	_, _ = fmt.Fprintf(c.stdout, "[%d;1H[0;30;46m%s[0m%s%s", c.h, text, back, bell)
+	_, _ = fmt.Fprintf(c.stdout, "\x1b[%d;1H\x1b[0;30;46m%s\x1b[0m%s%s", c.h, text, back, bell)
 	c.barRow = c.h
 }

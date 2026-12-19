@@ -15,10 +15,9 @@ type alertFeed func(stop <-chan struct{}, show func(text string, bell bool))
 
 // localOpenedMsg carries the shell the L key opened.
 type localOpenedMsg struct {
-	sh     *admin.ShellSession
-	w, h   int
-	handle string
-	err    error
+	sh   *admin.ShellSession
+	w, h int
+	err  error
 }
 
 // localDoneMsg ends the local login.

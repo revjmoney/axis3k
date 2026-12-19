@@ -373,7 +373,7 @@ func (e *MenuExecutor) Run(s ssh.Session, terminal *term.Terminal, userManager *
 				st.currentMenuName = strings.ToUpper(fallbackMenu)
 				continue
 			}
-			e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
+			_ = e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
 			continue // Redisplay current menu
 		}
 	}

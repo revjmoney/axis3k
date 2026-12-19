@@ -22,7 +22,7 @@ func runPlaceholderCommand(c *cmdCtx, args string) (*user.User, string, error) {
 	nodeNumber := c.nodeNumber
 	outputMode := c.outputMode
 
-	e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
+	_ = e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
 	return currentUser, "", nil
 }
 

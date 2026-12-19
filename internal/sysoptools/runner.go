@@ -373,25 +373,25 @@ func (r runner) View() string {
 		for i, f := range r.u.Fields {
 			switch {
 			case i < r.field:
-				b.WriteString(fmt.Sprintf("  %-22s %s\n", f.Label+":", r.vals[f.Key]))
+				fmt.Fprintf(&b, "  %-22s %s\n", f.Label+":", r.vals[f.Key])
 			case i == r.field:
 				if f.Choices != nil {
 					cur := "(none)"
 					if r.choice < len(r.choices) {
 						cur = r.choices[r.choice]
 					}
-					b.WriteString(fmt.Sprintf("\x1b[1m> %-22s [ %s ]\x1b[0m  (Up/Down)\n", f.Label+":", cur))
+					fmt.Fprintf(&b, "\x1b[1m> %-22s [ %s ]\x1b[0m  (Up/Down)\n", f.Label+":", cur)
 				} else if f.Bool {
-					b.WriteString(fmt.Sprintf("\x1b[1m> %-22s %s\x1b[0m  (Y/N)\n", f.Label+":", string(r.input)))
+					fmt.Fprintf(&b, "\x1b[1m> %-22s %s\x1b[0m  (Y/N)\n", f.Label+":", string(r.input))
 				} else {
-					b.WriteString(fmt.Sprintf("\x1b[1m> %-22s %s_\x1b[0m\n", f.Label+":", string(r.input)))
+					fmt.Fprintf(&b, "\x1b[1m> %-22s %s_\x1b[0m\n", f.Label+":", string(r.input))
 				}
 			}
 		}
 		b.WriteString("\n [Enter] next  [Esc] back\n")
 	case phaseConfirm:
 		for _, f := range r.u.Fields {
-			b.WriteString(fmt.Sprintf("  %-22s %s\n", f.Label+":", r.vals[f.Key]))
+			fmt.Fprintf(&b, "  %-22s %s\n", f.Label+":", r.vals[f.Key])
 		}
 		mode := ""
 		if r.dry {

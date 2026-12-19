@@ -100,7 +100,7 @@ func main() {
 		*level = 254
 	}
 
-	pw, err := bufio.NewReader(os.Stdin).ReadString('\n')
+	pw, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 	pw = strings.TrimRight(pw, "\r\n")
 	if pw == "" {
 		fmt.Fprintln(os.Stderr, "axisimport: give the test password on standard input")
@@ -113,7 +113,7 @@ func main() {
 		os.Exit(1)
 	}
 	users, err := parseUsersDat(f)
-	f.Close()
+	_ = f.Close()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "axisimport:", err)
 		os.Exit(1)

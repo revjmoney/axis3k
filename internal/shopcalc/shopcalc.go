@@ -194,6 +194,7 @@ var GCodes = []Code{
 	{"G95", "Feed per revolution"},
 }
 
+// MCodes lists the common M codes (see GCodes).
 var MCodes = []Code{
 	{"M0", "Program stop"},
 	{"M1", "Optional stop"},

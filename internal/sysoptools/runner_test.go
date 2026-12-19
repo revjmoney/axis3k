@@ -114,7 +114,7 @@ func TestRunnerStreamsLines(t *testing.T) {
 	d := newDriver(t, b.RunnerModel(childUtility("lines", false, nil)))
 	var m tea.Model
 	d.m, _ = d.m.Update(tea.WindowSizeMsg{Width: 100, Height: 30})
-	m = d.send(enter, viewHas("Run this?")) // accept the default word
+	d.send(enter, viewHas("Run this?")) // accept the default word
 	m = d.send(keyRune('y'), viewHas("Finished"))
 	v := m.View()
 	for _, want := range []string{"first line", "second line on stderr", "args: hello", "exit 0"} {
@@ -129,7 +129,7 @@ func TestRunnerExitCodeShown(t *testing.T) {
 	b := &Board{Root: t.TempDir()}
 	d := newDriver(t, b.RunnerModel(childUtility("fail", false, nil)))
 	var m tea.Model
-	m = d.send(enter, viewHas("Run this?"))
+	d.send(enter, viewHas("Run this?"))
 	m = d.send(keyRune('y'), viewHas("Finished"))
 	if !strings.Contains(m.View(), "exit 3") {
 		t.Errorf("exit code not shown:\n%s", m.View())
@@ -141,8 +141,8 @@ func TestRunnerEscKillsChild(t *testing.T) {
 	b := &Board{Root: t.TempDir()}
 	d := newDriver(t, b.RunnerModel(childUtility("sleep", false, nil)))
 	var m tea.Model
-	m = d.send(enter, viewHas("Run this?"))
-	m = d.send(keyRune('y'), viewHas("sleeping"))
+	d.send(enter, viewHas("Run this?"))
+	d.send(keyRune('y'), viewHas("sleeping"))
 	start := time.Now()
 	m = d.send(tea.KeyMsg{Type: tea.KeyEsc}, viewHas("Finished"))
 	if d := time.Since(start); d > 2*time.Second {
@@ -159,12 +159,12 @@ func TestRunnerDryRunThenReal(t *testing.T) {
 	b := &Board{Root: t.TempDir()}
 	d := newDriver(t, b.RunnerModel(childUtility("lines", true, &calls)))
 	var m tea.Model
-	m = d.send(enter, viewHas("Run this?"))
+	d.send(enter, viewHas("Run this?"))
 	m = d.send(keyRune('y'), viewHas("for real"))
 	if !strings.Contains(m.View(), "--dry-run") {
 		t.Errorf("dry run did not pass --dry-run:\n%s", m.View())
 	}
-	m = d.send(keyRune('y'), func(m tea.Model) bool {
+	d.send(keyRune('y'), func(m tea.Model) bool {
 		return len(calls) == 2 && strings.Contains(m.View(), "Finished (exit 0)") && !strings.Contains(m.View(), "for real")
 	})
 	if len(calls) != 2 || calls[0] != true || calls[1] != false {
@@ -177,7 +177,7 @@ func TestRunnerQuitWhenDone(t *testing.T) {
 	b := &Board{Root: t.TempDir()}
 	d := newDriver(t, b.RunnerModel(childUtility("lines", false, nil)))
 	var m tea.Model
-	m = d.send(enter, viewHas("Run this?"))
+	d.send(enter, viewHas("Run this?"))
 	m = d.send(keyRune('y'), viewHas("Finished"))
 	_, cmd := m.Update(tea.KeyMsg{Type: tea.KeyEsc})
 	if cmd == nil {

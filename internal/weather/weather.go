@@ -227,7 +227,7 @@ func (s *Service) Get(ctx context.Context) (Report, error) {
 	if s.have && now.Sub(s.goodAt) < freshFor {
 		return s.last, nil
 	}
-	if !(s.lastFail && now.Sub(s.lastTry) < retryAfter) {
+	if !s.lastFail || now.Sub(s.lastTry) >= retryAfter {
 		ctx, cancel := context.WithTimeout(ctx, fetchWait)
 		r, err := s.fetch(ctx)
 		cancel()

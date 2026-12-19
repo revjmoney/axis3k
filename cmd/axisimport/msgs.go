@@ -106,7 +106,7 @@ func readMsgAreaNames(path string) (map[string]string, []string, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	names := map[string]string{}
 	var order []string
 	sc := bufio.NewScanner(f)
@@ -254,7 +254,7 @@ func cmdMsgs(args []string) {
 			os.Exit(1)
 		}
 		posts, err := parseAxisMsgs(f, loc)
-		f.Close()
+		_ = f.Close()
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "axisimport msgs:", id, err)
 			os.Exit(1)

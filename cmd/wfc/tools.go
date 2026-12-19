@@ -20,7 +20,7 @@ func boardTools(dir string, warn io.Writer) (func() []wfcui.ToolItem, wfcui.Pass
 	}
 	b, err := sysoptools.Open(dir)
 	if err != nil {
-		fmt.Fprintf(warn, "wfc: --board: %v (Sysop Tools are off)\n", err)
+		_, _ = fmt.Fprintf(warn, "wfc: --board: %v (Sysop Tools are off)\n", err)
 		return nil, nil
 	}
 	return func() []wfcui.ToolItem { return toolItems(b) }, b

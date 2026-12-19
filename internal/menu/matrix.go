@@ -256,7 +256,7 @@ func (e *MenuExecutor) processMatrixAction(
 
 	default:
 		slog.Warn("unknown matrix action", "node", nodeNumber, "action", action)
-		e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
+		_ = e.showUndefinedMenuInput(terminal, outputMode, nodeNumber)
 		return "MATRIX", nil, nil
 	}
 }

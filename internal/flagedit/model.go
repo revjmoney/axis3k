@@ -42,6 +42,7 @@ func New(root string) (tea.Model, error) {
 	return Model{root: root, flags: flags, width: 80, height: 24}, nil
 }
 
+// Init implements tea.Model; the flag editor needs no startup command.
 func (m Model) Init() tea.Cmd { return nil }
 
 func (m *Model) reload() {
@@ -58,6 +59,7 @@ func (m *Model) reload() {
 
 func (m *Model) say(text string, isErr bool) { m.msg, m.msgErr = text, isErr }
 
+// Update implements tea.Model, handling keys and window resizes.
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch v := msg.(type) {
 	case tea.WindowSizeMsg:
@@ -186,6 +188,7 @@ func (m Model) confirmKey(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
+// View implements tea.Model and draws the named flag list.
 func (m Model) View() string {
 	var b strings.Builder
 	b.WriteString("\x1b[1;36m Named Flags\x1b[0m   configs/roles.json\n\n")

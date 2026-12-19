@@ -40,7 +40,7 @@ func freePort() (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer l.Close()
+	defer func() { _ = l.Close() }()
 	return l.Addr().(*net.TCPAddr).Port, nil
 }
 
@@ -166,7 +166,7 @@ func main() {
 	}
 
 	var once sync.Once
-	stop := func() { once.Do(func() { conn.Close() }) }
+	stop := func() { once.Do(func() { _ = conn.Close() }) }
 
 	// Door to caller.
 	go func() {
@@ -178,8 +178,8 @@ func main() {
 			n, err := conn.Read(buf)
 			if n > 0 {
 				if out := f.filter(buf[:n]); len(out) > 0 {
-					w.Write(out)
-					w.Flush()
+					_, _ = w.Write(out)
+					_ = w.Flush()
 				}
 			}
 			if err != nil {
