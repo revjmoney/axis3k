@@ -1,0 +1,188 @@
+# This Day in History starter data for OCT. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|959|Edgar acceded to the English throne upon the death of his brother Eadwig.
+01|E|1946|Mensa, the largest and oldest high-IQ society in the world, was formed in the United Kingdom.
+01|E|1994|A tribunal was established to consider matters relating to the constitution of Singapore upon referral by the president.
+01|B|-86|Sallust, Roman historian (died 34 BC)
+01|B|1930|Naimatullah Khan, Pakistani lawyer and politician, Mayor of Karachi (died 2020)
+01|B|1962|Esai Morales, American actor
+02|E|1766|As part of wider food riots, citizens in Nottingham, England, looted large quantities of cheese; one man was killed during attempts to restore order.
+02|E|1967|Thurgood Marshall was sworn in as the first African-American justice of the Supreme Court of the United States.
+02|E|2005|Typhoon Longwang made landfall in China as the deadliest tropical cyclone in that year to impact the country.
+02|B|1452|Richard III of England (died 1485)
+02|B|1934|Richard Scott, Baron Scott of Foscote, English lawyer and judge
+02|B|1967|Alex Karp, American businessman
+03|E|1392|Muhammad VII became the twelfth sultan of the Emirate of Granada.
+03|E|1951|The First Battle of Maryang-san, widely regarded as one of the Australian Army's greatest accomplishments during the Korean War, began.
+03|E|1981|A hunger strike by Irish republican prisoners at HM Prison Maze outside Belfast, Northern Ireland, ended after seven months and ten deaths.
+03|B|1390|Humphrey, Duke of Gloucester (died 1447)
+03|B|1941|Andrea de Adamich, Italian racing driver and sportscaster (died 2025)
+03|B|1973|Keiko Agena, American actress
+04|E|1448|Skanderbeg and Gjergj Arianiti signed a peace treaty to end the Albanian-Venetian War.
+04|E|1876|Texas A&M University opened as the first public institution of higher education in the U.S. state.
+04|E|1927|Gutzon Borglum and approximately 400 workers began sculpting Mount Rushmore.
+04|B|1160|Alys, Countess of the Vexin, daughter of Louis VII of France (died c. 1220)
+04|B|1929|John E. Mack, American psychiatrist and author (died 2004)
+04|B|1958|Barbara Kooyman, American singer-songwriter and guitarist
+05|E|869|The Fourth Council of Constantinople, the eighth Catholic Ecumenical Council, was convened to discuss the patriarchate of Photios I of Constantinople.
+05|E|1962|"Love Me Do", the first single by the Beatles, was released in the United Kingdom.
+05|E|1994|Swiss police found the bodies of 48 members of the Order of the Solar Temple, who had died in a cult mass murder-suicide.
+05|B|1274|Al-Dhahabi, Syrian scholar and historian (died 1348)
+05|B|1930|Pavel Popovich, Ukrainian general, pilot, and cosmonaut (died 2009)
+05|B|1972|Grant Hill, American basketball player and actor
+06|E|1762|Seven Years' War: The Battle of Manila concluded with a British victory over Spain, leading to an eighteen-month occupation.
+06|E|1985|Police constable Keith Blakelock was killed during rioting in the Broadwater Farm housing estate in Tottenham, London.
+06|E|2000|Denouncing corruption in Argentine president Fernando de la Rua's administration and the Senate, Vice President Carlos Alvarez resigned.
+06|B|649|Yuknoom Yichaak Kahk (died around 696)
+06|B|1936|Julius L. Chambers, American lawyer, educator, and activist (died 2013)
+06|B|1966|Melania Mazzucco, Italian author
+07|E|1780|American Revolutionary War: Patriots and Loyalist militias engaged each other at the Battle of Kings Mountain in South Carolina.
+07|E|1868|Odate, the last castle of the Satake clan in Japan's Tohoku region, was captured during the Boshin War.
+07|E|1985|About 130 people died as a result of severe floods in Puerto Rico.
+07|B|-14|Drusus Julius Caesar, Roman politician (died 23 AD)
+07|B|1927|Demetrio Gonzalez, Spanish-Mexican film actor and singer (died 2015)
+07|B|1969|Malia Hosaka, American wrestler
+08|E|1862|American Civil War: The Battle of Perryville was fought west of Perryville, Kentucky.
+08|E|1956|Major League Baseball pitcher Don Larsen threw the only perfect game in World Series history.
+08|E|1995|The Croatian Army and Croatian Defence Council launched Operation Southern Move, their last offensive in the Bosnian War.
+08|B|-319|Pyrrhus of Epirus (died 272 BC)
+08|B|1928|Neil Harvey, Australian cricketer
+08|B|1960|Andrea Anastasi, Italian volleyball player and coach
+09|E|1676|Antonie van Leeuwenhoek wrote a letter to the Royal Society describing "animalcules" - the first known description of protozoa (pictured).
+09|E|1888|The Washington Monument in Washington, D.C., at the time the world's tallest building, officially opened to the general public.
+09|E|1952|A footman shot and killed two colleagues and wounded the lady of the house at Knowsley Hall, England.
+09|B|1221|Salimbene di Adam, Italian historian and scholar (died 1290)
+09|B|1934|Abdullah Ibrahim, South African pianist and composer (died 2026)
+09|B|1972|Anabela Sousa Rodrigues, Portuguese politician and psychologist
+10|E|1760|In a treaty with Dutch colonial authorities, the Ndyuka people of Suriname gained territorial autonomy.
+10|E|1963|The Partial Nuclear Test Ban Treaty, which prohibits all test detonations of nuclear weapons except for those conducted underground, went into effect.
+10|E|1992|After 20 years of construction, Vidyasagar Setu, the longest cable-stayed bridge in India, opened, joining Kolkata and Howrah.
+10|B|786|Saga, emperor of Japan (died 842)
+10|B|1929|Bernard Mayes, English-American journalist and academic (died 2014)
+10|B|1967|Jacek Zielinski, Polish footballer and coach
+11|E|1142|The Treaty of Shaoxing was ratified, ending the Jin-Song wars, although sporadic fighting continued until 1234.
+11|E|1852|The University of Sydney (pictured), Australia's oldest university, was inaugurated two years after being established by the University of Sydney Act.
+11|E|1950|CBS's field-sequential color system for television was the first to be licensed for broadcast by the U.S. Federal Communications Commission.
+11|B|1492|Charles Orlando, Dauphin of France, French noble (died 1495)
+11|B|1940|Lucy Morgan, American newspaper reporter (died 2023)
+11|B|1970|Constance Zimmer, American actress
+12|E|1406|Chen Yanxiang, the only person from Indonesia known to have visited dynastic Korea, reached Seoul four months after leaving Java.
+12|E|1890|The Uddevalla Suffrage Association was founded in Uddevalla, Sweden, with the purpose of bringing about universal suffrage.
+12|E|1978|While in prison for murder, boxer James Scott defeated Eddie "The Flame" Gregory, a leading light heavyweight.
+12|B|1008|Go-Ichijo, emperor of Japan (died 1036)
+12|B|1934|Richard Meier, American architect, designed the Getty Center and City Tower
+12|B|1966|Brian Kennedy, Northern Irish singer-songwriter and guitarist
+13|E|645|Goguryeo-Tang War: Led by Emperor Taizong, the Tang army was forced to abandon a siege of Ansi Fortress.
+13|E|1814|War of 1812: After three days of fighting, the beached U.S. Revenue Cutter Service vessel Eagle was captured by the Royal Navy.
+13|E|2011|The Dragon King of Bhutan, Jigme Khesar Namgyel Wangchuck (pictured) married Jetsun Pema at the Punakha Dzong.
+13|B|467|Emperor Xiaowen of Northern Wei, emperor of Northern Wei (died 499)
+13|B|1932|Johnny Lytle, American vibraphone player and drummer (died 1995)
+13|B|1964|Matt Walsh, American actor and comedian
+14|E|1548|Forces of the Burmese Toungoo dynasty led by King Tabinshwehti (depicted) departed Martaban to begin an invasion of the Ayutthaya Kingdom.
+14|E|1943|The Holocaust: Prisoners at Sobibor extermination camp revolted, killing 11 SS officers and staging a mass escape.
+14|E|1957|After three days of heavy rain, the Turia overflowed and flooded the city of Valencia, Spain, causing at least 81 deaths.
+14|B|1257|Przemys II of Poland (died 1296)
+14|B|1940|Perrie Mans, South African snooker player (died 2023)
+14|B|1970|Jim Jackson, American basketball player and sportscaster
+15|E|1815|Napoleon began his exile on Saint Helena in the South Atlantic Ocean, which would encompass his final six years.
+15|E|1932|Air India (modern aircraft pictured), the flag carrier airline of India, began operations under the name Tata Airlines.
+15|E|2006|An earthquake registering 6.7 Mw occurred off the northwestern coast of the island of Hawaii.
+15|B|-70|Virgil, Roman poet (died 19 BC)
+15|B|1925|Tony Hart, English painter and television host (died 2009)
+15|B|1963|Stanley Menzo, Dutch footballer and manager
+16|E|1384|Jadwiga was officially crowned as "King of Poland" instead of "Queen" to reflect the fact that she was a sovereign in her own right.
+16|E|1905|Authorities of the British Raj partitioned the Bengal Presidency, separating the largely Muslim eastern areas from the largely Hindu western areas.
+16|E|1944|A four-day air battle over Taiwan ended with a decisive American victory, destroying hundreds of Japanese aircraft and military facilities.
+16|B|1351|Gian Galeazzo Visconti, first Duke of Milan (died 1402)
+16|B|1931|Valery Klimov, Ukrainian-Russian violinist and educator (died 2022)
+16|B|1965|Tom Tolbert, American basketball player and sportscaster
+17|E|1771|Ascanio in Alba, an opera composed by Wolfgang Amadeus Mozart (pictured) at the age of 15, premiered in Milan.
+17|E|1914|Off the coast of the Dutch island of Texel, a British naval squadron sank the German 7th Half Flotilla of torpedo boats in the Battle off Texel.
+17|E|1964|Prime Minister Robert Menzies inaugurated the artificial Lake Burley Griffin (pictured) in the centre of the Australian capital Canberra.
+17|B|503|Ly Nam e, first emperor of Vietnam (died 548)
+17|B|1926|Roberto Lippi, Italian race car driver (died 2011)
+17|B|1969|Rick Mercer, Canadian comedian, actor, producer, and screenwriter
+18|E|1081|Byzantine-Norman wars: Robert Guiscard led an invasion of the Byzantine Empire, capturing Dyrrhachium in present-day Albania.
+18|E|1873|Renton defeated Kilmarnock 2-0 in the opening match of the inaugural Scottish Cup.
+18|E|1943|Pere Areny, convicted of the murder of his brother, became the last person to be executed by Andorra.
+18|B|1127|Emperor Go-Shirakawa of Japan (died 1192)
+18|B|1929|Kees Fens, Dutch author and critic (died 2008)
+18|B|1961|Gladstone Small, Barbadian-English cricketer
+19|E|1579|A ceremony was held in Edinburgh marking the coming of age of James VI of Scotland as an adult ruler.
+19|E|1943|World War II: Allied aircraft sank the German cargo ship Sinfra, killing mostly Italian POWs.
+19|E|1987|The Dow Jones Industrial Average fell by 22.6 percent on Black Monday, the largest one-day percentage decline in the stock market index's history.
+19|B|879|Yingtian, empress of the Khitan Liao Dynasty (died 953)
+19|B|1940|Larry Chance, American singer-songwriter (died 2023)
+19|B|1969|Erwin Sanchez, Bolivian footballer and manager
+20|E|1740|Under the terms of the Pragmatic Sanction, Maria Theresa (pictured) ascended the Habsburg throne.
+20|E|1967|Roger Patterson and Robert Gimlin filmed an unidentified subject, which they claimed was Bigfoot, at Six Rivers National Forest in California.
+20|E|1986|Soviet Aeroflot Flight 6502 crashed after overrunning the runway at Kuibyshev Airport, killing 70 people on board.
+20|B|888|Zhu Youzhen, emperor of Later Liang (died 923)
+20|B|1925|Roger Hanin, Algerian-French actor, director, and screenwriter (died 2015)
+20|B|1961|Ian Rush, Welsh footballer and manager
+21|E|1096|First Crusade: At the Battle of Civetot, the Seljuk forces of Kilij Arslan destroyed the army of the People's Crusade as it marched toward Nicaea.
+21|E|1941|World War II: German soldiers massacred nearly 2,800 Serbs in Kragujevac in reprisal for insurgent attacks in the district of Gornji Milanovac.
+21|E|1966|A coal tip fell on the village of Aberfan, Wales, killing 144 people, mostly schoolchildren.
+21|B|1328|Hongwu Emperor of China (died 1398)
+21|B|1942|Christopher A. Sims, American economist and statistician, Nobel Prize laureate
+21|B|1975|Toby Hall, American baseball player
+22|E|-2137|A solar eclipse occurred over China, one of the earliest recorded eclipses in history.
+22|E|1895|At Gare Montparnasse in Paris, an express train derailed after overrunning the buffer stop and crashed through the station wall (pictured).
+22|E|1966|With their album The Supremes A' Go-Go, the Supremes became the first all-female group to reach number one on the Billboard 200 chart.
+22|B|955|Qian Weijun, king of Wuyue (died 991)
+22|B|1930|Estela de Carlotto, Argentine human rights activist
+22|B|1966|Maelo Ruiz, New York City-born Puerto Rican Salsa romantica singer
+23|E|1157|The Battle of Grathe Heath ended the Danish Civil War.
+23|E|1942|World War II: Japanese troops began an unsuccessful attempt to recapture Henderson Field on Guadalcanal in the Solomon Islands from American forces.
+23|E|1995|The runway show for Alexander McQueen's collection The Hunger was staged at London's Natural History Museum.
+23|B|1006|Wen Yanbo, Chinese grand chancellor (died 1097)
+23|B|1940|Jane Holzer, American model, actress, producer, and art collector
+23|B|1975|Keith Van Horn, American basketball player
+24|E|1260|Qutuz (bust pictured), the sultan of Egypt, was assassinated and replaced by fellow Mamluk leader Baybars.
+24|E|1889|Sir Henry Parkes, Premier of the Colony of New South Wales, gave a speech in which he called for the federation of the six Australian colonies.
+24|E|1975|In protest against wage discrepancy and unfair employment practices, 90 percent of Iceland's female population went on strike for a day.
+24|B|51|Domitian, Roman emperor (died 96)
+24|B|1934|Margie Masters, Australian golfer (died 2022)
+24|B|1970|Rob Leslie-Carter, English field hockey player and engineer
+25|E|1616|Dutch explorer Dirk Hartog left a plate on an island in Shark Bay, the oldest-known artefact of European exploration in Australia still in existence.
+25|E|1924|The Daily Mail published the Zinoviev letter, a hoax purported to be a directive from Moscow to increase communist agitation.
+25|E|1944|USS Tang, the U.S. Navy submarine credited with sinking more ships than any other American submarine, sank when it was struck by its own torpedo.
+25|B|840|Ya'qub ibn al-Layth al-Saffar, founder of the Saffarid dynasty (died 879)
+25|B|1923|Achille Silvestrini, Italian prelate (died 2019)
+25|B|1967|Taiyo Matsumoto, Japanese manga artist
+26|E|1520|Charles V was crowned as Holy Roman Emperor.
+26|E|1871|Liberian president Edward James Roye (pictured) was overthrown in modern Africa's first coup d'etat.
+26|E|1977|Somali hospital cook Ali Maow Maalin began displaying symptoms of smallpox, becoming the last person known to be naturally infected by the disease.
+26|B|1427|Sigismund, Archduke of Austria (died 1496)
+26|B|1928|Francisco Solano Lopez, Argentinian illustrator (died 2011)
+26|B|1966|Jeanne Zelasko, American journalist and sportscaster
+27|E|1674|Franco-Dutch War: French forces surrender the fortress town of Grave to the Dutch army after a three month siege.
+27|E|1904|The first underground segment of the New York City Subway opened, connecting New York City Hall (station pictured) with Harlem.
+27|E|1967|American Catholic priest Philip Berrigan led a protest against the Vietnam War by pouring blood over Selective Service records in Baltimore, Maryland.
+27|B|892|Emperor Ai of Tang, Chinese emperor (died 908)
+27|B|1936|Neil Sheehan, American journalist and author (died 2021)
+27|B|1970|Jonathan Stroud, English author
+28|E|312|Civil wars of the Tetrarchy: Constantine the Great defeated Maxentius at the Battle of the Milvian Bridge in Rome.
+28|E|1919|The U.S. Congress passed the Volstead Act over president Woodrow Wilson's veto, reinforcing Prohibition in the United States.
+28|E|1965|In St. Louis, Missouri, U.S., the 630-foot (190 m)-tall steel catenary Gateway Arch was completed.
+28|B|1017|Henry III, Holy Roman Emperor (died 1056)
+28|B|1936|Ted Hawkins, American soul-blues singer-songwriter and guitarist (died 1995)
+28|B|1969|Jeremy Davies, American actor
+29|E|1868|The Nanbu clan of Honshu surrendered to Japanese imperial forces during the Boshin War.
+29|E|1956|Suez Crisis: The Israel Border Police massacred 48 Arab citizens in Kafr Qasim, among them women and children who were returning from work.
+29|E|1991|Galileo became the first spacecraft to visit an asteroid when it made a flyby of Gaspra.
+29|B|1463|Alessandro Achillini, Italian physician and philosopher (died 1512)
+29|B|1935|Michael Jayston, English actor (died 2024)
+29|B|1970|Kaido Reivelt, Estonian physicist and academic
+30|E|1863|Seventeen-year-old Vilhelm, Prince of Denmark, arrived in Athens to become King George I of Greece (pictured).
+30|E|1983|As the military dictatorship came to an end, Argentina's first democratic election in a decade resulted in Raul Alfonsin being elected president.
+30|E|2001|Michael Jackson released Invincible, his final studio album and the most expensive album ever produced.
+30|B|-39|Julia the Elder, Roman daughter of Augustus (died 14 AD)
+30|B|1930|Nestor Almendros, Spanish-American director and cinematographer (died 1992)
+30|B|1964|Adnan Al Talyani, Emirati footballer
+31|E|475|Romulus Augustulus took the throne as the last emperor of the Western Roman Empire.
+31|E|1913|Public-transportation workers in Indianapolis went on strike (pictured), shutting down mass transit in the city.
+31|E|1999|Australian sailor Jesse Martin arrived in Melbourne, becoming the youngest person to circumnavigate the globe solo, non-stop, and unassisted.
+31|B|1345|Ferdinand I, king of Portugal (died 1383)
+31|B|1931|Dan Rather, American journalist
+31|B|1965|Blue Edwards, American basketball player

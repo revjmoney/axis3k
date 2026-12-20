@@ -1,0 +1,188 @@
+# This Day in History starter data for JAN. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|1725|J. S. Bach led the first performance of his chorale cantata Jesu, nun sei gepreiset, which features trumpet fanfares at the start and end.
+01|E|1914|The St. Petersburg-Tampa Airboat Line in the U.S. state of Florida became the first scheduled airline using a winged aircraft.
+01|E|1965|The People's Democratic Party of Afghanistan, which later helped the country become a republic, was founded.
+01|B|766|Ali al-Ridha, 8th Imam of Twelver Shia Islam (died 818)
+01|B|1918|Patrick Anthony Porteous, Scottish colonel, Victoria Cross recipient (died 2000)
+01|B|1964|Dedee Pfeiffer, American actress
+02|E|533|Mercurius, a Roman priest, was elected Pope John II; he was likely the first pope to adopt a new name upon elevation to the papacy.
+02|E|1941|Second World War: Llandaff Cathedral (pictured) in Cardiff, Wales, was severely damaged by German bombing during the Cardiff Blitz.
+02|E|1967|Ronald Reagan began his career in government when he was sworn in as the 33rd governor of California.
+02|B|869|Yozei, Japanese emperor (died 949)
+02|B|1926|Gino Marchetti, American football player (died 2019)
+02|B|1971|Taye Diggs, American actor and singer
+03|E|1749|The first issue of Berlingske, Denmark's oldest continually operating newspaper, was published.
+03|E|1938|The American health charity March of Dimes was founded as the National Foundation for Infantile Paralysis to help raise money for polio research.
+03|E|2002|Second Intifada: Israeli forces seized MV Karine A, which was carrying 50 tons of smuggled weapons on behalf of the Palestinian Authority.
+03|B|-106|Cicero, Roman philosopher, lawyer, and politician (died 43 BC)
+03|B|1930|Robert Loggia, American actor and director (died 2015)
+03|B|1980|David Tyree, American football player
+04|E|1698|Most of London's Palace of Whitehall, the main residence of English monarchs since 1530, was destroyed by fire.
+04|E|1951|Korean War: Chinese and North Korean troops captured Seoul from United Nations forces.
+04|E|2004|Spirit (artist's impression depicted), the first of two rovers of NASA's Mars Exploration Rover mission, successfully landed on Mars.
+04|B|659|Ali ibn Husayn Zayn al-Abidin (died 680)
+04|B|1944|Gary Stevens, Australian rugby league player (died 2025)
+04|B|1984|Javi Fuego, Spanish footballer
+05|E|1675|Franco-Dutch War: French troops defeated Austrian and Brandenburg forces at the Battle of Turckheim (pictured) in Alsace.
+05|E|1922|Antarctic explorer Ernest Shackleton died of a heart attack during his final expedition.
+05|E|1991|The embassy of the United States to Somalia was evacuated by helicopter airlift days after violence enveloped Mogadishu during the Somali Civil War.
+05|B|1530|Gaspar de Bono, monk of the Order of the Minims (died 1571)
+05|B|1931|Robert Duvall, American actor and director (died 2026)
+05|B|1975|Mike Grier, American ice hockey player and scout
+06|E|1066|Harold Godwinson, the last Anglo-Saxon monarch before the Norman Conquest, was crowned King of England.
+06|E|1536|The oldest European school of higher learning in the Americas, the Colegio de Santa Cruz, was founded in Tlatelolco, Mexico City.
+06|E|1839|The worst storm to impact Ireland in 300 years damaged or destroyed more than 20 per cent of houses in Dublin with 100-knot (190 km/h) winds.
+06|B|1256|Gertrude the Great, German mystic (died 1302)
+06|B|1923|Jacobo Timerman, Argentinian journalist and author (died 1999)
+06|B|1968|John Singleton, American director, producer, and screenwriter (died 2019)
+07|E|1782|The Bank of North America (pictured) opened in Philadelphia as the de facto first central bank of the United States.
+07|E|1931|Australian aviator Guy Menzies (pictured) flew from Sydney to New Zealand's West Coast, making the first solo trans-Tasman flight.
+07|E|1955|Marian Anderson became the first African-American to perform with the Metropolitan Opera in New York.
+07|B|889|Li Bian, emperor of Southern Tang (died 943)
+07|B|1933|Elliott Kastner, American-English film producer (died 2010)
+07|B|1976|Vic Darchinyan, Armenian-Australian boxer
+08|E|1198|Lotario dei Conti was elected as Pope Innocent III; he later worked to restore papal power in Rome.
+08|E|1790|George Washington delivered the first State of the Union address in New York City, then the provisional capital of the United States.
+08|E|1928|The Committee for Union Action is established in Guatemala.
+08|B|1037|Su Dongpo, Chinese calligrapher and poet (died 1101)
+08|B|1920|Douglas Wilmer, English actor (died 2016)
+08|B|1959|Paul Hester, Australian drummer (died 2005)
+09|E|1797|War of the First Coalition: The siege of Kehl by Habsburg and Wurttembergian forces ended when French troops withdrew from their fortifications.
+09|E|1917|World War I: A meeting of the German Crown Council decided upon the resumption of unrestricted submarine warfare.
+09|E|1991|Representatives from the United States and Iraq met at the Geneva Peace Conference to find a peaceful resolution to the Iraqi invasion of Kuwait.
+09|B|1418|Juan Ramon Folch III de Cardona, Aragonese admiral (died 1485)
+09|B|1922|Ahmed Sekou Toure, Guinean politician, 1st President of Guinea (died 1984)
+09|B|1967|Matt Bevin, American politician, 62nd Governor of Kentucky
+10|E|9|The Western Han dynasty of China ended after the throne was usurped by Wang Mang, who founded the Xin dynasty.
+10|E|1901|The first great gusher of the Texas oil boom was discovered in the Spindletop oil field near Beaumont.
+10|E|1941|Greco-Italian War: The Greek army captured the strategically important Klisura Pass in Albania.
+10|B|626|Husayn ibn Ali, the third Shia Imam (died 680)
+10|B|1919|Terukuni Manzo, Japanese sumo wrestler, the 38th Yokozuna (died 1977)
+10|B|1961|Evan Handler, American actor
+11|E|1055|Theodora Porphyrogenita became the sole ruler of the Byzantine Empire after the death of her brother-in-law Constantine IX Monomachos.
+11|E|1787|German-born British astronomer William Herschel discovered two Uranian moons, later named Oberon and Titania by his son John.
+11|E|1946|The People's Republic of Albania was proclaimed, with Enver Hoxha as the country's de facto head of state.
+11|B|347|Theodosius I, Roman emperor (died 395)
+11|B|1918|Robert C. O'Brien, American author and journalist (died 1973)
+11|B|1965|Aleksey Zhukov, Russian footballer and coach
+12|E|475|Basiliscus became Byzantine emperor after Zeno was forced to flee Constantinople.
+12|E|1895|The National Trust, a conservation organisation in England, Wales and Northern Ireland, was founded.
+12|E|1964|Sultan Jamshid bin Abdullah was overthrown by rebels led by John Okello, ending 200 years of Arab dominance in Zanzibar.
+12|B|1483|Henry III of Nassau-Breda (died 1538)
+12|B|1933|Pavlos Matesis, Greek author and playwright (died 2013)
+12|B|1968|Mauro Silva, Brazilian footballer
+13|E|1435|Pope Eugene IV promulgated the papal bull Sicut dudum, forbidding the enslavement of the native Guanche of the Canary Islands by the Spanish.
+13|E|1953|Nine Moscow doctors were accused of a plot to poison members of the Soviet political and military leadership.
+13|E|2000|Steve Ballmer replaced Bill Gates as the chief executive officer of Microsoft.
+13|B|-5|Guangwu of Han, Chinese emperor (died 57)
+13|B|1927|Liz Anderson, American singer-songwriter (died 2011)
+13|B|1970|Marco Pantani, Italian cyclist (died 2004)
+14|E|1301|King Andrew III died without any male heirs, ending the Arpad dynasty, which had ruled Hungary since the late 9th century.
+14|E|1724|Philip V (pictured), the first Bourbon king of Spain, abdicated in favour of his seventeen-year-old eldest son, who became Louis I.
+14|E|1939|Norway claimed Queen Maud Land, a 2.7-million km2 (1.0-million sq mi) region of Antarctica, as a dependent territory.
+14|B|-83|Mark Antony, Roman general and politician (died 30 BC)
+14|B|1928|Hans Kornberg, German-English biologist and academic (died 2019)
+14|B|1966|Nadia Maftouni, Iranian philosopher
+15|E|1815|War of 1812: The American frigate USS President, commanded by Commodore Stephen Decatur, was captured by a squadron of four British frigates.
+15|E|1919|A large molasses tank in Boston, Massachusetts, burst and a wave of molasses rushed through the streets , killing 21 people and injuring 150 others.
+15|E|1967|The Green Bay Packers defeated the Kansas City Chiefs in the American football championship game now known as Super Bowl I.
+15|B|1432|Afonso V of Portugal (died 1481)
+15|B|1928|W. R. Mitchell, English journalist and author (died 2015)
+15|B|1972|Christos Kostis, Greek footballer
+16|E|-27|Gaius Octavianus was given the titles Augustus and Princeps by the Roman Senate when he became the first Roman emperor.
+16|E|1862|A pumping engine at a colliery in New Hartley, England, broke and fell down the shaft, trapping miners below and resulting in 204 deaths.
+16|E|1942|TWA Flight 3 crashed into Potosi Mountain in Nevada, killing actress Carole Lombard and all of the other 21 people on board.
+16|B|972|Sheng Zong, emperor of the Liao Dynasty (died 1031)
+16|B|1925|James Robinson Risner, American general and pilot (died 2013)
+16|B|1966|Jack McDowell, American baseball player
+17|E|1377|Gregory XI, the last Avignon pope, entered Rome after a four-month journey from Avignon, returning the papacy to its original city.
+17|E|1912|Robert Falcon Scott's ill-fated Terra Nova Expedition reached the South Pole, only to find that Roald Amundsen's team had beaten them by 33 days.
+17|E|1998|The Drudge Report became the first news source to break the Clinton-Lewinsky scandal to the public.
+17|B|1342|Philip the Bold, Duke of Burgundy (died 1404)
+17|B|1921|Asghar Khan, Pakistani general and politician (died 2018)
+17|B|1966|Trish Johnson, English golfer
+18|E|474|The young child Leo II became the sole Byzantine emperor upon the death of his grandfather Leo I.
+18|E|1871|The German Empire was formed by the unification of previously independent German states, under the rule of Kaiser Wilhelm I.
+18|E|1958|Willie O'Ree of the Boston Bruins played his first game in the National Hockey League, becoming the first black Canadian to compete in the NHL.
+18|B|1404|Sir Philip Courtenay, English noble (died 1463)
+18|B|1938|Anthony Giddens, English sociologist and academic
+18|B|1978|Thor Hushovd, Norwegian cyclist
+19|E|1419|Hundred Years' War: The siege of Rouen ended with English troops capturing the city from Norman French forces.
+19|E|1915|World War I: The first major attack of the German bombing campaign against Britain took place when Zeppelins bombed several towns in Norfolk.
+19|E|1975|An earthquake registering 6.8 Ms struck northern Himachal Pradesh in India, causing extensive damage to the region.
+19|B|399|Pulcheria, Byzantine empress and saint (died 453)
+19|B|1940|Denise Narcisse-Mair, Canadian musician (died 2010)
+19|B|1972|Yoon Hae-young, South Korean actress
+20|E|1156|According to legend, Lalli slew Bishop Henry of Finland with an axe on the ice of Lake Koylionjarvi in Koylio.
+20|E|1726|J. S. Bach led the first performance of his cantata Meine Seufzer, meine Tranen on the second Sunday after the Epiphany.
+20|E|1990|The Soviet Red Army violently cracked down on Azeri pro-independence demonstrations in Baku, Azerbaijan SSR.
+20|B|225|Gordian III, Roman emperor (died 244)
+20|B|1925|Ernesto Cardenal, Nicaraguan priest, poet, and politician (died 2020)
+20|B|1967|Stacey Dash, American actress and television journalist
+21|E|763|The Abbasid Caliphate crushed the Alid revolt when a rebel leader was mortally wounded in battle near Basra in present-day Iraq.
+21|E|1919|The First Dail convened at the Mansion House in Dublin and adopted a declaration of independence calling for the establishment of the Irish Republic.
+21|E|1976|Concorde, an Anglo-French supersonic airliner, began scheduled commercial flights to London, Paris, Bahrain, and Rio de Janeiro.
+21|B|1264|Alexander, Prince of Scotland (died 1284)
+21|B|1934|Antonio Karmany, Spanish cyclist
+21|B|1975|Florin Serban, Romanian director
+22|E|1273|Muhammad II became Sultan of Granada after his father's death in a riding accident.
+22|E|1924|Ramsay MacDonald took office as the first prime minister of the United Kingdom from the Labour Party.
+22|E|1973|The U.S. Supreme Court's landmark decision in Roe v. Wade struck down laws restricting abortion during the first two trimesters of pregnancy.
+22|B|1263|Ibn Taymiyyah, Syrian scholar and theologian (died 1328)
+22|B|1920|Alf Ramsey, English footballer and coach (died 1999)
+22|B|1966|Craig Salvatori, Australian rugby league player
+23|E|1368|The Hongwu Emperor (pictured) ascended the throne, initiating the Ming dynasty, which would rule China for three centuries.
+23|E|1793|The Russian Empire and the Kingdom of Prussia partitioned the Polish-Lithuanian Commonwealth for the second time.
+23|E|1957|American inventor Fred Morrison sold the rights to his "flying disc" to the Wham-O toy company, who later renamed it the "Frisbee"
+23|B|1350|Vincent Ferrer, Spanish missionary and saint (died 1419)
+23|B|1925|Marty Paich, American pianist, composer, producer, and conductor (died 1995)
+23|B|1964|Jonatha Brooke, American singer-songwriter and guitarist
+24|E|41|Roman emperor Caligula was murdered by Cassius Chaerea and other members of the Praetorian Guard, who proclaimed Claudius to be the new emperor.
+24|E|1848|James W. Marshall discovered gold at Sutter's Mill (reconstruction pictured) in Coloma, California, leading to the California gold rush.
+24|E|1972|Japanese soldier Shoichi Yokoi was found in the jungles of Guam, where he had been hiding since the end of World War II.
+24|B|76|Hadrian, Roman emperor (died 138)
+24|B|1928|Desmond Morris, English zoologist, ethologist, and painter (died 2026)
+24|B|1968|Antony Garrett Lisi, American theoretical physicist
+25|E|1515|Francis I, a great-great-grandson of Charles V, was crowned king of France in the Reims Cathedral.
+25|E|1890|American journalist Nellie Bly (pictured) completed a circumnavigation of the globe by land and sea in a then-record-breaking 72 days.
+25|E|1993|Pakistani national Mir Aimal Kansi shot five people outside the Central Intelligence Agency headquarters in Langley, Virginia, killing two.
+25|B|750|Leo IV the Khazar, Byzantine emperor (died 780)
+25|B|1926|Dick McGuire, American basketball player and coach (died 2010)
+25|B|1971|Ana Ortiz, American actress
+26|E|661|Ali, the fourth Rashidun caliph, was assassinated (depicted) by Ibn Muljim, leading to the end of the caliphate.
+26|E|1885|Mahdist War: The siege of Khartoum ended as Mahdist forces defeated the Egyptian garrison and captured the city.
+26|E|1991|Somali Rebellion: Factions led by the warlord Mohamed Farrah Aidid and his rebel group, the United Somali Congress, ousted President Siad Barre.
+26|B|183|Lady Zhen, wife of Cao Pi (died 221)
+26|B|1927|Bob Nieman, American baseball player and scout (died 1985)
+26|B|1968|Jupiter Apple, Brazilian singer-songwriter, film director, and actor (died 2015)
+27|E|98|Trajan succeeded his adoptive father Nerva as Roman emperor; the Roman Empire reached its maximum extent under his rule.
+27|E|1869|Former members of the overthrown Tokugawa shogunate proclaimed Japan's second-largest island, Hokkaido, to be the independent Republic of Ezo.
+27|E|1967|A fire during a launch simulation for the Apollo 1 mission at Cape Kennedy killed astronauts Gus Grissom, Ed White and Roger Chaffee.
+27|B|1365|Edward of Angouleme, English noble (died 1370)
+27|B|1926|Fritz Spiegl, Austrian flute player and journalist (died 2003)
+27|B|1964|Bridget Fonda, American actress
+28|E|1069|Robert de Comines, Earl of Northumbria, was killed in Durham, causing William the Conqueror to embark on a campaign to subjugate northern England.
+28|E|1671|Anglo-Spanish War: In pursuit of retreating Spanish troops, English soldiers sacked the city of Panama.
+28|E|1958|The Lego Group, a Danish toy company, filed a patent in Denmark for the design of Lego bricks.
+28|B|598|Taizong, emperor of the Tang dynasty (died 649)
+28|B|1935|Nicholas Pryor, American actor (died 2024)
+28|B|1972|Leon van Bon, Dutch cyclist
+29|E|757|An Lushan, leader of a revolt against the Tang dynasty and emperor of Yan, was assassinated in a plot involving his own son, An Qingxu.
+29|E|1845|American poet Edgar Allan Poe's "The Raven" appeared in The Evening Mirror as the newspaper's first publication attributed to Poe.
+29|E|1911|Mexican Revolution: The Magonista rebellion began when Mexican Liberal Party troops captured the town of Mexicali.
+29|B|1455|Johann Reuchlin, German-born humanist and scholar (died 1522)
+29|B|1936|James Jamerson, American bass player (died 1983)
+29|B|1965|Dominik Hasek, Czech ice hockey player
+30|E|1018|Henry II, Holy Roman Emperor, and Bolesaw I, the Piast ruler of Poland, signed the Peace of Bautzen to end the German-Polish War.
+30|E|1939|In a speech to the Reichstag, Adolf Hitler threatened the "annihilation of the Jewish race in Europe".
+30|E|1979|Varig Flight 967 disappeared shortly after takeoff from Tokyo's Narita International Airport en route to Rio de Janeiro.
+30|B|-58|Livia, Roman wife of Augustus (died 29)
+30|B|1929|Lucille Teasdale-Corti, Canadian-Italian physician and humanitarian (died 1996)
+30|B|1978|John Patterson, American baseball player
+31|E|314|Sylvester I (bust depicted), during whose pontificate many churches in Rome were constructed by Constantine the Great, began his reign as pope.
+31|E|1827|Mexican soldiers and Texan militiamen marched into Nacogdoches, Texas, to end the Fredonian Rebellion.
+31|E|1961|Aboard NASA's Mercury-Redstone 2, the chimpanzee Ham became the first hominid to be launched into outer space.
+31|B|1512|Henry, King of Portugal (died 1580)
+31|B|1936|Franz Ceska, Austrian diplomat (died 2026)
+31|B|1968|John Collins, Scottish footballer and manager

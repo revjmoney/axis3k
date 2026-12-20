@@ -68,6 +68,22 @@ func runListUsers(c *cmdCtx, args string) (*user.User, string, error) {
 		}
 	}
 
+	// ViSiON/2's AU: list only callers whose handle holds the filter, or at
+	// or above a level. "ASK" prompts for it.
+	filter := strings.TrimSpace(args)
+	if strings.EqualFold(filter, "ASK") {
+		wv(terminal, "\r\n|07List which callers |08(|15part of a handle|08, |15a level|08, Enter=all)|07: |15", outputMode)
+		line, err := readLineFromSessionIHMax(s, terminal, 30)
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				return nil, "LOGOFF", io.EOF
+			}
+			return nil, "", err
+		}
+		filter = strings.TrimSpace(line)
+	}
+	users = filterUserList(users, filter)
+
 	// writeRaw writes already-processed template bytes. For CP437 mode they
 	// are written raw to avoid UTF-8 false positives.
 	writeRaw := func(content []byte) error {
@@ -425,4 +441,32 @@ func runAdminToggleAllowNewUsers(c *cmdCtx, args string) (*user.User, string, er
 	_ = terminalio.WriteProcessedBytes(terminal, ansi.ReplacePipeCodes([]byte(msg)), outputMode)
 	uiPause(1 * time.Second)
 	return nil, "", nil
+}
+
+// filterUserList keeps the users LISTUSERS shows for filter: all of them for
+// "", those at or above a level for a number, exactly that level for "=n",
+// and otherwise those whose handle contains the text, ignoring case.
+func filterUserList(users []*user.User, filter string) []*user.User {
+	filter = strings.TrimSpace(filter)
+	if filter == "" {
+		return users
+	}
+	exact := strings.HasPrefix(filter, "=")
+	if n, err := strconv.Atoi(strings.TrimPrefix(filter, "=")); err == nil {
+		out := users[:0:0]
+		for _, u := range users {
+			if u != nil && (u.AccessLevel == n || (!exact && u.AccessLevel >= n)) {
+				out = append(out, u)
+			}
+		}
+		return out
+	}
+	want := strings.ToLower(filter)
+	out := users[:0:0]
+	for _, u := range users {
+		if u != nil && strings.Contains(strings.ToLower(u.Handle), want) {
+			out = append(out, u)
+		}
+	}
+	return out
 }

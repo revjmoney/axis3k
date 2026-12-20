@@ -3,6 +3,7 @@ package menu
 import (
 	"errors"
 	"io"
+	"sync"
 
 	"github.com/gliderlabs/ssh"
 	"golang.org/x/term"
@@ -40,6 +41,29 @@ type morePager struct {
 	err     error // the read error that stopped the output, if any
 }
 
+// noPauseSessions holds the sessions whose current menu has NOPAUSE, so the
+// output its commands write is not stopped by More prompts.
+var noPauseSessions sync.Map
+
+func sessionNoPause(s ssh.Session) bool {
+	if s == nil {
+		return false
+	}
+	_, ok := noPauseSessions.Load(unwrapSession(s))
+	return ok
+}
+
+func setSessionNoPause(s ssh.Session, on bool) {
+	if s == nil {
+		return
+	}
+	if on {
+		noPauseSessions.Store(unwrapSession(s), true)
+	} else {
+		noPauseSessions.Delete(unwrapSession(s))
+	}
+}
+
 // morePromptsOn reports whether u wants long output paused (see
 // User.MorePromptsOn); before login, with no user, it is on.
 func morePromptsOn(u *user.User) bool {
@@ -59,7 +83,7 @@ func (e *MenuExecutor) newMorePager(s ssh.Session, terminal *term.Terminal, outp
 	return &morePager{
 		e: e, s: s, terminal: terminal, outputMode: outputMode, prompt: prompt,
 		page:    max(height-reserved, minMorePage),
-		nonstop: !morePromptsOn(u),
+		nonstop: !morePromptsOn(u) || sessionNoPause(s),
 	}
 }
 

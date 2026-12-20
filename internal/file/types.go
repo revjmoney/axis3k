@@ -53,6 +53,14 @@ type FileRecord struct {
 	// files that arrived by TIC, whose control file carries it. Empty for
 	// other files.
 	CRC32 string `json:"crc32,omitempty"`
+	// SendTo, when set, is the one caller (with the uploader and the
+	// co-sysops) who may download the file: ViSiON/2's private files.
+	SendTo string `json:"send_to,omitempty"`
+	// PasswordHash, when set, is the bcrypt hash of the password other
+	// callers must give to download the file.
+	PasswordHash string `json:"password_hash,omitempty"`
+	// NotifyUploader mails the uploader each time someone downloads the file.
+	NotifyUploader bool `json:"notify_uploader,omitempty"`
 	// TODO: Add []string Tags for keyword tagging later if needed
 }
 

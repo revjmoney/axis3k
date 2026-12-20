@@ -140,6 +140,16 @@ func (e *MenuExecutor) RunMatrixScreen(
 			if idx, ok := matrixPrintableKey(rune(key), options); ok {
 				newIndex = idx
 				selectionMade = true
+			} else if action, ok := commandMap[strings.ToUpper(string(rune(key)))]; ok {
+				// A key the .CFG binds with no .BAR option (a hidden
+				// one, such as Matrix E-Mail) runs straight away.
+				slog.Info("matrix hidden option", "node", nodeNumber, "action", action)
+				result, authed, err := e.processMatrixAction(action, s, terminal, userManager, nodeNumber, outputMode, termWidth, termHeight)
+				if err != nil || result == "LOGIN" || result == "DISCONNECT" || authed != nil {
+					return result, authed, err
+				}
+				tries++
+				_ = drawMatrixScreen(terminal, ansBackground, options, selectedIndex, outputMode) // best-effort redraw
 			} else {
 				if e.showUndefinedMenuInput(terminal, outputMode, nodeNumber) != nil {
 					// The caller has gone; what is still queued (a browser's
@@ -253,6 +263,23 @@ func (e *MenuExecutor) processMatrixAction(
 	case "DISCONNECT":
 		e.writeString(terminal, outputMode, e.Strings().MatrixDisconnecting)
 		return "DISCONNECT", nil, nil
+
+	case "MATRIXMAIL", "MATRIXCHAT":
+		c := &cmdCtx{e: e, s: s, terminal: terminal, userManager: userManager, nodeNumber: nodeNumber,
+			sessionStartTime: time.Now(), outputMode: outputMode, termWidth: termWidth, termHeight: termHeight}
+		terminalio.WriteProcessedBytes(terminal, []byte(ansi.ClearScreen()), outputMode)
+		terminalio.WriteProcessedBytes(terminal, []byte("\x1b[?25h"), outputMode)
+		run := runMatrixMail
+		if action == "MATRIXCHAT" {
+			run = runMatrixChat
+		}
+		if _, _, err := run(c, ""); err != nil {
+			if isSessionFatal(err) {
+				return "DISCONNECT", nil, err
+			}
+			slog.Warn("matrix option failed", "node", nodeNumber, "action", action, "error", err)
+		}
+		return "MATRIX", nil, nil
 
 	default:
 		slog.Warn("unknown matrix action", "node", nodeNumber, "action", action)

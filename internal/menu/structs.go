@@ -18,6 +18,21 @@ type MenuRecord struct {
 	// ForceHotKey makes the menu take single-key input for every caller,
 	// whatever their Hot Keys setting.
 	ForceHotKey bool `json:"FORCEHOTKEY"`
+	// HelpMenu is the menu's help screen (ViSiON/2 HelpMenu), shown from the
+	// theme's ansi folder when the caller presses ? and no command uses ?.
+	HelpMenu string `json:"HELPMENU"`
+	// ForceHelpLevel shows HelpMenu instead of the menu screen to callers at
+	// or below this level (ViSiON/2 ForceHelpLevel); 0 turns it off.
+	ForceHelpLevel int `json:"FORCEHELPLEVEL"`
+	// MesConf and FileConf switch the caller to that conference on entering
+	// the menu (ViSiON/2 Mes_Conf and File_Conf); 0 leaves it alone.
+	MesConf  int `json:"MES_CONF"`
+	FileConf int `json:"FILE_CONF"`
+	// Hide keeps the menu's screen off, showing only the prompt.
+	Hide bool `json:"HIDE"`
+	// NoPause turns the caller's More prompts off while the menu's screen
+	// is drawn, so a long screen is not stopped part way.
+	NoPause bool `json:"NOPAUSE"`
 }
 
 // GetClrScrBefore reports whether the screen is cleared before the menu is

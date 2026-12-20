@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -99,6 +100,10 @@ func runShowStats(c *cmdCtx, args string) (*user.User, string, error) {
 	ansFilename := "YOURSTAT.ANS"
 	// Use MenuSetPath for ANSI file
 	fullAnsPath := e.menuFile("ansi", ansFilename)
+	// ViSiON/2 showed a random MAINSTAT.n here; a theme with any uses them.
+	if p := e.pickScreen("MAINSTAT", ""); p != "" {
+		fullAnsPath, ansFilename = p, filepath.Base(p)
+	}
 	rawAnsiContent, readErr := ansi.GetAnsiFileContent(fullAnsPath)
 	if readErr != nil {
 		slog.Error("failed to read file for showstats", "node", nodeNumber, "path", fullAnsPath, "error", readErr)
@@ -133,6 +138,14 @@ func runShowStats(c *cmdCtx, args string) (*user.User, string, error) {
 		}
 	}
 	placeholders["|TL"] = e.timeLeftPlaceholder(s, currentUser, sessionStartTime)
+	// The other classic ViSiON/2 codes, without replacing the ones above.
+	classic := map[string]string{}
+	e.addClassicMCI(classic, s, c.userManager, currentUser, sessionStartTime)
+	for k, v := range classic {
+		if _, taken := placeholders[k]; !taken {
+			placeholders[k] = v
+		}
+	}
 
 	// Branch based on output mode to preserve encoding correctness
 	slog.Debug("showstats output mode", "node", nodeNumber, "outputMode", outputMode)

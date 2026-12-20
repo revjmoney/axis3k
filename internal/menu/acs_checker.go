@@ -69,7 +69,7 @@ func (a acsSession) HasPTY() bool {
 // whose call began at startTime.
 func acsContext(u *user.User, s ssh.Session, startTime time.Time) acs.Context {
 	ctx := acs.Context{
-		User:         u,
+		User:         tempSysOpView(s, u),
 		Start:        startTime,
 		SysOpLevel:   int(acsSysOpLevel.Load()),
 		CoSysOpLevel: int(acsCoSysOpLevel.Load()),

@@ -127,7 +127,7 @@ func (st *runLoopState) runAutoRunCommands(commands []CommandRecord) (act loopAc
 				if cmd.Keys == "//" {
 					autoRunLog[autoRunKey] = true
 				}
-				nextAction, nextMenu, userResult, _ := e.executeCommandAction(cmd.Command, s, terminal, userManager, st.currentUser, nodeNumber, sessionStartTime, outputMode, termWidth, termHeight)
+				nextAction, nextMenu, userResult, _ := e.executeActionChain(cmd.Command, s, terminal, userManager, st.currentUser, nodeNumber, sessionStartTime, outputMode, termWidth, termHeight)
 				if nextAction == "GOTO" {
 					st.previousMenuName = st.currentMenuName
 					st.currentMenuName = nextMenu
@@ -192,7 +192,7 @@ func (st *runLoopState) dispatchMatchedAction(nextAction, nodeActivity, menuDefa
 	}
 
 	// Execute the determined action here
-	nextActionType, nextMenuName, userResult, failed := e.executeCommandAction(nextAction, s, terminal, userManager, st.currentUser, nodeNumber, sessionStartTime, outputMode, termWidth, termHeight)
+	nextActionType, nextMenuName, userResult, failed := e.executeActionChain(nextAction, s, terminal, userManager, st.currentUser, nodeNumber, sessionStartTime, outputMode, termWidth, termHeight)
 	if failed {
 		st.cancelChain()
 	}

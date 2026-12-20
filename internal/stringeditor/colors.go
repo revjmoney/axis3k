@@ -356,7 +356,7 @@ func PlainTextLength(s string) int {
 // code: |P is save-cursor, so |PV and |POSTS would otherwise preview as a
 // hidden code and text. A test in the menu package checks this covers every
 // such placeholder there.
-var PreviewPlaceholders = []string{"|POSTS", "|PV"}
+var PreviewPlaceholders = []string{"|POSTS", "|PV", "|PX", "|PR", "|PC"}
 
 // placeholderAt returns the one of PreviewPlaceholders s starts with, or "".
 func placeholderAt(s string) string {

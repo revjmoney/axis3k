@@ -6,6 +6,9 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"time"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/dailylog"
 )
 
 // loadCallHistory loads the call history events from JSON.
@@ -144,6 +147,18 @@ func (um *UserMgr) AddCallRecord(record CallRecord) {
 		slog.Error("failed to save call history after adding record", "id", record.UserID, "error", err)
 		// Maybe try to rollback the append? Less critical than user add.
 	}
+	countCall(um.dataPath, record)
+}
+
+// countCall adds a finished call to the daily log and the caller's total
+// time online (the ViSiON/2 daily log and |AT).
+func countCall(dataDir string, record CallRecord) {
+	mins := int((record.Duration + 30*time.Second) / time.Minute)
+	dailylog.Update(dataDir, func(d *dailylog.Day) {
+		d.Calls++
+		d.Minutes += mins
+	})
+	dailylog.AddUserMinutes(dataDir, record.UserID, mins)
 }
 
 // GetLastCallers retrieves the recent call history (from memory).

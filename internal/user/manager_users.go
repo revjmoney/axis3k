@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"golang.org/x/crypto/bcrypt"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/dailylog"
 )
 
 // UpdateUserByID updates a user looked up by their stable ID, safely re-keying
@@ -313,6 +315,7 @@ func (um *UserMgr) AddUserWith(password, handle, realName, groupLocation string,
 	}
 
 	slog.Info("added user", "handle", newUser.Handle, "id", newUser.ID)
+	dailylog.Add(um.dataPath, dailylog.NewUsers, 1)
 	// A copy, as every getter returns: the caller must not write to the
 	// stored record without the lock.
 	return newUser.Clone(), nil

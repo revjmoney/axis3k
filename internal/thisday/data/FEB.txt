@@ -1,0 +1,176 @@
+# This Day in History starter data for FEB. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|1327|Fourteen-year-old Edward III was crowned King of England, but with the country ruled by his mother Queen Isabella and her lover Roger Mortimer.
+01|E|1884|The first fascicle of the Oxford English Dictionary, a 352-page volume that covered words from A to ant, was published.
+01|E|2001|The Timor-Leste Defence Force was established from the erstwhile anti-Indonesian independence movement Falintil.
+01|B|1435|Amadeus IX, Duke of Savoy (died 1472)
+01|B|1931|Boris Yeltsin, Russian politician, 1st President of Russia (died 2007)
+01|B|1970|Malik Sealy, American basketball player and actor (died 2000)
+02|E|506|Alaric II, King of the Visigoths, promulgated a collection of Roman law known as the Breviary of Alaric (excerpt pictured).
+02|E|1594|Giovanni Pierluigi da Palestrina dies at the age of 68.
+02|E|1972|The Troubles: Protestors burned the British Embassy in Ireland following the massacre of 14 civilians in Derry by British forces.
+02|B|1208|James I of Aragon (died 1276)
+02|B|1927|Doris Sams, American baseball player (died 2012)
+02|B|1966|Robert DeLeo, American bass player, songwriter, and producer
+03|E|1047|Emperor Henry III declared Drogo of Hauteville to be count of all Apulian and Calabrian Normans.
+03|E|1930|The Communist Party of Indochina, the Communist Party of Annam and the Communist League of Indochina merged to form the Communist Party of Vietnam.
+03|E|1972|The deadliest blizzard in history began in Iran and continued for a week leaving more than 4,000 people dead.
+03|B|1338|Joanna of Bourbon (died 1378)
+03|B|1918|Joey Bishop, American actor and producer (died 2007)
+03|B|1968|Marwan Khoury, Lebanese singer, songwriter, and composer
+04|E|960|Emperor Taizu (pictured) came to power, initiating the Song dynasty of China that eventually lasted for more than three centuries.
+04|E|1820|Chilean War of Independence: Chilean forces captured the city of Valdivia.
+04|E|1998|An earthquake registering 5.9 MW struck northern Afghanistan, triggering landslides that killed over 2,300 people and destroyed around 15,000 homes.
+04|B|1447|Lodovico Lazzarelli, Italian poet (died 1500)
+04|B|1921|Betty Friedan, American author and feminist (died 2006)
+04|B|1959|Lawrence Taylor, American football player
+05|E|1818|Charles XIV John (pictured) succeeded to the thrones of Sweden and Norway as the first monarch of the House of Bernadotte.
+05|E|1909|Belgian chemist Leo Baekeland announced his invention of Bakelite (production device pictured), the world's first synthetic plastic.
+05|E|1985|The mayors of Carthage and Rome signed a symbolic peace treaty to officially end the Third Punic War, 2,134 years after it began.
+05|B|976|Sanjo, emperor of Japan (died 1017)
+05|B|1934|Don Cherry, Canadian ice hockey player, coach, and sportscaster
+05|B|1965|Gheorghe Hagi, Romanian footballer and manager
+06|E|590|Vistahm and Vinduyih deposed their brother-in-law Hormizd IV, King of Kings of the Sasanian Empire.
+06|E|1788|Massachusetts became the sixth state to ratify the constitution of the United States.
+06|E|1918|Conscientious objector Henry Firth died in a work camp on Dartmoor, England, triggering a strike over living conditions.
+06|B|885|Emperor Daigo of Japan (died 930)
+06|B|1910|Roman Czerniawski, Polish air force officer and spy (died 1985)
+06|B|1963|Debra Granik, American filmmaker
+07|E|457|Leo I (pictured), who ruled for nearly 20 years, was crowned Byzantine emperor.
+07|E|1914|Kid Auto Races at Venice, featuring the first appearance of comedy actor Charlie Chaplin's character the Tramp, was released.
+07|E|1992|The Maastricht Treaty, which led to the formation of the European Union, was signed by the member states of the European Communities.
+07|B|574|Prince Shotoku of Japan (died 622)
+07|B|1932|Gay Talese, American journalist and memoirist
+07|B|1977|Tsuneyasu Miyamoto, Japanese footballer
+08|E|421|Honorius declared Constantius III to be his co-emperor of the Western Roman Empire.
+08|E|1837|Richard Mentor Johnson became the only person ever to be elected Vice President of the United States by the Senate.
+08|E|1948|The closing ceremony of the first Olympics held after World War II was held in St. Moritz, Switzerland.
+08|B|120|Vettius Valens, Greek astronomer, mathematician, and astrologer (died ~175)
+08|B|1915|Georges Guetary, Egyptian-French singer, dancer, and actor (died 1997)
+08|B|1969|Mary McCormack, American actress and producer
+09|E|1234|Caizhou, the capital of the Jin dynasty, was captured by the Mongol Empire and their Song allies, bringing an end to Jurchen rule.
+09|E|1920|The Svalbard Treaty was signed in Paris, recognizing Norwegian sovereignty over the Arctic archipelago of Svalbard.
+09|E|1971|An earthquake registering 6.6 Mw struck the northern San Fernando Valley near the Los Angeles district of Sylmar, killing 65 people.
+09|B|1060|Honorius II, pope of the Catholic Church (died 1130)
+09|B|1928|Rinus Michels, Dutch footballer and coach (died 2005)
+09|B|1967|Gaston Browne, Antiguan and Barbudan Prime Minister
+10|E|1220|Mongol invasion of the Khwarazmian Empire: the city of Bukhara was captured and looted by the Mongol army of Genghis Khan.
+10|E|1814|War of the Sixth Coalition: A French army led by Napoleon effectively destroyed a small Russian corps commanded by Zakhar Dmitrievich Olsufiev.
+10|E|1940|Puss Gets the Boot, the first Tom and Jerry cartoon, was released to theaters.
+10|B|1486|George of the Palatinate, German bishop (died 1529)
+10|B|1933|Richard Schickel, American journalist, author, and critic (died 2017)
+10|B|1980|Bruno Sundov, Croatian basketball player
+11|E|1584|Spanish explorer Pedro Sarmiento de Gamboa founded the town of Nombre de Jesus, the first of two short-lived colonies at the Strait of Magellan.
+11|E|1919|Friedrich Ebert was elected the provisional president of Germany by the Weimar National Assembly.
+11|E|2001|The computer worm Anna Kournikova, which would affect millions of users worldwide, was released by a 20-year-old Dutch student.
+11|B|1380|Poggio Bracciolini, Italian scholar and translator (died 1459)
+11|B|1930|Roy De Forest, American painter and academic (died 2007).
+11|B|1975|Andy Lally, American race car driver
+12|E|1502|Queen Isabella I issued an edict outlawing Islam in the Crown of Castile, forcing virtually all her Muslim subjects to convert to Christianity.
+12|E|1917|Mexican football club Toluca FC was founded by a group of local businessmen and sports enthusiasts.
+12|E|1945|A devistating tornado outbreak across Mississippi and Alabama kills 45 people and injures 427 others.
+12|B|41|Britannicus, Roman son of Claudius (died 55)
+12|B|1912|R. F. Delderfield, English author and playwright (died 1972)
+12|B|1963|John Michael Higgins, American actor and comedian
+13|E|1660|The four-year-old Charles XI became King of Sweden upon his father's death.
+13|E|1981|Explosions caused by the ignition of hexane vapors destroyed more than 13 miles (21 km) of sewer lines in Louisville, Kentucky, United States.
+13|E|2012|The first Vega rocket was launched by the European Space Agency from the Guiana Space Centre.
+13|B|1440|Hartmann Schedel, German physician (died 1514)
+13|B|1926|Fay Ajzenberg-Selove, American nuclear physicist (died 2012)
+13|B|1966|Jeff Waters, Canadian guitarist, songwriter, and producer
+14|E|1779|Native Hawaiians killed the English explorer Captain James Cook as he attempted to kidnap Kalaniopuu, the ruling chief of the island of Hawaii.
+14|E|1919|The Battle of Bereza Kartuska, the first serious armed conflict of the Polish-Soviet War, took place near present-day Biaroza, Belarus.
+14|E|2005|The online video platform YouTube was founded by Steve Chen, Chad Hurley, and Jawed Karim.
+14|B|1404|Leon Battista Alberti, Italian painter, poet, and philosopher (died 1472)
+14|B|1934|Florence Henderson, American actress and singer (died 2016)
+14|B|1974|Valentina Vezzali, Italian fencer and politician
+15|E|438|The Codex Theodosianus, a compilation of the laws of the Roman Empire, was published.
+15|E|1823|James McBrien made the first official discovery of gold in Australia at Fish River in New South Wales.
+15|E|1979|Don Dunstan (pictured) resigned as Premier of South Australia, ending a decade of sweeping social liberalisation.
+15|B|1377|Ladislaus of Naples (died 1414)
+15|B|1925|Angella D. Ferguson, American pediatrician (died 2026)
+15|B|1971|Renee O'Connor, American actress, director, and producer
+16|E|1249|King Louis IX dispatched Andre de Longjumeau as the French ambassador to the Mongol Empire.
+16|E|1918|The Council of Lithuania signed the Act of Independence (pictured), proclaiming the restoration of an independent Lithuania.
+16|E|1961|The DuSable Museum, the first museum dedicated to the study and conservation of African American history, culture, and art, was chartered.
+16|B|1222|Nichiren, founder of Nichiren Buddhism (died 1282)
+16|B|1926|Margot Frank, German-Dutch holocaust victim (died 1945)
+16|B|1973|Cathy Freeman, Australian sprinter
+17|E|1621|Myles Standish was elected the first commander of the militia of Plymouth Colony.
+17|E|1859|Cochinchina campaign: French Navy forces captured the Citadel of Saigon, defended by 1,000 Vietnamese soldiers of the Nguyen dynasty.
+17|E|1959|Vanguard 2 (model pictured), the first weather satellite, was launched to measure cloud cover distribution.
+17|B|624|Wu Zetian, Chinese empress consort (died 705)
+17|B|1922|Tommy Edwards, American R&B singer-songwriter (died 1969)
+17|B|1968|Wu'erkaixi, Chinese journalist and activist
+18|E|-3102|According to Hindu scriptures, Kali Yuga, the last of the four stages that the world goes through as part of the cycle of yugas, began.
+18|E|1946|President Harry S. Truman signed the Rescission Act, annulling benefits payable to Filipino troops who fought for the U.S. during World War II.
+18|E|2001|American FBI agent Robert Hanssen was arrested for having spied for the KGB and GRU over a 22-year period.
+18|B|1201|Nasir al-Din al-Tusi, Persian scientist and writer (died 1274)
+18|B|1922|Helen Gurley Brown, American journalist and author (died 2012)
+18|B|1969|Alexander Mogilny, Russian ice hockey player
+19|E|1600|Huaynaputina, a stratovolcano in present-day Peru, produced the largest recorded volcanic explosion in South America.
+19|E|1910|Old Trafford, a football stadium in Greater Manchester, England, hosted its inaugural match, between Manchester United and Liverpool.
+19|E|2011|Items from the Belitung shipwreck, the largest single collection of Tang-dynasty artefacts found in one location, were first exhibited in Singapore.
+19|B|1461|Domenico Grimani, Italian cardinal (died 1523)
+19|B|1940|Smokey Robinson, American singer-songwriter and producer
+19|B|1967|Benicio del Toro, Puerto Rican actor, director, and producer
+20|E|1685|The French colonization of Texas began with the landing of colonists led by Robert de La Salle near Matagorda Bay.
+20|E|1864|American Civil War: The Union Army suffered a one-in-three casualty rate at the Battle of Olustee near Lake City, Florida.
+20|E|1962|The Project Mercury stamp, designed by Charles R. Chickering, was released to commemorate the successful space flight of Colonel John Glenn.
+20|B|1358|Eleanor of Aragon, queen of John I of Castile (died 1382)
+20|B|1925|Robert Altman, American director and screenwriter (died 2006)
+20|B|1964|Willie Garson, American actor and director (died 2021)
+21|E|1437|King James I of Scotland was murdered at Perth in a failed coup by his uncle and former ally Walter Stewart, Earl of Atholl.
+21|E|1828|The inaugural issue of the Cherokee Phoenix, the first newspaper in a Native American language, was published.
+21|E|1866|Lucy Hobbs Taylor (pictured) became the first woman to receive a doctorate from a dental college.
+21|B|921|Abe no Seimei, Japanese astrologer (died 1005)
+21|B|1933|Nina Simone, American singer-songwriter and pianist (died 2003)
+21|B|1973|Brian Rolston, American ice hockey player and coach
+22|E|1371|Robert II became King of Scots as the first monarch of the House of Stewart.
+22|E|1959|Lee Petty won the first edition of the Daytona 500, a NASCAR auto race at the Daytona International Speedway (pictured) in Florida.
+22|E|2011|An earthquake registering 6.3 ML struck Christchurch, New Zealand, killing 185 people and causing around NZ$40 billion in damage.
+22|B|1040|Rashi, French rabbi and author (died 1105)
+22|B|1921|Marshall Teague, American race car driver (died 1959)
+22|B|1959|Harry Leary, American BMX racer (died 2024)
+23|E|1725|Johann Sebastian Bach premiered his Shepherd Cantata for the birthday of Christian, Duke of Saxe-Weissenfels (pictured).
+23|E|1886|American inventor Charles Martin Hall discovered an inexpensive method of producing aluminium.
+23|E|1944|In response to an insurgency in Chechnya, the Soviet Union began the forced deportation of the native Chechen and Ingush of North Caucasus.
+23|B|1133|Al-Zafir, Fatimid caliph (died 1154)
+23|B|1927|Regine Crespin, French soprano and actress (died 2007)
+23|B|1967|Chris Vrenna, American drummer, songwriter, and producer
+24|E|1607|Italian composer Claudio Monteverdi's L'Orfeo, considered the first fully developed opera, premiered in Mantua.
+24|E|1809|After standing for only 15 years, the Theatre Royal, Drury Lane (pictured), the third building in London of that name, burned down.
+24|E|1968|Vietnam War: Led by Ngo Quang Truong, South Vietnamese forces recaptured the citadel of Hue.
+24|B|1103|Emperor Toba of Japan (died 1156)
+24|B|1933|Judah Folkman, American physician and biologist (died 2008)
+24|B|1966|Katie Allen, Australian politician and medical researcher
+25|E|138|Roman emperor Hadrian adopted Antoninus Pius as his son and successor following the death of Hadrian's first adopted son Lucius Aelius.
+25|E|1843|Royal Navy captain Lord George Paulet began a five-month occupation of the Hawaiian Islands.
+25|E|1951|After being postponed due to World War II, the inaugural edition of the Pan American Games opened in Buenos Aires, Argentina.
+25|B|1337|Wenceslaus I, Duke of Luxembourg (died 1383)
+25|B|1925|Lisa Kirk, American actress and singer (died 1990)
+25|B|1968|Oumou Sangare, Malian musician
+26|E|1606|Dutch explorer Willem Janszoon made the first recorded European landing in Australia, although he believed that he was on New Guinea.
+26|E|1903|Storm Ulysses struck Ireland, felling thousands of trees and causing damage to up to a quarter of all houses in Dublin.
+26|E|1979|The Superliner railcar entered revenue service with Amtrak.
+26|B|1361|Wenceslaus IV of Bohemia (died 1419)
+26|B|1919|Mason Adams, American actor (died 2005)
+26|B|1967|Kazuyoshi Miura, Japanese footballer
+27|E|1617|Sweden signed the Treaty of Stolbovo to end the Ingrian War with Russia, making large territorial gains.
+27|E|1900|FC Bayern Munich, Germany's most successful football club, was founded.
+27|E|1988|The Armenian community of Sumgait in Azerbaijan was the target of a violent pogrom (memorial pictured).
+27|B|272|Constantine the Great, Roman emperor (died 337)
+27|B|1921|Theodore Van Kirk, American soldier, pilot, and navigator (died 2014)
+27|B|1966|Baltasar Kormakur, Icelandic actor, director, and producer
+28|E|-202|Rebel leader Liu Bang declared himself Emperor Gaozu of Han after overthrowing the Qin dynasty, the first imperial dynasty of China.
+28|E|1939|In one of the most famous errors in lexicography, the erroneous word dord was discovered in Webster's New International Dictionary by an editor.
+28|E|1975|A London Underground train failed to stop at the terminal Moorgate station, crashing and causing the deaths of 43 people.
+28|B|1261|Margaret of Scotland, Queen of Norway (died 1283)
+28|B|1941|Arthur Ngirakelsong, 2nd Chief Justice of Palau (died 2022)
+28|B|1974|Gianluca Cherubini, Italian footballer (died 2026)
+29|E|1704|Queen Anne's War: French and Native American forces raided the English settlement of Deerfield, Massachusetts, killing more than 50 colonists.
+29|E|1980|La Bougie du Sapeur, a humorous French newspaper that is published only on leap days, printed its first issue.
+29|E|2004|Haitian president Jean-Bertrand Aristide was overthrown following popular rebel uprising.
+29|B|1468|Pope Paul III (died 1549)
+29|B|1936|Alex Rocco, American actor (died 2015)
+29|B|1972|Pedro Zamora, Cuban-American activist and educator (died 1994)

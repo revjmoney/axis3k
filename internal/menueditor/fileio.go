@@ -41,6 +41,8 @@ type MenuData struct {
 	MesConf        int    `json:"MES_CONF"`
 	FileConf       int    `json:"FILE_CONF"`
 	ForceHotKey    bool   `json:"FORCEHOTKEY"`
+	Hide           bool   `json:"HIDE,omitempty"`
+	NoPause        bool   `json:"NOPAUSE,omitempty"`
 }
 
 // CmdData represents a single entry in a .CFG JSON array.

@@ -1,0 +1,22 @@
+{
+  "elizaFallback": true,
+  "elizaName": "the SysOp's assistant",
+  "topFiveLayout": 1,
+  "topFiveCount": 5,
+  "dailyLogDays": 14,
+  "maxQwkPerArea": 0,
+  "transferLogKeep": 1000,
+  "filePoints": {
+    "enabled": false,
+    "downloadCost": 1,
+    "downloadCostPerMB": 0,
+    "uploadReward": 2,
+    "uploadRewardPerMB": 0,
+    "dailyKBLimit": 0,
+    "ratioEnforced": false,
+    "minUploadRatio": 0,
+    "minKBRatio": 0,
+    "ratioFreeDownloads": 10,
+    "exemptLevel": 250
+  }
+}

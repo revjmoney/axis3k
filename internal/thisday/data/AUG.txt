@@ -1,0 +1,188 @@
+# This Day in History starter data for AUG. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|-30|War of Actium: Octavian defeated the forces of Mark Antony and Cleopatra at Alexandria, establishing Roman Egypt.
+01|E|1814|Britain celebrated the Grand Jubilee to mark 100 years since the accession of George I and 16 years since the start of the Battle of the Nile.
+01|E|1911|Harriet Quimby became the first woman to earn an Aero Club of America aviator certificate.
+01|B|-10|Claudius, Roman emperor (died 54)
+01|B|1920|James Mourilyan Tanner, British paediatric endocrinologist (died 2010)
+01|B|1954|Benno Mohlmann, German footballer and manager
+02|E|461|Unpopular among the Senate aristocracy for his reforming efforts, Roman emperor Majorian was deposed by Ricimer and executed five days later.
+02|E|1914|The French army's general headquarters was activated in anticipation of war with Germany.
+02|E|1971|The English rock band the Who released Who's Next, their only album to top the UK charts.
+02|B|1260|Kyawswa of Pagan, last ruler of the Pagan Kingdom (died 1299)
+02|B|1929|Roy Crimmins, English trombonist and composer (died 2014)
+02|B|1963|Ugur Tutuneker, Turkish footballer and manager
+03|E|1057|Pope Stephen IX was crowned as pope.
+03|E|1913|An agricultural workers' strike in Wheatland degenerated into a riot, becoming one of the first major farm-labor confrontations in California.
+03|E|1997|The Sky Tower, then the tallest free-standing structure in the Southern Hemisphere at 328 m (1,076 ft), opened in Auckland, New Zealand.
+03|B|1442|Galeotto I Pico, Duke of Mirandola (died 1499)
+03|B|1933|Pat Crawford, Australian cricketer (died 2009)
+03|B|1964|Kevin Sumlin, American football player and coach
+04|E|1356|Hundred Years' War: A large-scale mounted raid by Anglo-Gascon forces began under the command of Edward the Black Prince.
+04|E|1862|In Brooklyn, a mob composed largely of Irish Americans attacked a group of African Americans in a riot.
+04|E|2006|Sri Lankan civil war: Seventeen employees of the French nongovernmental organization ACF International were massacred in Mutur.
+04|B|1222|Richard de Clare, 6th Earl of Gloucester, English soldier (died 1262)
+04|B|1929|Kishore Kumar, Indian singer-songwriter and actor (died 1987)
+04|B|1965|Dennis Lehane, American author, screenwriter, and producer
+05|E|25|Liu Xiu (pictured) proclaimed himself the monarch of the Han dynasty as Emperor Guangwu.
+05|E|1816|Sir John Barrow, secretary at the Admiralty, rejected a proposal to use Francis Ronalds's electrical telegraph, deeming it "wholly unnecessary".
+05|E|1981|U.S. president Ronald Reagan fired the 11,345 striking members of the Professional Air Traffic Controllers Organization en masse.
+05|B|-79|Tullia, Roman daughter of Cicero (died 45 BC)
+05|B|1939|Carmen Salinas, Mexican actress and politician (died 2021)
+05|B|1972|Aaqib Javed, Pakistani cricketer and coach
+06|E|686|Second Fitna: Pro-Alid forces defeated the Umayyad Caliphate at the Battle of Khazir, allowing them to take control of Mosul in present-day Iraq.
+06|E|1892|The Anglo-Belgian India Rubber Company was founded in Antwerp to exploit natural rubber in the Congo Free State.
+06|E|1979|An earthquake struck along the Calaveras Fault near Coyote Lake, California, injuring sixteen people.
+06|B|1180|Emperor Go-Toba of Japan (died 1239)
+06|B|1917|Robert Mitchum, American actor (died 1997)
+06|B|1954|Mark Hughes, English-Australian rugby league player
+07|E|1461|Ming Chinese general Cao Qin staged a failed coup against the Tianshun Emperor.
+07|E|1782|The Badge of Military Merit (pictured), the precursor to the U.S. Purple Heart, was established as a military decoration of the Continental Army.
+07|E|1944|IBM presented the first program-controlled calculator to Harvard University, after which it became known as the Mark I (pictured).
+07|B|317|Constantius II, Roman emperor (died 361)
+07|B|1944|John Glover, American actor
+07|B|1975|Ray Hill, American football player (died 2015)
+08|E|1576|The cornerstone of Danish astronomer Tycho Brahe's observatory Uraniborg was laid on the island of Hven.
+08|E|1929|The German airship Graf Zeppelin departed Lakehurst, New Jersey, on a flight to circumnavigate the world.
+08|E|1991|Hudson Volcano in Chile began to erupt, depositing volcanic ash over 150,000 square kilometres (58,000 sq mi).
+08|B|422|Casper, ruler of the Maya city of Palenque
+08|B|1942|Dennis Canavan, Scottish educator and politician
+08|B|1973|Ilka Agricola, German mathematician
+09|E|1821|A statue of the Polynesian god A'a was presented to members of the London Missionary Society on the south Pacific island of Ra'iatea.
+09|E|1945|World War II: The USAAF bomber Bockscar dropped a Fat Man atomic bomb (replica pictured) on Nagasaki, Japan.
+09|E|2001|Second Intifada: A suicide bomber attacked a pizza restaurant in Jerusalem, killing 15 people and wounding 130 others.
+09|B|1201|Arnold Fitz Thedmar, English historian and merchant (died 1274)
+09|B|1939|Billy Henderson, American singer (died 2007)
+09|B|1975|Mahesh Babu, Indian actor and producer
+10|E|1628|The Swedish warship Vasa sank shortly after departing Stockholm on her maiden voyage to take part in the Thirty Years' War.
+10|E|1953|First Indochina War: The French Union withdrew its forces from Operation Camargue against the Viet Minh in central modern-day Vietnam.
+10|E|2007|Amid large protests against the impending demolition of the Queen's Pier, the Hong Kong High Court dismissed legal attempts to preserve the landmark.
+10|B|941|Le Hoan, Vietnamese emperor (died 1005)
+10|B|1930|Barry Unsworth, English-Italian author and academic (died 2012)
+10|B|1970|Bret Hedican, American ice hockey player and sportscaster
+11|E|106|The region of Dacia, comprising parts of modern Romania, became a province of the Roman Empire.
+11|E|1945|Amid rumors of kidnappings of children by Jews in Krakow, a crowd of Poles took part in a pogrom, resulting in at least one death.
+11|E|1979|Two Aeroflot passenger jets collided in mid-air near Dniprodzerzhynsk in the Ukrainian SSR, killing all 178 people on both aircraft.
+11|B|1086|Henry V, Holy Roman Emperor (died 1125)
+11|B|1933|Tamas Vasary, Hungarian pianist and conductor (died 2026)
+11|B|1967|Enrique Bunbury, Spanish singer-songwriter and guitarist
+12|E|1099|Crusades: Fatimid forces under al-Afdal Shahanshah began retreating to Egypt after the Battle of Ascalon, concluding the First Crusade.
+12|E|1881|Franco-American children as young as seven years old began striking against Cabot Mill in Brunswick, Maine, shutting down operations for three days.
+12|E|1952|Thirteen Jewish poets were executed in Moscow for espionage based on false confessions.
+12|B|1503|Christian III of Denmark (died 1559)
+12|B|1925|Donald Justice, American poet and writing teacher (died 2004)
+12|B|1967|Andrey Plotnikov, Russian race walker
+13|E|582|Maurice was crowned as Byzantine emperor, succeeding Tiberius II Constantine.
+13|E|1704|War of the Spanish Succession: The Duke of Marlborough led Allied forces to a crucial victory at the Battle of Blenheim.
+13|E|1762|Anglo-Spanish War: The United Kingdom captured Havana after a five-week siege, holding it until the Treaty of Paris the following year.
+13|B|985|Al-Hakim bi-Amr Allah, Fatimid caliph (died 1021)
+13|B|1930|Bernard Manning, English comedian (died 2007)
+13|B|1968|Todd Hendricks, American football player and coach
+14|E|1264|War of Saint Sabas: A Genoese fleet captured or sank most of the ships of a Venetian trade convoy off the Albanian coast.
+14|E|1945|Kenji Hatanaka (pictured) and other Japanese military officers launched an attempted coup d'etat to prevent the surrender of Japan.
+14|E|2005|Helios Airways Flight 522 crashed into a mountain north of Marathon, Greece, killing all 121 people on board.
+14|B|1479|Catherine of York (died 1527)
+14|B|1926|Buddy Greco, American singer and pianist (died 2017)
+14|B|1968|Darren Clarke, Northern Irish golfer
+15|E|718|Forces of the Umayyad Caliphate abandoned a year-long siege of Constantinople, ending their goal of conquering the Byzantine Empire.
+15|E|1941|Decree for the mass expulsion of ethnic Germans from Crimea issued by the Soviet government.
+15|E|1947|Jawaharlal Nehru (pictured) took office as the first prime minister of India, a post he held for 16 years.
+15|B|1013|Teishi, empress of Japan (died 1094)
+15|B|1924|Hedy Epstein, German-American Holocaust survivor and activist (died 2016)
+15|B|1958|Victor Shenderovich, Russian journalist and radio host
+16|E|1513|War of the League of Cambrai: English and Imperial forces defeated French cavalry, forcing them to retreat.
+16|E|1896|A group including George Carmack and Skookum Jim Mason discovered gold near Dawson City, Canada, setting off the Klondike Gold Rush.
+16|E|1945|The Stanley Internment Camp in Hong Kong was liberated following the announcement of the surrender of Japan in World War II.
+16|B|1355|Philippa, 5th Countess of Ulster (died 1382)
+16|B|1928|Wyatt Tee Walker, American pastor, theologian, and activist (died 2018)
+16|B|1958|Madonna, American singer-songwriter, producer, actress, and director
+17|E|1668|An earthquake struck the North Anatolia region, killing over 8,000 people.
+17|E|1915|A category 4 hurricane made landfall in Galveston, Texas, leaving at least 275 people dead.
+17|E|1945|The independence of Indonesia was proclaimed, igniting a revolution against the Dutch Empire.
+17|B|1465|Philibert I, Duke of Savoy (died 1482)
+17|B|1934|Joao Donato, Brazilian pianist and composer (died 2023)
+17|B|1968|Ed McCaffrey, American football player and sportscaster
+18|E|684|Second Fitna: Umayyad partisans defeated the supporters of Abd Allah ibn al-Zubayr near Damascus, cementing Umayyad control of Syria.
+18|E|1823|At least 9,000 enslaved people rebelled in the British colony in Demerara-Essequibo (in present-day Guyana), demanding emancipation.
+18|E|1945|World War II: Amid a Soviet invasion of Japanese-held Sakhalin, Japanese police massacred 18 Koreans in Kamishisuka.
+18|B|1305|Ashikaga Takauji, Japanese Shogun (died 1358)
+18|B|1927|Rosalynn Carter, 41st First Lady of the United States (died 2023)
+18|B|1964|Andi Deris, German singer and songwriter
+19|E|1897|The Bersey Electric Cab (pictured) entered service as the first electric taxi in London.
+19|E|1920|Russian Civil War: Peasants in Tambov Governorate began a rebellion against the Bolshevik government of Soviet Russia.
+19|E|2003|A car bomb destroyed the United Nations headquarters at Baghdad's Canal Hotel, killing Brazilian diplomat Sergio Vieira de Mello and 21 others.
+19|B|232|Marcus Aurelius Probus, Roman emperor (died 282)
+19|B|1933|Debra Paget, American actress
+19|B|1969|Clay Walker, American singer-songwriter and guitarist
+20|E|917|Byzantine-Bulgarian wars: Bulgarian forces led by Tsar Simeon I drove the Byzantines out of Thrace with a decisive victory at the Battle of Achelous.
+20|E|1892|Celtic Park, the largest football stadium in Scotland and home of Celtic F.C., opened.
+20|E|1989|After colliding with the dredger Bowbelle on the River Thames in London, the pleasure boat Marchioness sank in thirty seconds, killing 51 people.
+20|B|1377|Shahrukh Mirza, ruler of Persia and Transoxiania (died 1447)
+20|B|1946|Ralf Hutter, German singer and keyboard player
+20|B|1977|Wayne Brown, English footballer
+21|E|1689|Jacobite clans clashed with a regiment of Covenanters in the streets of Dunkeld, Scotland.
+21|E|1808|Peninsular War: British and Portuguese forces put an end to the first French invasion of Portugal at the Battle of Vimeiro.
+21|E|1944|World War II: A combined Canadian-Polish force captured the town of Falaise, France, in the final offensive of the Battle of Normandy.
+21|B|1165|Philip II of France (died 1223)
+21|B|1932|Menashe Kadishman, Israeli sculptor and painter (died 2015)
+21|B|1970|Erik Dekker, Dutch cyclist and manager
+22|E|1642|King Charles I raised the royal standard at Nottingham, marking the beginning of the First English Civil War.
+22|E|1914|First World War: German forces captured Rossignol in Belgium, taking more than 3,800 French prisoners.
+22|E|2006|Grigori Perelman was awarded the Fields Medal for his proof of the Poincare conjecture in mathematics but refused to accept the medal.
+22|B|1412|Frederick II, Elector of Saxony (died 1464)
+22|B|1928|Tinga Seisay, Sierra Leonean academic and diplomat (died 2015)
+22|B|1971|Rick Yune, American actor
+23|E|1305|William Wallace, a leader of Scottish resistance against England during the Wars of Scottish Independence, was hanged, drawn and quartered.
+23|E|1898|The Southern Cross Expedition, the first British venture of the Heroic Age of Antarctic Exploration, departed London.
+23|E|1954|The Cruise of the Kings, a royal cruise organised by the Queen Consort of Greece, Frederica of Hanover, departed from Marseille, France.
+23|B|1482|Cho Kwangjo, Korean philosopher (died 1520)
+23|B|1933|Pete Wilson, American commander and politician, 36th Governor of California
+23|B|1972|Mark Butcher, English cricketer and singer
+24|E|410|Rome was sacked for the first time in approximately 800 years by the Visigoths under Alaric I.
+24|E|1888|89 New Zealand Native football team
+24|E|1954|In the midst of a political crisis, Brazilian president Getulio Vargas fatally shot himself in the Catete Palace in Rio de Janeiro.
+24|B|1016|Fujiwara no Genshi, Japanese empress consort (died 1039)[citation needed ]
+24|B|1929|Pierre Mazeaud, French jurist, politician and alpinist
+24|B|1965|Marlee Matlin, American actress and producer
+25|E|1270|Philip III became King of France following the death of his father Louis IX during the Eighth Crusade.
+25|E|1835|The New York Sun perpetrated the Great Moon Hoax, publishing articles about the supposed discovery of life on the Moon (lithograph pictured).
+25|E|1975|Bruce Springsteen released his commercial breakthrough album, Born to Run.
+25|B|1491|Innocenzo Cybo, Italian cardinal (died 1550)
+25|B|1935|Charles Wright, American poet
+25|B|1966|Albert Belle, American baseball player
+26|E|683|Second Fitna: The Battle of al-Harra was fought between Umayyad forces and the rebel defenders of Medina at a lava field northeast of the city.
+26|E|1914|World War I: The German colony of Togoland surrendered to French and British forces after a 20-day campaign.
+26|E|1968|The Beatles released "Hey Jude", which became the then-longest single to top the UK charts.
+26|B|1548|Bernardino Poccetti, Italian painter (died 1612)
+26|B|1931|Kalman Markovits, Hungarian water polo player (died 2009)
+26|B|1965|Chris Burke, American actor
+27|E|410|The sacking of Rome by the Visigoths ended after three days.
+27|E|1832|Black Hawk (pictured), the leader of the Sauk tribe of Native Americans, surrendered to U.S. authorities to end the Black Hawk War.
+27|E|1979|The Troubles: the IRA ambushed and killed 18 British soldiers near Warrenpoint, and assassinated Lord Mountbatten on his boat at Mullaghmore.
+27|B|865|Rhazes, Persian polymath (died 925)
+27|B|1940|Fernest Arceneaux, American singer and accordion player (died 2008)
+27|B|1969|Reece Shearsmith, English actor, comedian and writer
+28|E|475|Orestes took control of Ravenna, the capital of the Western Roman Empire, forcing Emperor Julius Nepos to flee.
+28|E|1830|Tom Thumb (replica pictured), the first American-built steam locomotive, took part in an impromptu race against a horse-drawn car in Maryland.
+28|E|1987|Construction began on the Ryugyong Hotel (pictured) in Pyongyang, the tallest building in North Korea.
+28|B|1023|Go-Reizei, emperor of Japan (died 1068)
+28|B|1931|John Shirley-Quirk, English actor, singer, and educator (died 2014)
+28|B|1965|Shania Twain, Canadian singer-songwriter
+29|E|1475|France signed the Treaty of Picquigny with England, freeing Louis XI to deal with the threat posed by Charles the Bold, Duke of Burgundy.
+29|E|1911|The last member of the Yahi, known as Ishi, emerged from the wilderness near Oroville, California, to join European American society.
+29|E|1960|Air France Flight 343 crashed while attempting to land at Yoff Airport, Dakar, killing all 63 occupants.
+29|B|979|Otto (or Eudes), French nobleman (died 1045)
+29|B|1933|Sorel Etrog, Romanian-Canadian sculptor, painter, and illustrator (died 2014)
+29|B|1962|Ian James Corlett, Canadian voice actor, writer, producer, and author
+30|E|70|First Jewish-Roman War: Roman forces led by Titus set fire to the Second Temple during the siege of Jerusalem.
+30|E|1914|World War I: The Battle of Tannenberg resulted in the almost complete destruction of the Russian 2nd Army by the German 8th Army.
+30|E|1974|A bomb exploded at the Mitsubishi Heavy Industries headquarters in Marunouchi, Tokyo, killing eight people.
+30|B|1334|Peter of Castile (died 1369)
+30|B|1930|Warren Buffett, American businessman and philanthropist (died 2026)
+30|B|1968|Diran Adebayo, English author and critic
+31|E|1218|Al-Kamil became the fourth sultan of the Ayyubid dynasty of Egypt.
+31|E|1897|Thomas Edison was granted a patent for the Kinetoscope, a precursor to the modern movie projector.
+31|E|2002|Typhoon Rusa made landfall in Goheung as the most powerful typhoon to hit South Korea in 43 years, killing at least 236 people.
+31|B|12|Caligula, Roman emperor (died 41)
+31|B|1943|Leonid Ivashov, Russian general
+31|B|1973|Scott Niedermayer, Canadian ice hockey player and coach

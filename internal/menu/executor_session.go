@@ -102,10 +102,12 @@ var sessionChatCredits sync.Map
 // so a door's wrapper is unwrapped first.
 func chatCredit(s ssh.Session) time.Duration {
 	s = unwrapSession(s)
+	var d time.Duration
 	if v, ok := sessionChatCredits.Load(s); ok {
-		return v.(time.Duration)
+		d = v.(time.Duration)
 	}
-	return 0
+	// The sysop's Alt-M / Alt-L adjustment for this call counts the same way.
+	return d + callControl(s).TimeAdjust
 }
 
 // ChatCredit returns the sysop chat time credited to s, for time-left values
@@ -154,7 +156,7 @@ func (e *MenuExecutor) ApplyUserIdleTimeout(s ssh.Session, u *user.User) {
 // session handler calls it once the caller is authenticated, so the login
 // sequence counts against their time; Run re-arms it on every menu.
 func (e *MenuExecutor) ApplyUserTimeLimit(s ssh.Session, u *user.User, sessionStart time.Time) {
-	applySessionDeadline(s, e.sessionDeadline(u, sessionStart))
+	applySessionDeadline(s, applyCallControl(s, e.sessionDeadline(u, sessionStart)))
 }
 
 // sessionOutputModes remembers the negotiated ansi.OutputMode for each

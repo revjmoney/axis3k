@@ -151,7 +151,7 @@ func (e *MenuExecutor) Run(s ssh.Session, terminal *term.Terminal, userManager *
 		// while the caller is online (or a promotion to CoSysOp) applies from
 		// the next screen, and end the call here if it has run out.
 		if st.currentUser != nil {
-			applySessionDeadline(s, e.sessionDeadline(st.currentUser, sessionStartTime))
+			applySessionDeadline(s, applyCallControl(s, e.sessionDeadline(st.currentUser, sessionStartTime)))
 			if timeLimitReached(s) {
 				e.handleTimeLimit(terminal, outputMode, nodeNumber)
 				return "LOGOFF", st.currentUser, nil
@@ -248,6 +248,9 @@ func (e *MenuExecutor) Run(s ssh.Session, terminal *term.Terminal, userManager *
 			return "LOGOFF", st.currentUser, nil
 		}
 
+		// NOPAUSE and the forced conferences of this menu.
+		st.applyMenuEntryFields(menuRec)
+
 		// Check Menu ACS before proceeding
 		menuACS := menuRec.ACS
 		if !checkACS(menuACS, st.currentUser, s, terminal, sessionStartTime) { // Use ssh.Session 's'
@@ -343,6 +346,13 @@ func (e *MenuExecutor) Run(s ssh.Session, terminal *term.Terminal, userManager *
 		nextAction, matchedNodeActivity, matched := matchCommand(commands, st.userInput, hasAccess)
 
 		// 7. Handle Action or No Match
+		// ? shows the menu's help screen (ViSiON/2 HELPMENU) unless the menu
+		// binds ? itself.
+		if !matched && st.userInput == "?" && !menuBindsKey(commands, "?") && st.showMenuHelp(menuRec) {
+			st.cancelChain()
+			continue
+		}
+
 		if matched {
 			dispatchAct, dispatchRetAction, dispatchRetErr := st.dispatchMatchedAction(nextAction, matchedNodeActivity, menuDefaultActivity)
 			switch dispatchAct {

@@ -1,0 +1,182 @@
+# This Day in History starter data for JUN. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|1660|Mary Dyer was hanged in Boston for repeatedly defying a law banning Quakers from the Massachusetts Bay Colony.
+01|E|1861|The first land battle of the American Civil War after Fort Sumter took place in the village of Fairfax, Virginia.
+01|E|2007|Cyclone Gonu develops from an area of convection in the Arabian Sea, later becoming the worst recorded natural disaster in Oman.
+01|B|1134|Geoffrey, Count of Nantes (died 1158)
+01|B|1934|Doris Buchanan Smith, American author (died 2002)
+01|B|1961|Mark Curry, American actor
+02|E|1802|Henry Hacking killed the Aboriginal Australian resistance fighter Pemulwuy after Philip Gidley King ordered that he be brought in dead or alive.
+02|E|1953|Queen Elizabeth II was crowned at Westminster Abbey in London.
+02|E|1973|Della Aleksander co-presented an episode of Open Door on transgender women's lives.
+02|B|1305|Abu Sa'id Bahadur Khan, ruler of Ilkhanate (died 1335)
+02|B|1933|Sasao Gouland, governor of Chuuk State, Micronesia (died 2011)
+02|B|1967|Remigija Nazaroviene, Lithuanian heptathlete and coach
+03|E|1326|The Treaty of Novgorod established the border between Norway and the Novgorod Republic in Finnmark.
+03|E|1844|The last known pair of great auks (one pictured), the only modern species in the genus Pinguinus of flightless birds, were killed on Eldey, Iceland.
+03|E|1968|American radical feminist Valerie Solanas shot and wounded visual artist Andy Warhol and two others at Warhol's New York City studio, the Factory.
+03|B|1139|Conon of Naso, Basilian abbot (died 1236)
+03|B|1918|Lili St. Cyr, American burlesque dancer (died 1999)
+03|B|1965|Hans Kroes, Dutch swimmer
+04|E|1411|King Charles VI of France granted a monopoly to the people of Roquefort-sur-Soulzon for the ripening of Roquefort cheese (example pictured).
+04|E|1944|World War II: A United States Navy task group captured German submarine U-505 (pictured).
+04|E|1987|American intelligence analyst Jonathan Pollard pleaded guilty to charges of spying for Israel.
+04|B|590|Harsha, Maharajadhiraja of Kannauj (died 647)
+04|B|1941|Kenneth G. Ross, Australian playwright and screenwriter
+04|B|1973|Mikey Whipwreck, American wrestler and trainer
+05|E|663|The Daming Palace in Chang'an became the seat of government and the royal residence of the Tang dynasty during the reign of Emperor Gaozong.
+05|E|1832|The June Rebellion, an anti-monarchist uprising, broke out in Paris.
+05|E|1963|The arrest of Ayatollah Ruhollah Khomeini for publicly denouncing Shah Mohammad Reza Pahlavi sparked protests in Iran.
+05|B|1412|Ludovico III Gonzaga, Marquis of Mantua, Italian ruler (died 1478)
+05|B|1931|Yves Blais, Canadian businessman and politician (died 1998)
+05|B|1970|Martin Gelinas, Canadian ice hockey player and coach
+06|E|1749|A plot by Muslim slaves in Malta to assassinate Manuel Pinto da Fonseca of the Knights Hospitaller was uncovered.
+06|E|1894|Governor Davis Hanson Waite ordered the Colorado state militia to protect and support miners engaged in a five-month strike in Cripple Creek.
+06|E|1971|Vietnam War: Australian forces attacked a heavily fortified North Vietnamese base camp at the Battle of Long Khanh.
+06|B|1519|Andrea Cesalpino, Italian philosopher, physician, and botanist (died 1603)
+06|B|1923|Jean Pouliot, Canadian broadcaster (died 2004)
+06|B|1960|Raudin Anwar, Indonesian diplomat
+07|E|421|Roman emperor Theodosius II married Aelia Eudocia, who later helped to protect Greek pagans and Jews from persecution.
+07|E|1810|Journalist Mariano Moreno published Argentina's first newspaper, the Gazeta de Buenos-Ayres.
+07|E|1948|Anti-Jewish riots broke out in the French protectorate in Morocco, during which 44 people were killed and 150 injured.
+07|B|1003|Emperor Jingzong of Western Xia (died 1048)
+07|B|1897|George Szell, Hungarian-American conductor and composer (died 1970)
+07|B|1953|Colleen Camp, American actress and producer
+08|E|218|Led by the inexperienced Gannys, Elagabalus's legions defeated the forces of Roman emperor Macrinus at the Battle of Antioch.
+08|E|1941|World War II: The Allies commenced the Syria-Lebanon campaign against Vichy French possessions in the Levant.
+08|E|1982|Falklands War: The Argentine Air Force attacked the neutral oil tanker Hercules while she was traversing the South Atlantic.
+08|B|862|Emperor Xizong of Tang (died 888)
+08|B|1918|Robert Preston, American actor and singer (died 1987)
+08|B|1949|Hildegard Falck, German runner
+09|E|747|Abu Muslim initiated an open revolt against Umayyad rule, eventually leading to the establishment of the Abbasid Caliphate under the Black Standard.
+09|E|1863|American Civil War: Union and Confederate forces fought the Battle of Brandy Station, the largest cavalry engagement to take place on American soil.
+09|E|1982|Lebanon War: The Israeli Air Force carried out Operation Mole Cricket 19, successfully suppressing Syrian air defenses in the Beqaa Valley, Lebanon.
+09|B|1016|Deokjong of Goryeo, ruler of Korea (died 1034)
+09|B|1936|Nell Dunn, English playwright, screenwriter and author
+09|B|1967|Ruben Maza, Venezuelan runner
+10|E|731|Tatwine was consecrated as Archbishop of Canterbury.
+10|E|1838|At least 28 unarmed Indigenous Australians were massacred at Myall Creek, New South Wales.
+10|E|1935|American physician Bob Smith had his last alcoholic drink, marking the traditional founding date of Alcoholics Anonymous.
+10|B|867|Emperor Uda of Japan (died 931)
+10|B|1930|Aranka Siegal, Czech-American author and Holocaust survivor
+10|B|1968|Derek Dooley, American football player and coach
+11|E|806|Arab-Byzantine wars: The Abbasid army departed Raqqa in northern Syria to begin an invasion of Byzantine-controlled Asia Minor.
+11|E|1724|J. S. Bach led his cantata O Ewigkeit, du Donnerwort, in Leipzig on the first Sunday after Trinity, beginning his chorale cantata cycle.
+11|E|1963|The University of Alabama was desegregated as Governor George Wallace stepped aside after defiantly blocking the entrance to an auditorium (pictured).
+11|B|1403|John IV, Duke of Brabant (died 1427)
+11|B|1910|Carmine Coppola, American flute player and composer (died 1991)
+11|B|1968|Manoa Thompson, Fijian rugby player
+12|E|1775|Thomas Gage, the governor of the Province of Massachusetts Bay, offered a general pardon to colonists who remained loyal to Britain.
+12|E|1921|Soviet politician Vladimir Antonov-Ovseenko authorised the use of chemical weapons against a peasant rebellion in the Tambov Governorate.
+12|E|1981|Raiders of the Lost Ark, the first film in the Indiana Jones franchise, was released.
+12|B|950|Reizei, Japanese emperor (died 1011)
+12|B|1929|Brigid Brophy, English author and critic (died 1995)
+12|B|1964|Takashi Yamazaki, Japanese filmmaker
+13|E|1514|Henry Grace a Dieu, the largest warship ever built at the time, was launched from Woolwich Dockyard, England.
+13|E|1907|The Workers' Federation of Chile declares a general strike in solidarity with an ongoing rail workers' strike.
+13|E|1970|"The Long and Winding Road" became the Beatles' twentieth and final number-one single on the Billboard Hot 100 chart.
+13|B|40|Gnaeus Julius Agricola, Roman general (died 93)
+13|B|1934|Bill Blakeley, American basketball player and coach (died 2010)
+13|B|1972|Maria Minakowska, Polish philosopher, historian, genealogist
+14|E|1644|First English Civil War: Prince Maurice abandoned his siege of Lyme Regis in Dorset after learning of the approach of a Parliamentarian relief force.
+14|E|1846|Settlers in Sonoma began rebelling against Mexico, later proclaiming the California Republic and raising a homemade flag with a bear and a star.
+14|E|1944|Second World War: The British Army abandoned its attempt to capture the German-occupied city of Caen.
+14|B|1444|Nilakantha Somayaji, Indian astronomer and mathematician (died 1544)
+14|B|1923|Judith Kerr, German-English author and illustrator (died 2019)
+14|B|1970|Heather McDonald, American comedian, actress, and author
+15|E|-763|The Bur-Sagale eclipse was observed in Assyria, the earliest solar eclipse mentioned in historical sources that has been successfully identified.
+15|E|1800|War of the Second Coalition: The signing of the Convention of Alessandria brought temporary peace between France and Austria.
+15|E|1921|Bessie Coleman (pictured) became the first Black person to earn an international pilot's license from the Federation Aeronautique Internationale.
+15|B|1330|Edward, the Black Prince of England (died 1376)
+15|B|1926|Alfred Duraiappah, Sri Lankan Tamil lawyer and politician (died 1975)
+15|B|1962|Brad Armstrong, American wrestler (died 2012)
+16|E|632|The final king of the Sasanian Empire of Iran, Yazdegerd III, ascended the throne at the age of eight.
+16|E|1936|A Junkers Ju 52 aircraft of Norwegian Air Lines crashed into a mountainside near Hyllestad, Norway, killing all seven people on board.
+16|E|1972|English musician David Bowie released his breakthrough album, The Rise and Fall of Ziggy Stardust and the Spiders from Mars.
+16|B|1139|Emperor Konoe of Japan (died 1155)
+16|B|1937|Erich Segal, American author and screenwriter (died 2010)
+16|B|1969|MC Ren, American rapper
+17|E|653|Pope Martin I (pictured) was arrested in the Lateran Palace, Rome, and taken to Constantinople.
+17|E|1775|American Revolutionary War: British forces took Bunker Hill outside of Boston, Massachusetts.
+17|E|1919|Hundreds of Canadian soldiers rioted in Epsom, England, leading to the death of a British police officer.
+17|B|801|Drogo of Metz, Frankish bishop (died 855)
+17|B|1931|John Baldessari, American painter and illustrator (died 2020)
+17|B|1966|Mohammed Ghazy Al-Akhras, Iraqi journalist and author
+18|E|618|Sui-Tang transition: Chinese governor Li Yuan (pictured) declared himself emperor, establishing the Tang dynasty.
+18|E|1940|World War II: Charles de Gaulle gave his Appeal of 18 June speech, often considered to be the origin of the French Resistance.
+18|E|1981|The Lockheed F-117 Nighthawk, the first operational aircraft to be designed around stealth technology, made its maiden flight.
+18|B|1269|Eleanor of England, Countess of Bar (died 1298)
+18|B|1927|Paul Eddington, English actor (died 1995)
+18|B|1961|Oz Fox, American singer-songwriter, guitarist, and producer
+19|E|1718|An earthquake on the Tibetan Plateau led to the deaths of more than 73,000 people.
+19|E|1926|King Roger, an opera about Roger II of Sicily by Karol Szymanowski (pictured), was premiered at the Grand Theatre in Warsaw.
+19|E|1987|The Basque separatist group ETA detonated a car bomb at a Hipercor shopping centre in Barcelona, killing 21 people and injuring 45 others.
+19|B|1301|Prince Morikuni, shogun of Japan (died 1333)
+19|B|1914|Alan Cranston, American journalist and politician (died 2000)
+19|B|1967|Bjrn Dhlie, Norwegian skier and businessman
+20|E|1837|Queen Victoria (pictured) acceded to the British throne, beginning a 63-year reign.
+20|E|1921|Workers at the Buckingham and Carnatic Mills in Madras, India, began a four-month strike.
+20|E|1975|Steven Spielberg's film Jaws was released; it became a summer blockbuster and the first film to earn $100 million in U.S. theatrical rentals.
+20|B|1005|Ali az-Zahir, Fatimid caliph of Egypt (died 1036)
+20|B|1920|Danny Cedrone, American guitarist and bandleader (died 1954)
+20|B|1959|Robert B. Weide, American screenwriter, producer and director
+21|E|-217|Second Punic War: Commanded by Hannibal, the Carthaginians ambushed a Roman army at the Battle of Lake Trasimene, capturing or killing 25,000 men.
+21|E|1848|In the Wallachian Revolution, Ion Heliade Radulescu and Christian Tell proclaimed a new republican government in present-day Romania.
+21|E|1921|Irish War of Independence: Most of the village of Knockcroghery in County Roscommon was burned by British forces.
+21|B|906|Abu Ja'far Ahmad ibn Muhammad, Saffarid emir (died 963)
+21|B|1918|Robert V. Roosa, American economist and banker (died 1993)
+21|B|1959|Marcella Detroit, American singer-songwriter and guitarist
+22|E|1593|Habsburg troops defeated a larger Ottoman force at the Battle of Sisak in the Kingdom of Croatia, triggering the Long Turkish War.
+22|E|1911|King George V and Queen Mary (both pictured) were crowned at Westminster Abbey in London.
+22|E|1966|Vietnamese Buddhist activist leader Thich Tri Quang was arrested as the military junta of Nguyen Cao Ky crushed the Buddhist Uprising.
+22|B|662|Rui Zong, emperor of the Tang Dynasty (died 716)
+22|B|1923|Jose Giovanni, French-Swiss director and screenwriter (died 2004)
+22|B|1957|Garry Gary Beers, Australian bass player, songwriter, and producer
+23|E|1266|War of Saint Sabas: In an action off Trapani, Sicily, a Venetian fleet captured all 27 opposing Genoese vessels.
+23|E|1865|Stand Watie became the last Confederate general of the American Civil War to surrender to Union forces.
+23|E|1956|In a nationwide referendum, Gamal Abdel Nasser (pictured) was elected President of Egypt, a post he held until his death in 1970.
+23|B|-47|Caesarion, Egyptian king (died 30 BC)
+23|B|1928|Klaus von Dohnanyi, German politician
+23|B|1965|Peter O'Malley, Australian golfer
+24|E|474|Western Roman emperor Glycerius, who was not recognized by his Eastern counterpart Leo I, was forced to abdicate.
+24|E|1812|Napoleonic Wars: Led by Napoleon, the French Grande Armee crossed the Neman, beginning their invasion of Russia.
+24|E|1939|The first of the Thai cultural mandates was issued, officially changing the country's name from Siam to Thailand.
+24|B|1210|Count Floris IV of Holland (died 1234)
+24|B|1912|Mary Wesley, English author (died 2002)
+24|B|1959|Andy McCluskey, English singer-songwriter, bass player, and producer
+25|E|1658|Anglo-Spanish War: The largest battle ever fought on Jamaica, the three-day Battle of Rio Nuevo, began.
+25|E|1944|World War II: U.S. Navy and Royal Navy ships bombarded Cherbourg, France, to support U.S. Army units engaged in the Battle of Cherbourg.
+25|E|1967|More than an estimated 400 million people viewed Our World, the first live international satellite television production.
+25|B|1242|Beatrice of England (died 1275)
+25|B|1928|Michel Brault, Canadian director, producer, and screenwriter (died 2013)
+25|B|1960|Alastair Bruce of Crionaich, English-Scottish journalist and author
+26|E|1243|Mongol conquest of Anatolia: Mongols achieved a decisive victory over the Seljuk Turks, leading to the decline and disintegration of the Seljuk state.
+26|E|1889|Bangui, the capital and largest city of the present-day Central African Republic, was founded in French Congo.
+26|E|1997|J. K. Rowling's Harry Potter and the Philosopher's Stone, the first book in the Harry Potter fantasy novel series, was released.
+26|B|1399|John, Count of Angouleme (died 1467)
+26|B|1929|Milton Glaser, American illustrator and graphic designer (died 2020)
+26|B|1970|Sean Hayes, American actor
+27|E|678|Pope Agatho, later venerated as a saint in both the Catholic and Eastern Orthodox churches, began his pontificate.
+27|E|1899|A. E. J. Collins (pictured) scored 628 runs not out, the highest recorded score in cricket until being surpassed in 2016.
+27|E|1976|The first identifiable case of Ebola occurred in Sudan.
+27|B|850|Ibrahim II of Ifriqiya, Aghlabid emir (died 902)
+27|B|1929|Dick the Bruiser, American football player and wrestler (died 1991)
+27|B|1967|Vasiliy Kaptyukh, Belarusian discus thrower
+28|E|572|Alboin, the king of the Lombards, was assassinated in Verona in a coup d'etat instigated by the Byzantines.
+28|E|1846|Belgian musician Adolphe Sax patented his design of the saxophone (example pictured).
+28|E|1942|World War II: The Wehrmacht launched Case Blue, a strategic German offensive to capture oil fields in the south of the Soviet Union.
+28|B|751|Carloman I, king of the Franks (died 771)
+28|B|1934|Georges Wolinski, Tunisian-French journalist and cartoonist (died 2015)
+28|B|1965|Jessica Hecht, American actress
+29|E|1764|One of the strongest tornadoes in history struck Woldegk in present-day northeastern Germany, killing one person.
+29|E|1950|The United States defeated England during the FIFA World Cup in one of the greatest upsets in the competition's history.
+29|E|2003|An overloaded balcony collapsed in Chicago, United States, killing 13 people and injuring 57 others.
+29|B|1136|Petronilla of Aragon (died 1173)
+29|B|1920|David Snellgrove, British tibetologist (died 2016)
+29|B|1957|Robert Forster, Australian singer-songwriter and guitarist
+30|E|1398|Zhu Yunwen ascended the throne to the Ming dynasty to become the Jianwen Emperor.
+30|E|1894|Tower Bridge (pictured), a combined bascule and suspension bridge over the River Thames in London, was inaugurated.
+30|E|1974|Municipal workers in Baltimore, Maryland, went on strike seeking higher wages and better conditions.
+30|B|1286|John de Warenne, 7th Earl of Surrey, English magnate (died 1347)
+30|B|1933|Joan Murrell Owens, American educator and marine biologist (died 2011)
+30|B|1965|Mitch Richmond, American basketball player

@@ -489,6 +489,17 @@ func matchCommand(commands []CommandRecord, userInput string, hasAccess func(acs
 		}
 	}
 
+	// ViSiON/2's global slash commands, typed at any menu prompt. Like G
+	// they come after the menu's own keys, so a menu that binds one keeps
+	// it.
+	if !matched {
+		if action, ok := slashCommand(userInput); ok {
+			nextAction = action
+			matched = true
+			slog.Debug("matched global slash command", "input", userInput, "command", action)
+		}
+	}
+
 	// Classic BBS convention: G is Goodbye from anywhere. Only menus that
 	// happen to list it get it otherwise, so on the ones that don't (the
 	// email, QWK and sysop menus among them) the only way out was the /G
@@ -501,4 +512,26 @@ func matchCommand(commands []CommandRecord, userInput string, hasAccess func(acs
 	}
 
 	return nextAction, matchedNodeActivity, matched
+}
+
+// slashCommands are ViSiON/2's global commands (GETSTR in SUBS2.PAS): /WHO
+// lists who is online, /SEND pages another node, /CLS clears the screen,
+// /VER shows the version and /OFF hangs up at once. /W, /SE, /C and /O are
+// the short forms ViSiON/2 accepted.
+var slashCommands = map[string]string{
+	"/WHO":  "RUN:WHOISONLINE",
+	"/W":    "RUN:WHOISONLINE",
+	"/SEND": "RUN:PAGE",
+	"/SE":   "RUN:PAGE",
+	"/CLS":  "RUN:CLEARSCREEN",
+	"/C":    "RUN:CLEARSCREEN",
+	"/VER":  "RUN:SHOWVERSION",
+	"/OFF":  "RUN:IMMEDIATELOGOFF",
+	"/O":    "RUN:IMMEDIATELOGOFF",
+}
+
+// slashCommand maps a typed global slash command to its menu action.
+func slashCommand(input string) (string, bool) {
+	action, ok := slashCommands[strings.ToUpper(strings.TrimSpace(input))]
+	return action, ok
 }

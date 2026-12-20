@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"strings"
 	"sync"
 	"time"
@@ -37,9 +38,9 @@ func runPageSysop(c *cmdCtx, args string) (*user.User, string, error) {
 	}
 	handle := c.currentUser.Handle
 	key := strings.ToLower(handle)
-	if e.Pager == nil || e.Pager.Consoles() == 0 {
+	if e.Pager == nil || e.Pager.Consoles() == 0 || !SysopAvailable() {
 		e.writeString(c.terminal, c.outputMode, e.Strings().PageSysopUnavailable)
-		return nil, "", nil
+		return nil, "", elizaFallbackResult(e.offerEliza(c))
 	}
 
 	cfg := e.GetServerConfig()
@@ -106,5 +107,16 @@ func runPageSysop(c *cmdCtx, args string) (*user.User, string, error) {
 	// should not show the page as active while the caller sits in it.
 	e.Pager.ClearPage(c.nodeNumber, handle, "timeout")
 	e.writeString(c.terminal, c.outputMode, e.Strings().PageSysopUnavailable)
-	return nil, "", nil
+	return nil, "", elizaFallbackResult(e.offerEliza(c))
+}
+
+// elizaFallbackResult is what PAGESYSOP returns after offering ELIZA: only
+// a disconnect or timeout ends the call; any other error from the chat is
+// logged and the caller goes back to the menu.
+func elizaFallbackResult(err error) error {
+	if err == nil || isSessionFatal(err) {
+		return err
+	}
+	slog.Warn("eliza fallback chat", "error", err)
+	return nil
 }
