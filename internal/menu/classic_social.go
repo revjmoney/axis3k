@@ -50,6 +50,8 @@ func registerClassicRunnables(registry map[string]RunnableFunc) {
 	registry["WELCOME"] = runWelcomeScreen
 	registry["MATRIXMAIL"] = runMatrixMail
 	registry["MATRIXCHAT"] = runMatrixChat
+	registry["MAKEUSER"] = runMakeUser
+	registry["SWITCHUSER"] = runSwitchUser
 }
 
 // classicConfig is configs/classic.json, the defaults when it can't be read.

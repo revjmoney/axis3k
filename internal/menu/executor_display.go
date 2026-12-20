@@ -554,7 +554,11 @@ func (e *MenuExecutor) processFileIncludes(prompt string, depth int) string {
 // timeLeftPlaceholder is the |TL value for u: whole minutes left, with sysop
 // chat time credited back, or "Unlimited".
 func (e *MenuExecutor) timeLeftPlaceholder(s ssh.Session, u *user.User, sessionStart time.Time) string {
-	mins, limited := timeleft.Minutes(e.timeLimit(u), sessionStart, time.Now(), chatCredit(s))
+	limit := e.timeLimit(u)
+	if callControl(s).NoLimit {
+		limit = 0
+	}
+	mins, limited := timeleft.Minutes(limit, sessionStart, time.Now(), chatCredit(s))
 	if !limited {
 		return "Unlimited"
 	}

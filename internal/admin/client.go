@@ -186,6 +186,14 @@ const (
 	// CommandChatScreen changes the screen of the open split-screen chat.
 	// Payload {"screen": string}, named as for CommandChat.
 	CommandChatScreen CommandType = "node.chat.screen"
+	// CommandCallControl runs a ViSiON/2 per-call sysop control on the
+	// caller on NodeID. Payload {"action": string}: "avail" toggles SysOp
+	// availability (Alt-A), "moretime" and "lesstime" add or take five
+	// minutes (Alt-M, Alt-L), "notime" toggles no time limit (Alt-K),
+	// "tempsysop" toggles temporary SysOp access (Alt-Y) and "hangup"
+	// disconnects the caller (Alt-Q). The result message describes the
+	// new state.
+	CommandCallControl CommandType = "node.callcontrol"
 )
 
 // AdminCommand is a request to the server to perform an action.

@@ -20,13 +20,13 @@ import (
 // sessionPlaceholderKeys lists every placeholder sessionPlaceholders resolves.
 // It is the gate for strings: a value naming none of them is written without
 // building the map. TestSessionPlaceholderKeys keeps it in step with the map.
-var sessionPlaceholderKeys = []string{
+var sessionPlaceholderKeys = append([]string{
 	"|NODE", "|DATE", "|TIME", "|MN", "|PV", "|NEWUSERS",
 	"|UH", "|ALIAS", "|HANDLE", "|LEVEL", "|NAME", "|GL", "|UN",
 	"|UPLDS", "|DNLDS", "|POSTS", "|CALLS", "|LCALL", "|TL",
 	"|CA", "|CAN", "|CFA", "|CFAN", "|CC", "|CCN", "|FC", "|FCN",
 	"|C1", "|C2", "|C3", "|C4", "|C5", "|C6", "|C7", // the caller's colour slots
-}
+}, classicMCIKeys...)
 
 // sessionPlaceholders returns the |XX placeholders for a caller, as a menu
 // prompt and a strings.json value expand them. Before login, or with no user,
@@ -76,6 +76,7 @@ func (e *MenuExecutor) sessionPlaceholders(s ssh.Session, currentUser *user.User
 		"|FCN":      "None",
 	}
 	e.addColorSlots(placeholders, currentUser)
+	e.addClassicMCI(placeholders, s, userManager, currentUser, sessionStartTime)
 	if currentUser == nil {
 		return placeholders
 	}

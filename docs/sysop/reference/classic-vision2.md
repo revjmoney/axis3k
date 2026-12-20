@@ -102,3 +102,40 @@ The pre-login matrix of every shipped theme has two hidden keys: `E` leaves the 
 ## Random screens
 
 `RUN:WELCOME` (or the `WELCOME` login step) shows a random `WELCOME.1`, `WELCOME.2` ... from the theme's ansi folder, numbered without gaps, else `WELCOME.ANS`, else nothing. `SHOWSTATS` likewise shows a random `MAINSTAT.n` when the theme has any, else `YOURSTAT.ANS`.
+
+## Menu command chains
+
+As in ViSiON/2, one menu command can run several actions in turn, separated by semicolons:
+
+    {"KEYS": "M", "CMD": "RUN:CLEARSCREEN;RUN:CHANGEMSGCONF;GOTO:MSGMENU", "ACS": "*", "HIDDEN": false}
+
+Each part is a normal action (`GOTO:`, `RUN:`, `DOOR:` or `LOGOFF`). The chain stops at the first `GOTO:` or `LOGOFF`, or when a part fails. A command is only read as a chain when every part is an action, so an argument that contains a semicolon is left alone. This is separate from a caller typing `M;N` at a prompt (see [Chaining Commands](menus/menu-system.md#chaining-commands)).
+
+## Menu fields
+
+| Field | What it does |
+| --- | --- |
+| `HELPMENU` | The help screen in the theme`s ansi folder (a name without an extension gets `.ANS`). Shown when the caller presses `?`, unless the menu binds `?` itself. |
+| `FORCEHELPLEVEL` | Callers at or below this level see the help screen instead of the menu screen. 0 is off. |
+| `MES_CONF`, `FILE_CONF` | Switch the caller to this conference (by ID, or by position) on entering the menu, if they may join it. 0 leaves it. |
+| `HIDE` | Do not draw the menu screen; only the prompt shows. |
+| `NOPAUSE` | No More prompts while this menu is showing. |
+
+## Classic MCI codes
+
+Prompts, strings and menu art also fill in these ViSiON/2 codes: `|P`, `|C`, `|X`, `|X`, `|P`, `|T`, `|C`, `|T`, `|U`, `|N`, `|N`, `|P`, `|D`, `|I`, `|A`, `|N`, `|T`, `|L`, `|L`, `|T`, `|S`, `|T`, `|O`, `|T`, `|D`, `|K`, `|R`, `|U`, `|D`, `|C`, `|X`. ViSiON/2 kept a phone number, a COM port and an expiry date that AXiS/3K does not, so `|UP`, `|AC`, `|PX`, `|SX` and `|CP` are blank or 0 and `|EX` is `Never`. Codes AXiS/3K already used, such as `|LC` (the last caller), keep their meaning.
+
+## SysOp per-call controls
+
+On the WFC snoop screen (`S` on a caller), these Alt keys act on that call, as ViSiON/2`s did:
+
+| Key | Action |
+| --- | --- |
+| `Alt-A` | Toggle whether the SysOp is available for chat |
+| `Alt-M` / `Alt-L` | Give the caller 5 more minutes / take 5 minutes away, for this call |
+| `Alt-K` | Toggle no time limit for this call |
+| `Alt-Y` | Toggle temporary SysOp access for this call (ViSiON/2 Alt-T, which the snoop uses for type-in). It is never saved to the account. |
+| `Alt-Q` | Disconnect the caller (ViSiON/2 Alt-H, which the snoop uses for the status bar) |
+
+The result shows in the status bar. Read-only consoles cannot use them.
+

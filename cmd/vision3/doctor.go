@@ -1256,6 +1256,18 @@ func checkMenuFiles(menuRoot, configDir string, add func(string, doctorSeverity,
 	areas := loadDoctorAreaTags(configDir)
 	doors, _ := config.LoadDoors(filepath.Join(configDir, "doors.json"))
 	issues := 0
+	var chained []menuCommand
+	for _, item := range menuCommands {
+		// A ViSiON/2 style chain ("RUN:X;GOTO:Y") is checked part by part.
+		if parts := menu.SplitActionChain(item.command); parts != nil {
+			for _, p := range parts {
+				chained = append(chained, menuCommand{file: item.file, command: p})
+			}
+			continue
+		}
+		chained = append(chained, item)
+	}
+	menuCommands = chained
 	for _, item := range menuCommands {
 		parts := strings.SplitN(strings.TrimSpace(item.command), ":", 2)
 		if len(parts) != 2 {

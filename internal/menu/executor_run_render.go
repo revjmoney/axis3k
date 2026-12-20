@@ -159,6 +159,13 @@ func (st *runLoopState) renderMenuAnsi() (ansi.ProcessAnsiResult, error) {
 // writes it, honoring menuRec.GetClrScrBefore(). It is a no-op for the LOGIN
 // menu, which handles its own display before the interactive login prompt.
 func (st *runLoopState) displayMenuScreen(res ansi.ProcessAnsiResult, menuRec *MenuRecord) error {
+	if menuRec.Hide && st.currentMenuName != "LOGIN" {
+		return nil
+	}
+	// FORCEHELPLEVEL: callers at or below it see the help screen instead.
+	if st.currentMenuName != "LOGIN" && forcedHelp(menuRec, st) && st.showMenuHelp(menuRec) {
+		return nil
+	}
 	if st.currentMenuName != "LOGIN" {
 		// Truncate ANSI output to terminal height to prevent scrolling
 		displayBytes := res.DisplayBytes

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"sort"
 	"strconv"
+	"time"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"github.com/ViSiON-3/vision-3-bbs/internal/user"
@@ -31,6 +32,7 @@ func (e *MenuExecutor) axisArtTokens(art []byte, node int, u *user.User) []byte 
 		"|NAME": "", "|GL": "", "|UN": "", "|UPLDS": "0", "|DNLDS": "0",
 		"|POSTS": "0", "|CALLS": "0", "|LCALL": "Never",
 	}
+	e.addClassicMCI(ph, nil, nil, u, time.Time{})
 	applyUserPlaceholders(ph, u)
 	keys := make([]string, 0, len(ph))
 	for k := range ph {

@@ -138,6 +138,14 @@ func runShowStats(c *cmdCtx, args string) (*user.User, string, error) {
 		}
 	}
 	placeholders["|TL"] = e.timeLeftPlaceholder(s, currentUser, sessionStartTime)
+	// The other classic ViSiON/2 codes, without replacing the ones above.
+	classic := map[string]string{}
+	e.addClassicMCI(classic, s, c.userManager, currentUser, sessionStartTime)
+	for k, v := range classic {
+		if _, taken := placeholders[k]; !taken {
+			placeholders[k] = v
+		}
+	}
 
 	// Branch based on output mode to preserve encoding correctness
 	slog.Debug("showstats output mode", "node", nodeNumber, "outputMode", outputMode)

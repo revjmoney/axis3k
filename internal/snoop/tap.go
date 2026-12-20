@@ -55,6 +55,8 @@ type Tap struct {
 	done     chan struct{}
 
 	kb keyboard
+
+	ctl CallControl
 }
 
 // NewTap returns an open Tap with an empty catch-up buffer.

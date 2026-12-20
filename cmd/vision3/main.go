@@ -2231,12 +2231,13 @@ func main() {
 		Kick: func(nodeID int, connectedAt time.Time) error {
 			return kickNode(sessionRegistry, nodeID, connectedAt)
 		},
-		TimeLimit:  menuExecutor.TimeLimit,
-		ChatCredit: chatCreditHook(sessionRegistry),
-		TypeIn:     typeInHook(sessionRegistry),
-		Chat:       chatHook(sessionRegistry),
-		ChatScreen: chatScreenHook(sessionRegistry),
-		Snoop:      snoopTarget(sessionRegistry, boardChatScreens),
+		TimeLimit:   menuExecutor.TimeLimit,
+		ChatCredit:  chatCreditHook(sessionRegistry),
+		TypeIn:      typeInHook(sessionRegistry),
+		Chat:        chatHook(sessionRegistry),
+		ChatScreen:  chatScreenHook(sessionRegistry),
+		CallControl: callControlHook(sessionRegistry),
+		Snoop:       snoopTarget(sessionRegistry, boardChatScreens),
 	})
 	menuExecutor.Pager = adminServer
 	menuExecutor.SysopConsole = adminServer

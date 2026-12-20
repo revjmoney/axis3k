@@ -274,6 +274,8 @@ Features from the original ViSiON/2 that AXiS/3K brought back. Settings live in 
 | `EXTRACTFILES` | none | Asks for a ZIP in the current area, lists its members, and downloads the ones picked (`1,3-5` or `*`) packed as `EXTRACT.ZIP` (64 MB at most). Private and passworded files are checked first. | Area download ACS |
 | `VIEWTRANSLOG` | none, an entry count (default 40), and/or part of a handle | The transfer log, newest first: date, upload or download, who, file, size, area. CoSysOps see everyone's; other callers only their own. | |
 | `MATRIXCHAT` | none | Matrix Chat: a caller who has not logged in pages the SysOp, with the ELIZA fallback. Bound to the hidden `P` key on the pre-login matrix. | Pre-login |
+| `MAKEUSER` | none | ViSiON/2 `%M`: a SysOp adds an account from inside the BBS, giving its handle, password, level (0-255) and note. The account is validated. | SysOp |
+| `SWITCHUSER` | a handle, or none to be asked | ViSiON/2 `%X`, Transfer to another user: the session carries on as that account. A SysOp needs no password, except to become account #1; anyone else must give the account's password. Temporary SysOp access ends. | |
 
 ### Global slash commands
 

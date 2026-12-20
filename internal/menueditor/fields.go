@@ -106,7 +106,7 @@ func menuFields() []fieldDef {
 			GetM: func(d *MenuData) string { return d.Password },
 			SetM: func(d *MenuData, val string) error { d.Password = val; return nil },
 		},
-		// Fields below are reserved from Pascal MenuRec but currently unused in V3.
+		// ViSiON/2 fields: the help screen, the level that forces it, and the conferences forced on entry.
 		{
 			Label: "Help Menu      ", Type: ftString, Row: 11, Width: 12,
 			GetM: func(d *MenuData) string { return d.HelpMenu },

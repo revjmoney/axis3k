@@ -226,6 +226,25 @@ func (c rpcControl) TypeIn(on bool) error {
 func (c rpcControl) Chat(start bool, screen string) error {
 	return c.run(admin.CommandChat, map[string]any{"start": start, "screen": screen})
 }
+func (c rpcControl) CallControl(action string) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
+	defer cancel()
+	res, err := c.client.Execute(ctx, admin.AdminCommand{
+		Command: admin.CommandCallControl, NodeID: c.node.NodeID, ConnectedAt: c.node.ConnectedAt,
+		Payload: map[string]any{"action": action},
+	})
+	if err != nil {
+		return "", err
+	}
+	if res == nil {
+		return "", nil
+	}
+	if !res.OK {
+		return "", errors.New(res.Message)
+	}
+	return res.Message, nil
+}
+
 func (c rpcControl) ChatScreen(screen string) error {
 	return c.run(admin.CommandChatScreen, map[string]any{"screen": screen})
 }

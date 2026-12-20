@@ -60,6 +60,9 @@ type ServerConfig struct {
 	Chat func(sysop string, nodeID int, connectedAt time.Time, start bool, screen string) (started bool, err error)
 	// ChatScreen changes the open chat to screen. Nil means unsupported.
 	ChatScreen func(sysop string, nodeID int, connectedAt time.Time, screen string) error
+	// CallControl runs a per-call sysop control (see CommandCallControl)
+	// and returns a short description of the result. Nil means unsupported.
+	CallControl func(sysop string, nodeID int, connectedAt time.Time, action string) (string, error)
 	// Snoop resolves wfc-snoop requests; used by the in-process client.
 	Snoop SnoopTarget
 }
@@ -357,6 +360,18 @@ func (s *Server) ExecuteAs(sysop string, cmd AdminCommand) (*Result, error) {
 			return nil, err
 		}
 		return &Result{OK: true}, nil
+	case CommandCallControl:
+		if s.cfg.CallControl == nil {
+			return nil, fmt.Errorf("admin: call controls not supported by this server")
+		}
+		if sysop == "" {
+			return nil, errNoSysop
+		}
+		msg, err := s.cfg.CallControl(sysop, cmd.NodeID, cmd.ConnectedAt, payloadString(cmd.Payload, "action"))
+		if err != nil {
+			return nil, err
+		}
+		return &Result{OK: true, Message: msg}, nil
 	default:
 		return nil, fmt.Errorf("admin: unsupported command: %s", cmd.Command)
 	}

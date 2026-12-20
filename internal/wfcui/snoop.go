@@ -36,6 +36,12 @@ type snoopControl interface {
 	ChatScreen(screen string) error
 }
 
+// callController is an optional snoopControl that runs the ViSiON/2
+// per-call sysop controls (Alt-A, Alt-M, Alt-L, Alt-K, Alt-Y, Alt-Q).
+type callController interface {
+	CallControl(action string) (string, error)
+}
+
 // rawTerm is the sysop's terminal.
 type rawTerm interface {
 	MakeRaw() (restore func(), err error)
@@ -431,6 +437,18 @@ func (c *snoopCmd) loop(in <-chan byte, inEnd, outDone <-chan struct{}) string {
 			c.toggleStatus()
 		case 'x', 'X':
 			return ""
+		case 'a', 'A':
+			c.callControl("avail")
+		case 'm', 'M':
+			c.callControl("moretime")
+		case 'l', 'L':
+			c.callControl("lesstime")
+		case 'k', 'K':
+			c.callControl("notime")
+		case 'y', 'Y':
+			c.callControl("tempsysop")
+		case 'q', 'Q':
+			c.callControl("hangup")
 		case 0x1b:
 			c.forward("\x1b")
 		default:
@@ -946,4 +964,20 @@ func (c *snoopCmd) drawLocalStatusLocked(back string) {
 	}
 	_, _ = fmt.Fprintf(c.stdout, "\x1b[%d;1H\x1b[0;30;46m%s\x1b[0m%s%s", c.h, text, back, bell)
 	c.barRow = c.h
+}
+
+// callControl runs one per-call sysop control and shows its result, or why
+// it failed, in the status bar.
+func (c *snoopCmd) callControl(action string) {
+	ctl, ok := c.ctl.(callController)
+	if !ok {
+		c.setErr(errors.New("call controls are not available here"))
+		return
+	}
+	msg, err := ctl.CallControl(action)
+	if err != nil {
+		c.setErr(err)
+		return
+	}
+	c.setErr(errors.New(msg))
 }
