@@ -187,6 +187,7 @@ func (e *MenuExecutor) registerUploadedFiles(
 			e.notifySysop(SysopUpload, currentUser.Handle, nodeNumber, uploadAlert(nf.name, nf.size, tag))
 		}
 		currentUser.UploadedBytes += nf.size
+		e.afterFileUploaded(currentUser, record, nodeNumber)
 		successCount++
 		existingNames[strings.ToLower(nf.name)] = true
 	}

@@ -86,6 +86,7 @@ func runQWKDownload(c *cmdCtx, args string) (*user.User, string, error) {
 		UserID:     currentUser.ID,
 		TaggedTags: currentUser.TaggedMessageAreaTags,
 		TwitList:   twitMatcher(e, c.userManager, currentUser),
+		MaxPerArea: e.qwkMaxPerArea(currentUser),
 	})
 	if err != nil {
 		slog.Error("failed to build QWK packet", "node", nodeNumber, "error", err)

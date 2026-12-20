@@ -148,6 +148,9 @@ func runViewFile(c *cmdCtx, args string) (*user.User, string, error) {
 	if record == nil {
 		return retUser, retAction, retErr
 	}
+	if ok, err := e.fileAccess(s, terminal, currentUser, record, outputMode); !ok {
+		return currentUser, "", sessionErrOnly(err)
+	}
 
 	send := e.zipLabSender(s, terminal, record, currentUser, c.userManager, nodeNumber, c.sessionStartTime, outputMode)
 	viewFileByRecord(e, viewerCaller{s: s, terminal: terminal, user: currentUser, userManager: c.userManager,
@@ -171,6 +174,9 @@ func runTypeTextFile(c *cmdCtx, args string) (*user.User, string, error) {
 	record, filePath, retUser, retAction, retErr := promptAndResolveFile(e, s, terminal, currentUser, nodeNumber, "type", outputMode)
 	if record == nil {
 		return retUser, retAction, retErr
+	}
+	if ok, err := e.fileAccess(s, terminal, currentUser, record, outputMode); !ok {
+		return currentUser, "", sessionErrOnly(err)
 	}
 
 	// The text viewer door, when one is set, shows it; otherwise the pager.

@@ -13,6 +13,29 @@ The file is optional. When it is missing every setting takes its default.
 | `topFiveLayout` | `1` | `TOPFIVE` layout: 1 single-line box, 2 double-line box, 3 plain columns, 4 the theme's `TOPFIVE.TOP`, `.MID` and `.BOT` templates. |
 | `topFiveCount` | `5` | Rows on each Top Five board (1-20). |
 | `dailyLogDays` | `14` | Days `DAILYLOG` shows with no argument. |
+| `maxQwkPerArea` | `0` | Most messages per area in a QWK packet; `0` keeps the built-in 500. A caller's own `CFG_QWKMAX`, when lower, wins. |
+| `transferLogKeep` | `1000` | Entries kept in the transfer log, `data/logs/transfers.jsonl`. |
+| `filePoints` | off | The file-point economy, below. |
+
+### filePoints
+
+Everything here is off until `enabled` is `true`. Callers at or above `exemptLevel` are never charged or limited, and nobody pays for their own uploads.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `false` | Turns the economy on. |
+| `downloadCost` | `1` | Points each download costs. |
+| `downloadCostPerMB` | `0` | Extra points per started megabyte. |
+| `uploadReward` | `2` | Points each accepted upload earns. |
+| `uploadRewardPerMB` | `0` | Extra points per whole megabyte uploaded. |
+| `dailyKBLimit` | `0` | Most K a caller may download a day (board timezone); `0` for no limit. |
+| `ratioEnforced` | `false` | Enforce the two ratios below. |
+| `minUploadRatio` | `0` | Uploads as a percentage of downloads a caller must keep (`10` = one upload per ten downloads). |
+| `minKBRatio` | `0` | Uploaded K as a percentage of downloaded K. |
+| `ratioFreeDownloads` | `10` | Downloads a caller gets before the ratios apply. |
+| `exemptLevel` | `250` | Access level at and above which none of this applies. |
+
+A download the economy refuses is left out of the batch with the reason; the rest are sent. Points are taken only for files actually sent.
 
 ## Top Five (High/Low Statistics)
 
@@ -62,6 +85,19 @@ The pre-login matrix of every shipped theme has two hidden keys: `E` leaves the 
 
 - `RUN:SETLASTCALL`: set your own last-call date so new-scans start from it.
 - `RUN:LISTUSERS ASK`: list users matching part of a handle or a level (`50` is level 50 and above, `=50` exactly 50).
+
+## Mail
+
+- `RUN:ZIPPYMAIL` is Zippy mail: private mail without the subject prompt, sent with the subject `-----`.
+- `RUN:EMAILANNOUNCE` sets your mail announcement, up to five lines shown to anyone who starts a letter to you ("on vacation until Monday").
+- After a private letter is saved, the sender is asked `Return Receipt?` (the `notifyEMail` string). On yes, a "Return receipt" letter comes back once the recipient has read past it in `READPRIVMAIL`. Pending requests are kept in `data/mail_receipts.json`.
+- `RUN:CFG_QWKMAX` sets the caller's own QWK per-area cap.
+
+## Files
+
+- `RUN:FILEOPTIONS` lets an uploader (or a CoSysOp) make a file private to one caller (`privateFile` is what anyone else sees), give it a download password (asked with the `filePassword` string, stored hashed), and get a letter each time someone downloads it. Viewing and typing the file are held to the same rules. CoSysOps always pass.
+- `RUN:EXTRACTFILES` lists a ZIP's members and sends the picked ones as `EXTRACT.ZIP`.
+- `RUN:VIEWTRANSLOG` shows the transfer log. The daily log counts uploads and downloads from the same place.
 
 ## Random screens
 

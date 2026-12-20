@@ -18,6 +18,12 @@ import (
 // runSendPrivateMail handles sending private mail to another user.
 // It validates the recipient exists and sets the MSG_PRIVATE flag.
 func runSendPrivateMail(c *cmdCtx, args string) (*user.User, string, error) {
+	return sendPrivateMail(c, args, false)
+}
+
+// sendPrivateMail is SENDPRIVMAIL, and ZIPPYMAIL when zippy is set: no
+// subject prompt, the subject "-----".
+func sendPrivateMail(c *cmdCtx, _ string, zippy bool) (*user.User, string, error) {
 	e := c.e
 	s := c.s
 	terminal := c.terminal
@@ -116,11 +122,17 @@ func runSendPrivateMail(c *cmdCtx, args string) (*user.User, string, error) {
 		uiPause(1 * time.Second)
 		return nil, "", nil
 	}
+	if !toGroup {
+		e.showMailAnnouncement(c, recipientUser)
+	}
 
 	// Prompt for subject
 	titlePrompt := "|07Subject: |15"
-	var subject string
-	for {
+	subject := ""
+	if zippy {
+		subject = zippySubject
+	}
+	for !zippy {
 		if wErr := terminalio.WriteProcessedBytes(terminal, ansi.ReplacePipeCodes([]byte(titlePrompt)), outputMode); wErr != nil {
 			slog.Warn("failed to write subject prompt", "node", nodeNumber, "error", wErr)
 		}
@@ -238,6 +250,7 @@ func runSendPrivateMail(c *cmdCtx, args string) (*user.User, string, error) {
 	}
 	confirmMsg := ansi.ReplacePipeCodes([]byte(fmt.Sprintf("\r\n|02Private message sent to %s!|07\r\n", callerText(recipientUser.Handle))))
 	terminalio.WriteProcessedBytes(terminal, confirmMsg, outputMode)
+	e.askReadReceipt(c, privmailArea.ID, msgNum, currentUser, recipientUser, subject)
 	uiPause(1 * time.Second)
 
 	return nil, "", nil

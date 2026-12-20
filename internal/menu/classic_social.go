@@ -34,6 +34,12 @@ func init() {
 
 // registerClassicRunnables registers the classic ViSiON/2 commands.
 func registerClassicRunnables(registry map[string]RunnableFunc) {
+	registry["ZIPPYMAIL"] = runZippyMail
+	registry["EMAILANNOUNCE"] = runEmailAnnounce
+	registry["CFG_QWKMAX"] = runCfgQwkMax
+	registry["FILEOPTIONS"] = runFileOptions
+	registry["EXTRACTFILES"] = runExtractFiles
+	registry["VIEWTRANSLOG"] = runViewTransferLog
 	registry["TOPFIVE"] = runTopFive
 	registry["THISDAY"] = runThisDay
 	registry["DAILYLOG"] = runDailyLog

@@ -267,6 +267,12 @@ Features from the original ViSiON/2 that AXiS/3K brought back. Settings live in 
 | `SETLASTCALL` | none, or a date | Sets your own last-call date, `MM/DD/YY` or `T` for today, so the newscans show what is new since then (ViSiON/2 `AL`). | |
 | `WELCOME` | none | A random `WELCOME.1`, `WELCOME.2`... screen from the theme, else `WELCOME.ANS`, else nothing. | |
 | `MATRIXMAIL` | none | Matrix E-Mail: a caller who has not logged in leaves the SysOp a short private letter. Bound to the hidden `E` key on the pre-login matrix. | Pre-login |
+| `ZIPPYMAIL` | none | Zippy mail: `SENDPRIVMAIL` without the subject prompt; the letter goes out with the subject `-----`. | Needs a `PRIVMAIL` area |
+| `EMAILANNOUNCE` | none | Create, change or delete your mail announcement (up to 5 lines), shown to anyone who starts a letter to you. Prompt: the `eMailAnnouncement` string. | |
+| `CFG_QWKMAX` | none, or a number | Your own cap on messages per area in a QWK packet, `0` for the board's (`maxQwkPerArea` in `classic.json`; the lower of the two wins). | |
+| `FILEOPTIONS` | none | Asks for a file in the current area, then lets its uploader (or a CoSysOp) make it private to one caller, set or clear a download password, and turn download receipts on or off. | Uploader or CoSysOp+ |
+| `EXTRACTFILES` | none | Asks for a ZIP in the current area, lists its members, and downloads the ones picked (`1,3-5` or `*`) packed as `EXTRACT.ZIP` (64 MB at most). Private and passworded files are checked first. | Area download ACS |
+| `VIEWTRANSLOG` | none, an entry count (default 40), and/or part of a handle | The transfer log, newest first: date, upload or download, who, file, size, area. CoSysOps see everyone's; other callers only their own. | |
 | `MATRIXCHAT` | none | Matrix Chat: a caller who has not logged in pages the SysOp, with the ELIZA fallback. Bound to the hidden `P` key on the pre-login matrix. | Pre-login |
 
 ### Global slash commands

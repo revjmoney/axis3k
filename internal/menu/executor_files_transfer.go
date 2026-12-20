@@ -126,6 +126,19 @@ func (e *MenuExecutor) runTransferSend(s ssh.Session, terminal *term.Terminal, p
 	if len(paths) == 0 {
 		return 0, 0
 	}
+	// Private, passworded and over-budget files are dropped first.
+	paths, fileIDs, dropped := e.gateDownloads(s, terminal, account, paths, fileIDs, outputMode)
+	if len(paths) == 0 {
+		return 0, dropped
+	}
+	defer func() { failCount += dropped }()
+	afterSent := func(i int, path string) {
+		id := uuid.Nil
+		if i < len(fileIDs) {
+			id = fileIDs[i]
+		}
+		e.afterFileDownloaded(account, id, path, nodeNumber)
+	}
 
 	creditBytes := func(path string) {
 		if account != nil {
@@ -174,8 +187,9 @@ func (e *MenuExecutor) runTransferSend(s ssh.Session, terminal *term.Terminal, p
 				}
 			}
 		}
-		for _, path := range paths {
+		for i, path := range paths {
 			creditBytes(path)
+			afterSent(i, path)
 		}
 		return len(paths), 0
 	}
@@ -207,6 +221,7 @@ func (e *MenuExecutor) runTransferSend(s ssh.Session, terminal *term.Terminal, p
 		terminalio.WriteProcessedBytes(terminal, ansi.ReplacePipeCodes([]byte(fmt.Sprintf("|15[%d/%d]|07 |14%s|07: |02OK|07\r\n", i+1, len(paths), callerText(names[i])))), outputMode)
 		creditBytes(p)
 		successCount++
+		afterSent(i, p)
 		if i < len(fileIDs) && fileIDs[i] != uuid.Nil {
 			if err := e.FileMgr.IncrementDownloadCount(fileIDs[i]); err != nil {
 				slog.Warn("failed to increment download count", "node", nodeNumber, "fileID", fileIDs[i], "error", err)

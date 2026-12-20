@@ -173,6 +173,9 @@ func runReadPrivateMail(c *cmdCtx, args string) (*user.User, string, error) {
 	currentUser.CurrentMessageAreaID = originalAreaID
 	currentUser.CurrentMessageAreaTag = originalAreaTag
 
+	if sent := e.deliverReadReceipts(privmailArea.ID, currentUser); sent > 0 {
+		slog.Info("return receipts sent", "node", nodeNumber, "count", sent)
+	}
 	return updatedUser, nextMenu, err
 }
 
