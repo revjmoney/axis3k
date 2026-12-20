@@ -398,6 +398,7 @@ func inspectBoard(root string) doctorReport {
 	checkHandleCollisions(root, add)
 	checkQWKNet(configDir, serverCfg, serverErr, root, add)
 	checkV3Net(configDir, root, add)
+	checkDDNS(configDir, add)
 	checkFTNRuntime(ftnCfg, root, add)
 	if serverErr == nil {
 		checkIPLists(serverCfg, root, add)
@@ -666,6 +667,14 @@ func checkIPLists(cfg config.ServerConfig, root string, add func(string, doctorS
 	sshPath := filepath.Join(root, "configs", "ssh_host_rsa_key")
 	if info, err := os.Stat(sshPath); err == nil && info.Mode().Perm()&0o077 != 0 {
 		add("SSH host key permissions", doctorWarn, fmt.Sprintf("%s is accessible by group or other users (%04o)", sshPath, info.Mode().Perm()), "Restrict the host key to its owner, for example chmod 600 configs/ssh_host_rsa_key.")
+	}
+	// ddns.json holds the No-IP password once it is filled in; the shipped
+	// template has none, so a fresh install is not warned about it.
+	ddnsPath := config.DDNSConfigFile(filepath.Join(root, "configs"))
+	if ddnsCfg, err := config.LoadDDNSConfig(filepath.Dir(ddnsPath)); err == nil && ddnsCfg.HasCredentials() {
+		if info, err := os.Stat(ddnsPath); err == nil && info.Mode().Perm()&0o077 != 0 {
+			add("configs/ddns.json permissions", doctorWarn, fmt.Sprintf("file holds No-IP credentials and is accessible by group or other users (%04o)", info.Mode().Perm()), "Restrict it to the BBS operator, for example chmod 600 configs/ddns.json.")
+		}
 	}
 	for _, file := range []string{"ftn.json", "doors.json", "qwknet.json"} {
 		path := filepath.Join(root, "configs", file)
@@ -2126,4 +2135,29 @@ func jsonErrorLocation(data []byte, err error) string {
 		remaining = remaining[size:]
 	}
 	return fmt.Sprintf("line %d, column %d: %s", line, column, err)
+}
+
+// checkDDNS checks configs/ddns.json, the built-in No-IP dynamic DNS
+// updater. A missing file or the disabled template is fine.
+func checkDDNS(configDir string, add func(string, doctorSeverity, string, string)) {
+	path := config.DDNSConfigFile(configDir)
+	if _, err := os.Stat(path); err != nil {
+		return
+	}
+	cfg, err := config.LoadDDNSConfig(configDir)
+	if err != nil {
+		add("configs/ddns.json", doctorFail, err.Error(), "Fix the JSON in configs/ddns.json or set it up again from SysOp Setup > Dynamic DNS.")
+		return
+	}
+	checkUnknownTopLevelKeys(path, reflect.TypeOf(config.DDNSConfig{}), add)
+	problems := cfg.Problems()
+	for _, p := range problems {
+		add("dynamic DNS", doctorWarn, p, "Fix it in config (Dynamic DNS) or SysOp Setup > Dynamic DNS.")
+	}
+	switch {
+	case !cfg.Enabled:
+		add("dynamic DNS", doctorInfo, "the No-IP updater is off", "Turn it on in config (Dynamic DNS) or SysOp Setup > Dynamic DNS if the board needs a dynamic hostname.")
+	case len(problems) == 0:
+		add("dynamic DNS", doctorOK, fmt.Sprintf("No-IP updater on for %s, every %d minutes", strings.Join(cfg.Hostnames, ", "), int(cfg.Interval().Minutes())), "")
+	}
 }

@@ -89,6 +89,7 @@ type MenuExecutor struct {
 	V3NetCentral    V3NetCentralProvider          // V3Net Central: board directory and per-network state (nil if disabled)
 	Pager           SysopPager                    // WFC side of PAGESYSOP (nil = no console)
 	Nodelists       *ftn.NodelistIndex            // Compiled FTN nodelists (nil = netmail addresses are not looked up)
+	DDNS            DDNSController                // Built-in No-IP dynamic DNS updater (nil = not running in this process)
 
 	// SysopConsole is the live node view and control (who is on, kick,
 	// type-in, chat, pages, alerts, events) the in-BBS SysOp menu uses; nil

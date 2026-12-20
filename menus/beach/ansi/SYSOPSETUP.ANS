@@ -13,8 +13,8 @@
 [0;37;40m [0;36;40m³  [0;1;30;40m[[0;1;33;40mM[0;1;30;40m] [0;37;40mMenu Editor         [0;1;30;40mù [0;36;40mMenus, commands and lightbars                  ³[0m
 [0;37;40m [0;36;40m³  [0;1;30;40m[[0;1;33;40mF[0;1;30;40m] [0;37;40mFlag Editor         [0;1;30;40mù [0;36;40mAccess flags and their names                   ³[0m
 [0;37;40m [0;36;40m³  [0;1;30;40m[[0;1;33;40mP[0;1;30;40m] [0;37;40mChange Password     [0;1;30;40mù [0;36;40mSet a new SysOp terminal password              ³[0m
+[0;37;40m [0;36;40m³  [0;1;30;40m[[0;1;33;40mD[0;1;30;40m] [0;37;40mDynamic DNS (No-IP) [0;1;30;40mù [0;36;40mKeep the board's No-IP hostnames up to date    ³[0m
 [0;37;40m [0;36;40m³  [0;1;30;40m[[0;1;33;40mQ[0;1;30;40m] Back                ù Return to the SysOp hub                        [0;36;40m³[0m
-[0;37;40m [0;36;40m³                                                                           ³[0m
 [0;37;40m [0;36;40m³                                                                           ³[0m
 [0;37;40m [0;36;40mÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ[0m
 [0;37;40m [0;1;30;40mEvery editor asks for the SysOp terminal password first.[0m

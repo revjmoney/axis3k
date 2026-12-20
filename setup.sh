@@ -158,6 +158,78 @@ for template_file in templates/configs/*.json; do
     fi
 done
 
+# ddns.json holds the No-IP password once it is filled in: owner-only.
+[ -f configs/ddns.json ] && chmod 600 configs/ddns.json
+
+# json_escape prints $1 escaped for a JSON string value.
+json_escape() {
+    printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037'
+}
+
+# Optional No-IP dynamic DNS setup. Only asked on a terminal, so CI and
+# scripted installs never wait on it; the SysOp menu (SysOp Setup > Dynamic
+# DNS) and ./config can set it up any time later.
+if [ -t 0 ] && [ -t 1 ]; then
+    echo
+    printf "Configure No-IP Dynamic DNS (DDNS) now? [y/N]: "
+    read -r ddns_answer || ddns_answer=""
+    case "$ddns_answer" in
+        [yY]|[yY][eE][sS])
+            printf "  No-IP hostnames (comma-separated, e.g. myboard.hopto.org): "
+            read -r ddns_hosts || ddns_hosts=""
+            printf "  No-IP username or DDNS Key username: "
+            read -r ddns_user || ddns_user=""
+            printf "  No-IP password or DDNS Key password (hidden): "
+            stty -echo 2>/dev/null || true
+            IFS= read -r ddns_pass || ddns_pass=""
+            stty echo 2>/dev/null || true
+            echo
+            printf "  Check interval in minutes [15]: "
+            read -r ddns_interval || ddns_interval=""
+            case "$ddns_interval" in
+                ''|*[!0-9]*) ddns_interval=15 ;;
+            esac
+            [ "$ddns_interval" -lt 5 ] && ddns_interval=5
+            [ "$ddns_interval" -gt 1440 ] && ddns_interval=1440
+            ddns_list=""
+            for h in $(printf '%s' "$ddns_hosts" | tr ',;' '  '); do
+                h=$(printf '%s' "$h" | tr 'A-Z' 'a-z')
+                [ -n "$ddns_list" ] && ddns_list="$ddns_list, "
+                ddns_list="$ddns_list\"$(json_escape "$h")\""
+            done
+            ddns_enabled=false
+            if [ -n "$ddns_list" ] && [ -n "$ddns_user" ] && [ -n "$ddns_pass" ]; then
+                ddns_enabled=true
+            fi
+            (
+                umask 077
+                cat > configs/ddns.json.tmp <<DDNSEOF
+{
+  "enabled": $ddns_enabled,
+  "provider": "noip",
+  "hostnames": [$ddns_list],
+  "username": "$(json_escape "$ddns_user")",
+  "password": "$(json_escape "$ddns_pass")",
+  "intervalMinutes": $ddns_interval,
+  "ipCheckUrl": "https://api.ipify.org"
+}
+DDNSEOF
+            )
+            mv configs/ddns.json.tmp configs/ddns.json
+            chmod 600 configs/ddns.json
+            unset ddns_pass
+            if [ "$ddns_enabled" = true ]; then
+                echo "  Dynamic DNS saved to configs/ddns.json (owner-only); the BBS updates No-IP while it runs."
+            else
+                echo "  Saved to configs/ddns.json but left off: hostnames, username and password are all needed."
+            fi
+            ;;
+        *)
+            echo "  Skipped. Set it up later from SysOp Setup > Dynamic DNS or ./config."
+            ;;
+    esac
+fi
+
 # Copy template IP list files to configs/ if they don't exist
 for template_file in templates/configs/*.txt; do
     if [ -f "$template_file" ]; then

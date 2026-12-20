@@ -107,6 +107,7 @@
 * **NETWORKING**
 * [SSH Server](networking/ssh.md)
 * [Telnet Server](networking/telnet.md)
+* [Dynamic DNS (No-IP)](networking/dynamic-dns.md)
 * [WFC Sysop Console](how-to-guides/wfc-console.md)
 * [WFC: Snoop & Chat](how-to-guides/wfc-console.md#watching-a-node)
 

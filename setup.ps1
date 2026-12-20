@@ -277,6 +277,57 @@ if (-not (Test-Path "data\users\callnumber.json")) {
     [System.IO.File]::WriteAllText("$scriptRoot\data\users\callnumber.json", "1", $utf8NoBom)
 }
 
+# Optional No-IP dynamic DNS setup. Only asked in an interactive console with
+# real input, so CI and scripted installs never wait on it; the SysOp menu
+# (SysOp Setup > Dynamic DNS) and config.exe can set it up any time later.
+$ddnsTarget = Join-Path $configsDir "ddns.json"
+$interactive = [Environment]::UserInteractive -and -not [Console]::IsInputRedirected
+if ($interactive) {
+    Write-Host ""
+    $answer = Read-Host "Configure No-IP Dynamic DNS (DDNS) now? [y/N]"
+    if ($answer -match '^(y|yes)$') {
+        $hostsLine = Read-Host "  No-IP hostnames (comma-separated, e.g. myboard.hopto.org)"
+        $ddnsUser = (Read-Host "  No-IP username or DDNS Key username").Trim()
+        $securePass = Read-Host "  No-IP password or DDNS Key password (hidden)" -AsSecureString
+        $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePass)
+        try {
+            $ddnsPass = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
+        } finally {
+            [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+        }
+        $intervalText = Read-Host "  Check interval in minutes [15]"
+        $interval = 15
+        if ($intervalText -match '^\d+$') { $interval = [int]$intervalText }
+        if ($interval -lt 5) { $interval = 5 }
+        if ($interval -gt 1440) { $interval = 1440 }
+        $hostList = @($hostsLine -split '[,;\s]+' | Where-Object { $_ -ne "" } | ForEach-Object { $_.ToLowerInvariant() } | Select-Object -Unique)
+        $enabled = ($hostList.Count -gt 0) -and ($ddnsUser -ne "") -and ($ddnsPass -ne "")
+        $ddns = [ordered]@{
+            enabled         = $enabled
+            provider        = "noip"
+            hostnames       = $hostList
+            username        = $ddnsUser
+            password        = $ddnsPass
+            intervalMinutes = $interval
+            ipCheckUrl      = "https://api.ipify.org"
+        }
+        $json = ConvertTo-Json -InputObject $ddns -Depth 3
+        # UTF-8 without a byte order mark: the BBS's JSON reader rejects one.
+        [System.IO.File]::WriteAllText($ddnsTarget, $json + "`n", (New-Object System.Text.UTF8Encoding $false))
+        # Owner-only (plus SYSTEM and Administrators, for a BBS run as a
+        # service): the file holds the No-IP password.
+        & icacls $ddnsTarget /inheritance:r /grant:r "$($env:USERNAME):(R,W)" "*S-1-5-18:(F)" "*S-1-5-32-544:(F)" 2>&1 | Out-Null
+        $ddnsPass = $null
+        if ($enabled) {
+            Write-Host "  Dynamic DNS saved to configs\ddns.json; the BBS updates No-IP while it runs."
+        } else {
+            Write-Host "  Saved to configs\ddns.json but left off: hostnames, username and password are all needed."
+        }
+    } else {
+        Write-Host "  Skipped. Set it up later from SysOp Setup > Dynamic DNS or config.exe."
+    }
+}
+
 if (-not $BUNDLE) {
     # Build binaries
     Write-Host ""

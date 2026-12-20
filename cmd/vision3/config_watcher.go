@@ -158,6 +158,9 @@ func NewConfigWatcher(rootConfigPath, menuSetPath string, menuExecutor *menu.Men
 		{name: "ftn.json", path: filepath.Join(rootConfigPath, "ftn.json"), reload: cw.reloadFTNOrigins},
 		// Removing roles.json removes every role, so that reloads too.
 		{name: "roles.json", path: filepath.Join(rootConfigPath, "roles.json"), reload: cw.reloadRoles, reloadOnRemove: true},
+		// ddns.json goes straight to the running No-IP updater; removing it
+		// turns the updater off (the defaults).
+		{name: "ddns.json", path: config.DDNSConfigFile(rootConfigPath), reload: cw.reloadDDNS, reloadOnRemove: true},
 	}...)
 	cw.deferredTargets = []deferredTarget{
 		{
@@ -589,6 +592,21 @@ func (cw *ConfigWatcher) reloadDoors() {
 	// Update MenuExecutor's DoorRegistry atomically
 	cw.menuExecutor.SetDoorRegistry(newDoors)
 	slog.Info("doors.json reloaded", "count", len(newDoors))
+}
+
+// reloadDDNS hands ddns.json to the running dynamic DNS updater. A file
+// that does not parse is logged and the updater keeps its settings.
+func (cw *ConfigWatcher) reloadDDNS() {
+	if cw.menuExecutor == nil || cw.menuExecutor.DDNS == nil {
+		return
+	}
+	cfg, err := config.LoadDDNSConfig(cw.rootConfigPath)
+	if err != nil {
+		slog.Error("failed to reload ddns.json", "error", err)
+		return
+	}
+	cw.menuExecutor.DDNS.Reload(cfg)
+	slog.Info("ddns.json reloaded", "enabled", cfg.Enabled, "hostnames", cfg.HostnameList())
 }
 
 // reloadRoles reloads configs/roles.json (see loadRoles). A role removed

@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "provider": "noip",
+  "hostnames": [],
+  "username": "",
+  "password": "",
+  "intervalMinutes": 15,
+  "ipCheckUrl": "https://api.ipify.org"
+}

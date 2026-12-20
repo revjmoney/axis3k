@@ -282,6 +282,7 @@ Caller-facing. The stock main menu binds `V3NETCENTRAL` to `/V` and the word `CE
 | `SYSOPRELOAD` | none | Asks the board to reload its config files now, with an optional forced reload. | SysOp |
 | `SYSOPFILEIMPORT` | none | Interactive batch import: a folder, a file area, then options (move or copy, FILES.BBS, keep dates, ZipLab scan, dry run first). ZipLab tests and virus-scans every file with a live progress line, then shows a summary; after a dry run it asks before the real import. Infected or damaged files are never added and never deleted from the folder. | SysOp |
 | `SYSOPZIPLAB` | none | ZipLab status and switches: ZipLab on or off, the virus scan step and scanning uploads. | SysOp |
+| `SYSOPDDNS` | none | Built-in No-IP dynamic DNS: live status, update now, on/off, hostnames, username and password, check interval. Saves `configs/ddns.json` (owner-only) and applies it without a restart. Asks for the SysOp terminal password first. | SysOp, plus the terminal password |
 | `SPONSORMENU` | none | Sponsor menu for the current message area: edit the area, step through sponsored areas, reorder. | Area sponsor, or CoSysOp+ |
 | `SPONSOREDITAREA` | none | Field editor for the current message area. Tag, base path, type, echo and network fields need CoSysOp+. | Area sponsor, or CoSysOp+ |
 

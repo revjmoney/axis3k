@@ -139,6 +139,7 @@ func (e *MenuExecutor) newView(forTheme, dir string, theme *config.ThemeConfig) 
 		SysopConsole:    e.SysopConsole,
 		SysopSnoop:      e.SysopSnoop,
 		Nodelists:       e.Nodelists,
+		DDNS:            e.DDNS,
 		parent:          e,
 		forTheme:        forTheme,
 	}

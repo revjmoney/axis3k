@@ -284,6 +284,7 @@ func registerAppRunnables(registry map[string]RunnableFunc) { // Use local Runna
 	registry["SYSOPRELOAD"] = runSysopReload                         // Ask the board to re-read its config
 	registry["SYSOPFILEIMPORT"] = runSysopFileImport                 // Interactive batch file import with ZipLab scanning
 	registry["SYSOPZIPLAB"] = runSysopZipLab                         // ZipLab status and quick toggles
+	registry["SYSOPDDNS"] = runSysopDDNS                             // No-IP dynamic DNS status, forced update and settings
 	registry["V3NETSTATUS"] = runV3NetStatus                         // V3Net networking status display
 	registry["V3NETAREAS"] = runV3NetAreas                           // V3Net area subscriptions
 	registry["V3NETPROPOSE"] = runV3NetPropose                       // V3Net propose new area

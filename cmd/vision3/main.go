@@ -31,6 +31,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/chat"
 	"github.com/ViSiON-3/vision-3-bbs/internal/conference"
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
+	"github.com/ViSiON-3/vision-3-bbs/internal/ddns"
 	"github.com/ViSiON-3/vision-3-bbs/internal/file"
 	"github.com/ViSiON-3/vision-3-bbs/internal/ftn"
 	"github.com/ViSiON-3/vision-3-bbs/internal/logging"
@@ -2145,6 +2146,24 @@ func main() {
 	// Compiled by v3mail toss as each network's nodelist arrives; reloaded
 	// as the files change.
 	menuExecutor.Nodelists = ftn.NewNodelistIndex(ftn.NodelistDir(dataPath))
+
+	// Built-in No-IP dynamic DNS updater. It always runs, idling while
+	// ddns.json has it off, so turning it on from SysOp Setup or the config
+	// editor takes effect without a restart.
+	ddnsConfig, ddnsCfgErr := config.LoadDDNSConfig(rootConfigPath)
+	if ddnsCfgErr != nil {
+		slog.Error("failed to load ddns.json; dynamic DNS stays off until it is fixed", "error", ddnsCfgErr)
+	}
+	ddnsService := ddns.New(ddnsConfig, ddns.Options{})
+	ddnsService.Start(context.Background())
+	defer func() {
+		slog.Info("shutting down dynamic DNS updater")
+		ddnsService.Stop()
+	}()
+	menuExecutor.DDNS = ddnsService
+	if ddnsConfig.Enabled {
+		slog.Info("dynamic DNS updater enabled", "provider", ddnsConfig.Provider, "hostnames", ddnsConfig.HostnameList(), "interval", ddnsConfig.Interval())
+	}
 
 	// Initialize configuration file watcher for hot reload
 	var serverConfigMu sync.RWMutex

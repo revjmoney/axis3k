@@ -6,6 +6,7 @@ Configure server access and inter-BBS message networking.
 
 - **[SSH Server](networking/ssh.md)** — pure-Go SSH server: setup, IPv6 hosts, host keys, legacy algorithms for retro clients
 - **[Telnet Server](networking/telnet.md)** — Telnet server setup, terminal detection and protocol details
+- **[Dynamic DNS (No-IP)](networking/dynamic-dns.md)** — built-in No-IP updater that keeps the board's hostnames pointed at its public IP
 - **[WFC Sysop Console](how-to-guides/wfc-console.md)** — watch, chat with and manage callers remotely over the SSH server
 
 ## Message Networking

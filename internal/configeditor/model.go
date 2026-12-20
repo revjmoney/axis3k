@@ -379,6 +379,7 @@ func New(configPath string) (Model, error) {
 		{"A", "Login Sequence"},
 		{"B", "ZipLab Upload Processing"},
 		{"C", "Theme"},
+		{"D", "Dynamic DNS (No-IP)"},
 		{"Q", "Quit Program"},
 	}
 
@@ -740,7 +741,13 @@ func (m Model) selectTopMenuItem() (Model, tea.Cmd) {
 		m.mode = modeSysConfigMenu
 		m.sysMenuCursor = 0
 		return m, nil
-	case 13: // Quit
+	case 13: // Dynamic DNS (No-IP)
+		m.sysMenuItems = ddnsMenuItems()
+		m.sysMenuTitle = "Dynamic DNS (No-IP)"
+		m.mode = modeSysConfigMenu
+		m.sysMenuCursor = 0
+		return m, nil
+	case 14: // Quit
 		return m.tryExit()
 	}
 	return m, nil

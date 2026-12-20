@@ -185,6 +185,14 @@ func (m *Model) saveAll() bool {
 			return false
 		}
 	}
+	// ddns.json is written once it exists or differs from the shipped,
+	// disabled defaults; SaveDDNSConfig keeps it owner-only.
+	if fileExists(config.DDNSConfigFile(m.configPath)) || !reflect.DeepEqual(m.configs.DDNS.Normalized(), config.DefaultDDNSConfig()) {
+		if err := config.SaveDDNSConfig(m.configPath, m.configs.DDNS); err != nil {
+			m.message = fmt.Sprintf("SAVE ERROR: %v", err)
+			return false
+		}
+	}
 	if m.configs.Theme != m.configs.themeSaved {
 		c, err := saveTheme(m.configs.themeSet, &m.configs.themeSaved, &m.configs.Theme)
 		if err != nil {
