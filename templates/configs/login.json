@@ -33,5 +33,9 @@
     },
     {
         "command": "CHECKNUV"
+    },
+    {
+        "command": "RANDOMRUMOR",
+        "pause_after": true
     }
 ]
