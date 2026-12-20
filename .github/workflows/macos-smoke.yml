@@ -1,0 +1,219 @@
+name: macOS Smoke Test
+
+# Manual check that a fresh checkout sets up, builds and boots on macOS:
+# ./setup.sh, the built programs, ./vision3 -doctor, and a telnet/SSH boot.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-smoke:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Runner info
+        run: |
+          sw_vers
+          uname -a
+          bash --version | head -1
+          go version
+
+      - name: Run setup.sh
+        run: |
+          ./setup.sh 2>&1 | tee setup-smoke.log
+          test "${PIPESTATUS[0]}" -eq 0
+          # On a fresh checkout, setup.sh tries to write the SSH host key before
+          # it creates configs/, so the first run leaves the key missing and the
+          # BBS then refuses to start. A second run finds configs/ and writes it.
+          if [ ! -f configs/ssh_host_rsa_key ]; then
+            echo "::warning::setup.sh finished but configs/ssh_host_rsa_key is missing; running setup.sh again"
+            ./setup.sh 2>&1 | tee setup-smoke-2.log
+            test "${PIPESTATUS[0]}" -eq 0
+          fi
+          test -f configs/ssh_host_rsa_key || { echo "::error::SSH host key still missing after setup.sh"; exit 1; }
+          echo "SSH host key present"
+
+      - name: Verify built programs
+        run: |
+          fail=0
+          for bin in vision3 helper v3mail strings ue config menuedit wfc; do
+            if [ -x "$bin" ]; then
+              echo "OK      $bin ($(file -b "$bin"))"
+            else
+              echo "::error::$bin is missing or not executable"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: vision3 -doctor
+        run: |
+          set +e
+          ./vision3 -doctor 2>&1 | tee doctor-smoke.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "doctor exit code: $rc"
+          if [ "$rc" -eq 0 ]; then
+            echo "doctor: clean"
+            exit 0
+          fi
+          # Exit 2 means doctor found failures. A fresh checkout currently
+          # reports the adult-area FLAG:xxx entries in every theme, because
+          # templates/configs/roles.json does not declare the xxx flag. Those
+          # are known and do not stop the board from starting; any other
+          # failure fails this step.
+          if ! grep -q 'NEEDS ATTENTION\|ALL CHECKS\|passed' doctor-smoke.log; then
+            echo "::error::doctor did not finish its report (exit $rc)"
+            exit 1
+          fi
+          other=$(grep '\[FAIL\]' doctor-smoke.log | grep -v 'FLAG:xxx' || true)
+          if [ -n "$other" ]; then
+            echo "::error::doctor reported failures other than the known FLAG:xxx entries"
+            echo "$other"
+            exit 1
+          fi
+          echo "::warning::doctor exit $rc: only the known FLAG:xxx adult-area findings ($(grep -c 'FLAG:xxx' doctor-smoke.log | tr -d ' ') lines)"
+
+      - name: Boot vision3 and smoke-test telnet and SSH
+        run: |
+          telnet_port=$(python3 -c 'import json;print(json.load(open("configs/config.json")).get("telnetPort", 2323))')
+          ssh_port=$(python3 -c 'import json;print(json.load(open("configs/config.json")).get("sshPort", 2222))')
+          echo "telnet port $telnet_port, SSH port $ssh_port"
+          ./vision3 > vision3-smoke.log 2>&1 &
+          pid=$!
+          echo "$pid" > vision3-smoke.pid
+
+          wait_port() {
+            python3 - "$1" "$2" <<'PY'
+          import socket, sys, time
+          port, pid = int(sys.argv[1]), int(sys.argv[2])
+          import os
+          deadline = time.time() + 15
+          while time.time() < deadline:
+              try:
+                  os.kill(pid, 0)
+              except ProcessLookupError:
+                  print(f"vision3 exited before port {port} opened")
+                  sys.exit(1)
+              try:
+                  socket.create_connection(("127.0.0.1", port), timeout=1).close()
+                  print(f"port {port} accepting connections")
+                  sys.exit(0)
+              except OSError:
+                  time.sleep(0.5)
+          print(f"nothing listening on port {port} after 15s")
+          sys.exit(1)
+          PY
+          }
+          wait_port "$telnet_port" "$pid"
+          wait_port "$ssh_port" "$pid"
+
+          python3 - "$telnet_port" <<'PY'
+          import socket, sys
+          s = socket.create_connection(("127.0.0.1", int(sys.argv[1])), timeout=10)
+          s.settimeout(10)
+          data = b""
+          try:
+              while len(data) < 3:
+                  chunk = s.recv(4096)
+                  if not chunk:
+                      break
+                  data += chunk
+          except socket.timeout:
+              pass
+          s.close()
+          if not data:
+              print("::error::telnet connected but sent no data")
+              sys.exit(1)
+          print(f"telnet: received {len(data)} byte(s): {data[:64]!r}")
+          if 255 in data:
+              print("telnet: IAC negotiation present")
+          PY
+
+          python3 - "$ssh_port" <<'PY'
+          import socket, sys
+          s = socket.create_connection(("127.0.0.1", int(sys.argv[1])), timeout=10)
+          s.settimeout(10)
+          data = b""
+          try:
+              while b"\n" not in data:
+                  chunk = s.recv(256)
+                  if not chunk:
+                      break
+                  data += chunk
+          except socket.timeout:
+              pass
+          s.close()
+          banner = data.split(b"\n", 1)[0].decode("ascii", "replace").strip()
+          print(f"SSH banner: {banner!r}")
+          if not banner.startswith("SSH-2.0-"):
+              print("::error::SSH port did not send an SSH-2.0 banner")
+              sys.exit(1)
+          PY
+
+      - name: Stop vision3 and check its log
+        if: always()
+        run: |
+          fail=0
+          if [ -f vision3-smoke.pid ]; then
+            pid=$(cat vision3-smoke.pid)
+            if kill -0 "$pid" 2>/dev/null; then
+              kill -TERM "$pid"
+              for _ in $(seq 1 20); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 0.5
+              done
+              if kill -0 "$pid" 2>/dev/null; then
+                echo "::error::vision3 did not exit after SIGTERM"
+                kill -KILL "$pid" || true
+                fail=1
+              else
+                echo "vision3 stopped cleanly on SIGTERM"
+              fi
+            else
+              echo "::error::vision3 was not running at the end of the smoke test"
+              fail=1
+            fi
+            wait "$pid" 2>/dev/null || true
+          fi
+          if [ -f vision3-smoke.log ]; then
+            echo "----- vision3 log (without the ACS string notices) -----"
+            grep -v 'ACS string problem' vision3-smoke.log || true
+            echo "---------------------------------------------------------"
+            for marker in "telnet server ready" "SSH server ready" "AXiS/3K BBS running"; do
+              if grep -q "$marker" vision3-smoke.log; then
+                echo "log has: $marker"
+              else
+                echo "::error::vision3 log is missing '$marker'"
+                fail=1
+              fi
+            done
+            if grep -nE 'panic:|fatal error:' vision3-smoke.log; then
+              echo "::error::vision3 log contains a panic or fatal error"
+              fail=1
+            fi
+          fi
+          exit $fail
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## macOS smoke test"
+            echo
+            echo "- Runner: $(sw_vers -productVersion) $(uname -m), $(go version)"
+            for bin in vision3 helper v3mail strings ue config menuedit wfc; do
+              [ -x "$bin" ] && echo "- built: $bin" || echo "- MISSING: $bin"
+            done
+            [ -f doctor-smoke.log ] && echo "- doctor: $(grep -E 'passed' doctor-smoke.log | tail -1 | sed 's/^ *//')"
+            [ -f vision3-smoke.log ] && grep -q 'AXiS/3K BBS running' vision3-smoke.log && echo "- vision3 booted and served telnet and SSH" || echo "- vision3 did not report running"
+          } >> "$GITHUB_STEP_SUMMARY"
