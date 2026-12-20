@@ -1,5 +1,13 @@
 <!-- _sidebar.md — flat structure: no nested ul = no Docsify collapsing -->
 
+* **AXiS/3K**
+* [AXiS/3K by Rev. J. Money](axis3k/README.md)
+* [Themes](axis3k/themes.md)
+* [AXiS/3K SysOp Menu](axis3k/sysop-menu.md)
+* [Web Page & Web Terminal](axis3k/web-page.md)
+* [Shop Tools](axis3k/shop-tools.md)
+* [RadNet & AXIS Import](axis3k/radnet-and-import.md)
+
 * **GETTING STARTED**
 * [Overview](getting-started/README.md)
 * [Installation](getting-started/installation.md)
@@ -23,6 +31,7 @@
 * [QWK Network Wizard](messages/qwk-networking.md#joining-a-network-with-the-wizard)
 * [Menus](configuration/configuration.md#menu-configuration)
 * [Theme](configuration/configuration.md#theme-configuration)
+* [AXiS/3K Themes](axis3k/themes.md)
 * [Oneliners](configuration/configuration.md#onelinersjson)
 * [SSH Host Keys](configuration/configuration.md#ssh-host-keys)
 * [Serial Modems](configuration/modems.md)
@@ -54,6 +63,7 @@
 * [User Management](users/user-management.md)
 * [Time Limits](users/user-management.md#time-limits)
 * [Admin Menu](users/admin-menu.md)
+* [AXiS/3K SysOp Menu](axis3k/sysop-menu.md)
 * [User Editor](users/user-editor.md)
 * [Login Sequence](users/login-sequence.md)
 * [New User Voting (NUV)](users/nuv.md)
@@ -107,6 +117,7 @@
 * **NETWORKING**
 * [SSH Server](networking/ssh.md)
 * [Telnet Server](networking/telnet.md)
+* [Web Page & Web Terminal](axis3k/web-page.md)
 * [Dynamic DNS (No-IP)](networking/dynamic-dns.md)
 * [WFC Sysop Console](how-to-guides/wfc-console.md)
 * [WFC: Snoop & Chat](how-to-guides/wfc-console.md#watching-a-node)

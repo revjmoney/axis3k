@@ -694,6 +694,12 @@ The two page settings are picked up on config reload without a restart. See
 [Pages](how-to-guides/wfc-console.md#pages) for what the caller and the sysop
 see.
 
+`publicHost` (empty by default) is the name callers dial, for example
+`axis3k.hopto.org`. The [web page on the telnet port](axis3k/web-page.md) shows
+it as the address to call; empty shows the address the browser used.
+`webTerminalOff` (off unless `true`) removes the web page's **LOG IN** tab,
+the browser terminal.
+
 `shopVouch` (off unless set to `true` in config.json) adds two yes/no
 questions to signup, after the location: "Do you own a CNC machine (router,
 mill, lathe, laser or 3D printer)?" and "Are you a RotatoCAM Pro user?". A yes
@@ -1362,8 +1368,10 @@ templates, menus and colours together. The board runs the theme named by
 "theme": { "name": "v3" }
 ```
 
-- **Default.** With `theme` or `name` left out, the theme is `v3`, the set
-  AXiS/3K ships. An existing `config.json` needs no change.
+- **Default.** A new AXiS/3K install gets `templates/configs/config.json`,
+  which selects the `axis3k` theme. With `theme` or `name` left out, the
+  theme is `v3`, the ViSiON/3 set. An existing `config.json` needs no
+  change. See [Themes](axis3k/themes.md) for the themes AXiS/3K ships.
 - **Where files come from.** Theme `<name>` is read from `menus/<name>/`,
   with your local changes in `menus.d/<name>/` searched first, file by file
   (see [Customising menus](menus/menu-system.md#customising-menus-without-losing-your-changes)).
@@ -1439,6 +1447,14 @@ is the default, for a caller who hasn't picked one.
 - **Limits.** Toasts and split-screen sysop chat use the board's theme. An
   edit to a caller's theme's `theme.json` reaches them when they next log in
   or pick another theme; the board's own theme reloads straight away, as before.
+
+- **Restricted themes (AXiS/3K).** `theme.restricted` maps a theme name to the
+  ACS a caller must pass to choose it, for example
+  `"restricted": { "inferno": "s50" }`. A theme not listed, or listed with an
+  empty ACS, is open to every caller who may choose themes. A caller who
+  doesn't pass a saved theme's ACS sees the board's theme; the saved choice is
+  kept. The board's own theme is never restricted. See
+  [Themes](axis3k/themes.md).
 
 ### Board Colour Overrides
 

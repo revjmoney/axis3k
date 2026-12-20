@@ -1,0 +1,68 @@
+name: SysOp Docs on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/sysop/**'
+      - 'docs/favicon.ico'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage the SysOp docs
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/sysop
+          cp -R docs/sysop/. _site/sysop/
+          if [ -f docs/favicon.ico ]; then cp docs/favicon.ico _site/favicon.ico; fi
+          # GitHub Pages runs Jekyll unless told not to, and Jekyll skips
+          # files that start with an underscore, such as _sidebar.md.
+          touch _site/.nojekyll _site/sysop/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+              <meta charset="UTF-8">
+              <meta http-equiv="refresh" content="0; url=./sysop/#/">
+              <link rel="canonical" href="./sysop/">
+              <link rel="icon" href="favicon.ico" type="image/x-icon">
+              <title>AXiS/3K / JMSCNC SysOp Docs</title>
+              <script>location.replace('./sysop/#/' + location.hash.replace(/^#\/?/, ''));</script>
+          </head>
+          <body>
+              <p><a href="./sysop/#/">AXiS/3K / JMSCNC SysOp Docs</a></p>
+          </body>
+          </html>
+          HTML
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

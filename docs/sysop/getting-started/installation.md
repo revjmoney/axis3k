@@ -2,7 +2,7 @@
 
 > **Current Version: v0.9.8** · [jmscnc.com](https://jmscnc.com)
 >
-> ⚠️ **Early Development:** AXiS/3K is under active development and not yet feature-complete. Expect rough edges and missing features. Use at your own risk. Check the [releases page](https://github.com/ViSiON-3/vision-3-bbs/releases) and the [README](https://github.com/ViSiON-3/vision-3-bbs) for the current status of features.
+> ⚠️ **Early Development:** AXiS/3K is under active development and not yet feature-complete. Expect rough edges and missing features. Use at your own risk. Check the [releases page](https://github.com/revjmoney/axis3k/releases) and the [README](https://github.com/revjmoney/axis3k) for the current status of features.
 
 ---
 
@@ -119,7 +119,7 @@ Then start the board.
 .\vision3.exe
 ```
 
-The server listens on port 2222 (SSH) and 2323 (Telnet) by default.
+The server listens on port 2222 (SSH) and 2323 (Telnet) by default. The telnet port also serves the [web page and web terminal](axis3k/web-page.md). The live AXiS/JMSCNC board uses port 2322 for telnet and the web page (`axis3k.hopto.org:2322`).
 
 To start the BBS automatically at boot on Linux, see
 [Running as a systemd Service](how-to-guides/systemd-service.md).

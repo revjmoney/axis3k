@@ -412,3 +412,9 @@ A key difference between the two protocols:
 - Linemode: RFC 1184 (Telnet Linemode Option)
 - SyncTerm: <https://syncterm.bbsdev.net/>
 - gliderlabs/ssh: <https://github.com/gliderlabs/ssh>
+
+## Web requests on the telnet port
+
+AXiS/3K answers a browser that opens the telnet port with a public web page
+(who's online and how to call in) and a **LOG IN** tab that calls the board
+from the browser. See [Web Page and Web Terminal](axis3k/web-page.md).

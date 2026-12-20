@@ -64,6 +64,7 @@ Under Docker the directory is the `ziplab/` volume. The image carries the shippe
 | Patterns file | `REMOVE.TXT` | Filenames to strip, one per line. Exact names, case-insensitive; lines starting with `;` are comments. |
 | Comment file | `ZCOMMENT.TXT` | Text set as the archive comment. |
 | Include file | `BBS.AD` | Added to every archive under its own filename. |
+| AXiS/3K ad | `AXIS3K.BBS` | The shipped include file (`includeFile.filePath` in `ziplab.json`): the AXiS/3K ad added to processed archives. |
 
 Ad files are removed from the extracted copy of every format, but from the uploaded archive itself only for ZIP.
 
