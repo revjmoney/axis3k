@@ -112,6 +112,9 @@ if [ "$(uname)" = "Darwin" ]; then
     done
 fi
 
+# The host key is written into configs/, which a fresh checkout doesn't have yet.
+mkdir -p configs
+
 # Check if SSH host key exists
 if [ ! -f "configs/ssh_host_rsa_key" ]; then
     echo "Generating SSH host key (RSA)..."

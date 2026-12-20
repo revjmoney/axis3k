@@ -31,15 +31,7 @@ jobs:
         run: |
           ./setup.sh 2>&1 | tee setup-smoke.log
           test "${PIPESTATUS[0]}" -eq 0
-          # On a fresh checkout, setup.sh tries to write the SSH host key before
-          # it creates configs/, so the first run leaves the key missing and the
-          # BBS then refuses to start. A second run finds configs/ and writes it.
-          if [ ! -f configs/ssh_host_rsa_key ]; then
-            echo "::warning::setup.sh finished but configs/ssh_host_rsa_key is missing; running setup.sh again"
-            ./setup.sh 2>&1 | tee setup-smoke-2.log
-            test "${PIPESTATUS[0]}" -eq 0
-          fi
-          test -f configs/ssh_host_rsa_key || { echo "::error::SSH host key still missing after setup.sh"; exit 1; }
+          test -f configs/ssh_host_rsa_key || { echo "::error::setup.sh did not create configs/ssh_host_rsa_key"; exit 1; }
           echo "SSH host key present"
 
       - name: Verify built programs
@@ -62,26 +54,18 @@ jobs:
           rc=${PIPESTATUS[0]}
           set -e
           echo "doctor exit code: $rc"
+          # doctor exits 0 with no findings, 1 when it reports only warnings,
+          # and 2 when it reports failures. A fresh setup always has warnings
+          # (the default sysop password, DOS doors that are not installed, and
+          # config file permissions), so exit 1 with 0 failures passes here.
           if [ "$rc" -eq 0 ]; then
             echo "doctor: clean"
-            exit 0
-          fi
-          # Exit 2 means doctor found failures. A fresh checkout currently
-          # reports the adult-area FLAG:xxx entries in every theme, because
-          # templates/configs/roles.json does not declare the xxx flag. Those
-          # are known and do not stop the board from starting; any other
-          # failure fails this step.
-          if ! grep -q 'NEEDS ATTENTION\|ALL CHECKS\|passed' doctor-smoke.log; then
-            echo "::error::doctor did not finish its report (exit $rc)"
+          elif [ "$rc" -eq 1 ] && grep -q '·  0 failure(s)' doctor-smoke.log; then
+            echo "::warning::doctor exit 1: warnings only, 0 failures"
+          else
+            echo "::error::vision3 -doctor exited $rc"
             exit 1
           fi
-          other=$(grep '\[FAIL\]' doctor-smoke.log | grep -v 'FLAG:xxx' || true)
-          if [ -n "$other" ]; then
-            echo "::error::doctor reported failures other than the known FLAG:xxx entries"
-            echo "$other"
-            exit 1
-          fi
-          echo "::warning::doctor exit $rc: only the known FLAG:xxx adult-area findings ($(grep -c 'FLAG:xxx' doctor-smoke.log | tr -d ' ') lines)"
 
       - name: Boot vision3 and smoke-test telnet and SSH
         run: |

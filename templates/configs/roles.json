@@ -5,5 +5,11 @@
             "description": "Reviews new accounts and approves them",
             "permissions": ["users.validate"]
         }
+    ],
+    "flags": [
+        {
+            "name": "xxx",
+            "description": "Adult access; shows the adult area and adult doors"
+        }
     ]
 }
