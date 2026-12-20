@@ -238,7 +238,7 @@ func TestSwitchTheme(t *testing.T) {
 // theme runs without it; this list is the reminder.
 func TestNewViewCopiesEveryField(t *testing.T) {
 	copied := []string{
-		"AssetsPath", "ChatLeaves", "ConferenceMgr", "ConfigPath", "DDNS", "FileMgr", "IPLockoutCheck",
+		"AssetsPath", "ChatLeaves", "ConferenceMgr", "ConfigPath", "DDNS", "Discord", "FileMgr", "IPLockoutCheck",
 		"MenuSetPath", "MessageMgr", "Nodelists", "OneLiners", "Pager", "RootAssetsPath",
 		"RootConfigPath", "RunRegistry", "SessionRegistry", "SysopConsole", "SysopSnoop", "V3NetCentral",
 		"V3NetReload", "V3NetStatus",

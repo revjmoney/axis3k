@@ -380,6 +380,7 @@ func New(configPath string) (Model, error) {
 		{"B", "ZipLab Upload Processing"},
 		{"C", "Theme"},
 		{"D", "Dynamic DNS (No-IP)"},
+		{"E", "Discord Webhook"},
 		{"Q", "Quit Program"},
 	}
 
@@ -747,7 +748,13 @@ func (m Model) selectTopMenuItem() (Model, tea.Cmd) {
 		m.mode = modeSysConfigMenu
 		m.sysMenuCursor = 0
 		return m, nil
-	case 14: // Quit
+	case 14: // Discord Webhook
+		m.sysMenuItems = discordMenuItems()
+		m.sysMenuTitle = "Discord Webhook"
+		m.mode = modeSysConfigMenu
+		m.sysMenuCursor = 0
+		return m, nil
+	case 15: // Quit
 		return m.tryExit()
 	}
 	return m, nil

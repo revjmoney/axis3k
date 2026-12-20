@@ -237,6 +237,13 @@ type User struct {
 	// is sent. Session-owned, like IntroPending.
 	WelcomePending bool `json:"welcomePending,omitempty"`
 
+	// ApplicationPending is set at signup and cleared once the caller has
+	// completed the required new-user application (InfoForms). An
+	// auto-validated signup is validated straight away, and the required
+	// forms used to be asked only of unvalidated callers, so this keeps the
+	// application mandatory for new users. Session-owned, like WelcomePending.
+	ApplicationPending bool `json:"applicationPending,omitempty"`
+
 	// APIDevices are the phones paired with the QWK API (see api_devices.go).
 	// Owned by the BBS: ./ue does not edit them, so they are not part of the
 	// external-edit merge. Only the UserMgr device methods change them, and

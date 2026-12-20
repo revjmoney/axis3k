@@ -160,6 +160,8 @@ done
 
 # ddns.json holds the No-IP password once it is filled in: owner-only.
 [ -f configs/ddns.json ] && chmod 600 configs/ddns.json
+# discord.json holds the Discord webhook URL once it is filled in: owner-only.
+[ -f configs/discord.json ] && chmod 600 configs/discord.json
 
 # json_escape prints $1 escaped for a JSON string value.
 json_escape() {

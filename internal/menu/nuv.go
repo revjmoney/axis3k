@@ -2,7 +2,9 @@ package menu
 
 import (
 	"encoding/json"
+
 	"fmt"
+	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -493,4 +495,16 @@ func nuvVoteOn(e *MenuExecutor, s ssh.Session, terminal *term.Terminal,
 			e.writeString(terminal, outputMode, votePrompt)
 		}
 	}
+}
+
+// nuvFullLevel is the level a candidate reaches when voted up: nuvLevel, or
+// regularUserLevel when nuvLevel is not set.
+func nuvFullLevel(cfg config.ServerConfig) int {
+	if cfg.NUVLevel > 0 {
+		return cfg.NUVLevel
+	}
+	if cfg.RegularUserLevel > 0 {
+		return cfg.RegularUserLevel
+	}
+	return 10
 }

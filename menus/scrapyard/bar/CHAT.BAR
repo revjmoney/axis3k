@@ -1,0 +1,6 @@
+; AXIS/3K: v3 lightbars at the AXIS art's places. X,Y,Hi,Reg,Key,Unused,Text
+2,10,96,14,P,UNUSED, (P) SysOp Page               
+2,11,96,14,V,UNUSED, (V) V3Net Chat               
+2,12,96,14,L,UNUSED, (L) Local Group Chat         
+2,13,96,14,D,UNUSED, (D) Post to Discord          
+2,14,96,14,Q,UNUSED, (Q) Main Menu                

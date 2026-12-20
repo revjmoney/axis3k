@@ -241,6 +241,7 @@ func registerAppRunnables(registry map[string]RunnableFunc) { // Use local Runna
 	registry["CHAT"] = runChat
 	registry["PAGE"] = runPage
 	registry["PAGESYSOP"] = runPageSysop               // Page the SysOp: WFC alert, countdown, split-screen chat
+	registry["DISCORDPOST"] = runDiscordPost           // Push a message to the board Discord webhook (level 50+)
 	registry["SPONSORMENU"] = runSponsorMenu           // Sponsor menu (% key in Messages Menu)
 	registry["SPONSOREDITAREA"] = runSponsorEditArea   // Edit current message area fields
 	registry["PRINTNEWS"] = runPrintNews               // Display news new since last login (login sequence)

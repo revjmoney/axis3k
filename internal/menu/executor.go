@@ -14,6 +14,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
 	"github.com/ViSiON-3/vision-3-bbs/internal/conference"
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
+	"github.com/ViSiON-3/vision-3-bbs/internal/discord"
 	"github.com/ViSiON-3/vision-3-bbs/internal/file"
 	"github.com/ViSiON-3/vision-3-bbs/internal/ftn"
 	"github.com/ViSiON-3/vision-3-bbs/internal/message"
@@ -90,6 +91,7 @@ type MenuExecutor struct {
 	Pager           SysopPager                    // WFC side of PAGESYSOP (nil = no console)
 	Nodelists       *ftn.NodelistIndex            // Compiled FTN nodelists (nil = netmail addresses are not looked up)
 	DDNS            DDNSController                // Built-in No-IP dynamic DNS updater (nil = not running in this process)
+	Discord         *discord.Client               // Discord webhook posts (nil = not running in this process)
 
 	// SysopConsole is the live node view and control (who is on, kick,
 	// type-in, chat, pages, alerts, events) the in-BBS SysOp menu uses; nil

@@ -32,6 +32,7 @@ import (
 	"github.com/ViSiON-3/vision-3-bbs/internal/conference"
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"github.com/ViSiON-3/vision-3-bbs/internal/ddns"
+	"github.com/ViSiON-3/vision-3-bbs/internal/discord"
 	"github.com/ViSiON-3/vision-3-bbs/internal/file"
 	"github.com/ViSiON-3/vision-3-bbs/internal/ftn"
 	"github.com/ViSiON-3/vision-3-bbs/internal/logging"
@@ -1795,6 +1796,10 @@ func sessionHandler(s ssh.Session) {
 	if currentMenuName != "LOGOFF" {
 		menuExecutor.AnnounceLogon(bbsSession, authenticatedUser)
 		logonAnnounced = true
+		bbsSession.Mutex.RLock()
+		loginInvisible := bbsSession.Invisible
+		bbsSession.Mutex.RUnlock()
+		menuExecutor.Discord.AnnounceLogin(authenticatedUser.Handle, int(nodeID), loginInvisible)
 	}
 
 	// V3Net Central: a caller who opted in to network Who's Online shows
@@ -2161,6 +2166,19 @@ func main() {
 		ddnsService.Stop()
 	}()
 	menuExecutor.DDNS = ddnsService
+	// Discord webhook posts: new users, logins and DISCORDPOST. The
+	// client idles while discord.json is off or has no webhook URL.
+	discordConfig, discordCfgErr := config.LoadDiscordConfig(rootConfigPath)
+	if discordCfgErr != nil {
+		slog.Error("failed to load discord.json; Discord posts stay off until it is fixed", "error", discordCfgErr)
+	}
+	discordClient := discord.New(discordConfig)
+	defer discordClient.Stop()
+	menuExecutor.Discord = discordClient
+	if discordConfig.Active() {
+		slog.Info("Discord webhook posts enabled", "newUsers", discordConfig.NewUsersOn(), "logins", discordConfig.LoginsOn(), "userMessages", discordConfig.UserMessagesOn())
+	}
+
 	if ddnsConfig.Enabled {
 		slog.Info("dynamic DNS updater enabled", "provider", ddnsConfig.Provider, "hostnames", ddnsConfig.HostnameList(), "interval", ddnsConfig.Interval())
 	}

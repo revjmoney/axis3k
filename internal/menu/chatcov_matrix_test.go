@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
+	"github.com/ViSiON-3/vision-3-bbs/internal/config"
 	"github.com/ViSiON-3/vision-3-bbs/internal/user"
 )
 
@@ -247,6 +248,7 @@ func TestChatcovMatrixCheckAccessNUVProgress(t *testing.T) {
 	]}`)
 
 	// NUV off: the queue is not mentioned even though the caller is in it.
+	setServerField(env.e, func(c *config.ServerConfig) { c.UseNUV = false })
 	if r := chatcovMatrix(env, "ANewbie\r\rD"); r.has("voting queue") {
 		t.Errorf("NUV progress shown with NUV disabled:\n%s", r.text())
 	}
