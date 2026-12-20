@@ -1,0 +1,188 @@
+# This Day in History starter data for MAY. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|305|Diocletian and Maximian retired as co-rulers of the Roman Empire, being succeeded by Galerius and Constantius Chlorus.
+01|E|1786|The Marriage of Figaro (audio featured), an opera buffa by Wolfgang Amadeus Mozart, premiered at the Burgtheater in Vienna.
+01|E|1931|New York City's Empire State Building (pictured), at the time the tallest building in the world, opened.
+01|B|1218|John I, Count of Hainaut, Flemish nobleman (died 1257)
+01|B|1909|Yiannis Ritsos, Greek poet and playwright (died 1990)
+01|B|1968|Oliver Bierhoff, German footballer
+02|E|1194|King Richard I of England gave the city of Portsmouth its first royal charter.
+02|E|1889|The Treaty of Wuchale was signed, ending the Italo-Ethiopian War, but differences in translation later led to another war.
+02|E|2003|Cyclone Manou formed in the Indian Ocean; over the next two weeks it struck Madagascar and left more than 100,000 people homeless.
+02|B|1360|Yongle Emperor of China (died 1424)
+02|B|1915|Doris Fisher, American singer-songwriter (died 2003)
+02|B|1963|Gina Yoginda, Indonesian army general and diplomat
+03|E|1481|The largest of a series of earthquakes struck the island of Rhodes, causing an estimated 30,000 casualties.
+03|E|1855|A group of American mercenaries led by William Walker set sail from San Francisco to conquer Nicaragua.
+03|E|1960|The Off-Broadway show The Fantasticks premiered, eventually becoming the world's longest-running musical, with 17,162 performances across 42 years.
+03|B|490|Kan Joy Chitam I, ruler of Palenque (died 565)
+03|B|1917|George Gaynes, Finnish-American actor (died 2016)
+03|B|1963|Mona Siddiqui, Pakistani-Scottish journalist and academic
+04|E|1626|Having been appointed the director-general of New Netherland, Peter Minuit arrived in Manhattan.
+04|E|1789|The Boydell Shakespeare Gallery, part of a cultural project initiated by engraver John Boydell, opened in London.
+04|E|1979|Margaret Thatcher became the first female prime minister of the United Kingdom.
+04|B|1006|Khwaja Abdullah Ansari, Persian mystic and poet (died 1088)
+04|B|1929|Manuel Contreras, Chilean general (died 2015)
+04|B|1970|Will Arnett, Canadian actor and producer
+05|E|1646|First English Civil War: Charles I surrendered himself to Scottish Covenanter leader David Leslie near Newark, England.
+05|E|1945|The Mauthausen and Gusen concentration camps were liberated by the United States Army.
+05|E|1980|The British Special Air Service recaptured the Iranian embassy in London following a six-day siege after Iranian Arab separatists had seized it.
+05|B|1210|Afonso III of Portugal (died 1279)
+05|B|1916|Zail Singh, Indian politician, 7th President of India (died 1994)
+05|B|1966|Shawn Drover, Canadian drummer
+06|E|1536|Spanish conquest of the Inca Empire: Sapa Inca emperor Manco Inca Yupanqui's army began a ten-month siege of Cusco.
+06|E|1941|American entertainer Bob Hope performed his first show with the United Service Organizations, beginning a 50-year involvement with them.
+06|E|1988|Widere Flight 710 crashed into the fog-covered mountain of Torghatten in Brnny, Norway, killing all 36 people on board.
+06|B|973|Henry II, Holy Roman Emperor (died 1024)
+06|B|1904|Moshe Feldenkrais, Ukrainian-Israeli physicist and academic (died 1984)
+06|B|1969|Jim Magilton, Northern Irish footballer and coach
+07|E|351|Jews in the Roman province of Syria Palaestina rebelled against the rule of Constantius Gallus (pictured), caesar of the Eastern Roman Empire.
+07|E|1794|French Revolution: Maximilien Robespierre established the Cult of the Supreme Being as the new state religion of the French First Republic.
+07|E|1954|A convoy of circus wagons carrying lions, horses, ponies and an ass lost control and overturned into some shop fronts in Dungannon, Northern Ireland.
+07|B|1488|John III of the Palatinate, archbishop of Regensburg (died 1538)
+07|B|1922|Darren McGavin, American actor and director (died 2006)
+07|B|1968|Lisa Raitt, Canadian lawyer and politician, 30th Canadian Minister of Transport
+08|E|1821|Greek War of Independence: At the Battle of Gravia Inn, a 120-man Greek force led by Odysseas Androutsos repulsed an Ottoman army of 8,000 soldiers.
+08|E|1950|The Tollund Man, a naturally mummified corpse, was discovered in a peat bog near Silkeborg, Denmark.
+08|E|1972|Four members of Black September hijacked Sabena Flight 571 to demand the release of 315 Palestinians convicted on terrorism charges.
+08|B|1326|Joan I, Countess of Auvergne (died 1360)
+08|B|1905|Red Nichols, American cornet player, composer, and bandleader (died 1965)
+08|B|1957|Bill Cowher, American football player, coach, and analyst
+09|E|1761|The inaugural exhibition of the Society of Artists of Great Britain opened at Spring Gardens in London.
+09|E|1949|Rainier III became Prince of Monaco, beginning a 56-year reign, which would make him one of the longest ruling monarchs of the 20th century.
+09|E|1977|The Hotel Polen in Amsterdam was destroyed by fire (pictured), leaving 33 people dead.
+09|B|1147|Minamoto no Yoritomo, Japanese shogun (died 1199)
+09|B|1907|Jackie Grant, Trinidadian cricketer (died 1978)
+09|B|1955|Meles Zenawi, Prime Minister of Ethiopia (died 2012)
+10|E|-28|Chinese astronomers during the Han dynasty made the first precisely dated observation of a sunspot.
+10|E|1940|British prime minister Neville Chamberlain resigned and formally recommended Winston Churchill as his successor.
+10|E|1997|An earthquake registering 7.3 Mw struck near Qaen, Iran, killing at least 1,567 and leaving around 50,000 others homeless.
+10|B|874|Meng Zhixiang, Chinese general and emperor (died 934)
+10|B|1920|Bert Weedon, English guitarist (died 2012)
+10|B|1965|Greg Fasala, Australian swimmer
+11|E|868|A copy of the Diamond Sutra was printed in Tang-dynasty China, making it the world's oldest dated printed book.
+11|E|1910|Glacier National Park was established in the U.S. state of Montana.
+11|E|1997|Deep Blue defeated Garry Kasparov in six games to become the first chess computer to win a match against a world champion.
+11|B|1571|Niwa Nagashige, Japanese daimyo (died 1637)
+11|B|1929|Gerhard Klingenberg, Austrian actor (died 2024)
+11|B|1978|Laetitia Casta, French model and actress
+12|E|1510|Zhu Zhifan, the Prince of Anhua (in modern Shaanxi, China), began an unsuccessful rebellion against the reign of the Zhengde Emperor.
+12|E|1932|Nazi deputies assaulted journalist Helmuth Klotz in the German parliament building after he publicized the homosexuality of a senior Nazi politician.
+12|E|1982|The Coppergate Helmet (pictured), the best preserved of the six known Anglo-Saxon helmets, was discovered.
+12|B|1325|Rupert II, Elector Palatine (died 1398)
+12|B|1895|Jiddu Krishnamurti, Indian-American philosopher and author (died 1986)
+12|B|1950|Gabriel Byrne, Irish actor, director, and producer
+13|E|1110|Baldwin I of Jerusalem captured Beirut from the Fatimid Caliphate with the help of a Genoese fleet.
+13|E|1967|Zakir Husain took office as the first elected Muslim President of India.
+13|E|2005|Uzbek Interior Ministry and State Security Service troops fired at protesters in Andijan, killing between 187 and 1,500 people.
+13|B|1024|Hugh of Cluny, French abbot and saint (died 1109)
+13|B|1935|James F. White, American funeral director and politician (died 2026)
+13|B|1981|Andrey Polukeyev, Russian sprinter
+14|E|1509|War of the League of Cambrai: French forces defeated the Venetians at the Battle of Agnadello in present-day Northern Italy.
+14|E|1868|Boshin War: Troops of the Tokugawa shogunate withdrew from the Battle of Utsunomiya Castle and retreated north towards Nikko and Aizu.
+14|E|1939|In Lima, Peru, Lina Medina became the youngest confirmed mother in history, giving birth at the age of five years, seven months and twenty-one days.
+14|B|1316|Charles IV, Holy Roman Emperor (died 1378)
+14|B|1916|Marco Zanuso, Italian architect and designer (died 2001)
+14|B|1962|C.C. DeVille, American guitarist, songwriter, and actor
+15|E|392|Roman emperor Valentinian II (pictured) was found hanged in his residence in Vienne, in present-day France.
+15|E|1904|Russo-Japanese War: The Japanese battleships Hatsuse and Yashima sank after striking several mines off Port Arthur, China.
+15|E|1957|The United Kingdom tested its first hydrogen bomb over Malden Island in Operation Grapple.
+15|B|1397|Sejong the Great, Korean king of Joseon (died 1450)
+15|B|1935|Don Bragg, American pole vaulter (died 2019)
+15|B|1970|Desmond Howard, American football player and sportscaster
+16|E|1426|Mohnyin Thado captured Sagaing to become the king of Ava, in present-day Myanmar.
+16|E|1832|Prospector Juan Godoy discovered a silver outcrop in Chanarcillo, sparking the Chilean silver rush.
+16|E|1958|The Lockheed F-104 Starfighter, a supersonic interceptor aircraft, set a world flight airspeed record of 1,404.012 mph (2,259.538 km/h).
+16|B|1455|Wolfgang I of Oettingen, German count (died 1522)
+16|B|1931|Hana Brady, Jewish-Czech Holocaust victim (died 1944)
+16|B|1964|Milton Jones, English comedian, actor, and screenwriter
+17|E|1395|An outnumbered Wallachian army repulsed invading Ottoman forces at the Battle of Rovine.
+17|E|1900|Second Boer War: The Siege of Mafeking in South Africa was lifted after 217 days, a decisive victory for the British against the Boers.
+17|E|1987|An Iraqi jet fired two Exocet missiles at the American frigate USS Stark, killing 37 personnel and injuring 21 others.
+17|B|1155|Jien, Japanese monk, poet, and historian (died 1225)
+17|B|1933|Yelena Gorchakova, Russian javelin thrower (died 2002)
+17|B|1971|Mark Connors, Australian rugby player
+18|E|1302|Armed insurrectionists massacred the occupying French garrison in Bruges, Flanders, killing approximately 2,000 people.
+18|E|1944|The Soviet Union forcibly deported hundreds of thousands of Crimean Tatars to the Uzbek SSR and elsewhere in the country.
+18|E|1996|Ireland won the Eurovision song contest for the seventh time, the highest number of wins for any country before Sweden tied it in 2023.
+18|B|1048|Omar Khayyam, Persian mathematician, astronomer, and poet (died 1131)
+18|B|1933|Bernadette Chirac, French politician, First Lady of France (died 2026)
+18|B|1969|Martika, American singer-songwriter, producer, and actress
+19|E|715|Gregory II began his pontificate; his conflict with Byzantine emperor Leo III eventually led to the establishment of the temporal power of the pope.
+19|E|1828|The United States Congress passed the largest tariff in the nation's history, which resulted in severe economic hardship in the American South.
+19|E|2010|In Bangkok, the Thai military concluded a week-long crackdown on widespread protests by forcing the surrender of opposition leaders.
+19|B|1400|John Stourton, 1st Baron Stourton, English soldier and politician (died 1462)
+19|B|1932|Elena Poniatowska, Mexican intellectual and journalist
+19|B|1967|Geraldine Somerville, Irish-born English actress
+20|E|325|The First Council of Nicaea, the first ecumenical council of the Christian Church, was formally opened by Constantine the Great.
+20|E|1609|Thomas Thorpe published the first copies of Shakespeare's sonnets, possibly without William Shakespeare's consent.
+20|E|1983|A team of researchers led by French virologist Luc Montagnier published their discovery of HIV, but were not then certain that it caused AIDS.
+20|B|1315|Bonne of Luxembourg, first wife of John II of France (died 1349)
+20|B|1930|Sam Etcheverry, American football player and coach (died 2009)
+20|B|1970|Louis Theroux, Singaporean-English journalist and producer
+21|E|878|Arab-Byzantine wars: The city of Syracuse was captured by the Aghlabids (pictured) as part of the Muslim conquest of Sicily.
+21|E|1856|A crowd of about 800 pro-slavery Americans ransacked the town of Lawrence, Kansas.
+21|E|2005|The world's tallest roller coaster, Kingda Ka, opened at Six Flags Great Adventure in Jackson, New Jersey, U.S.
+21|B|1471|Albrecht Durer, German painter, engraver, and mathematician (died 1528)
+21|B|1933|Yevgeny Minayev, Russian weightlifter (died 1993)
+21|B|1969|Pierluigi Brivio, Italian footballer
+22|E|853|Arab-Byzantine wars: The Byzantine navy began a raid on the Nile Delta port city of Damietta, whose garrison was absent at the time.
+22|E|1874|Giuseppe Verdi's Requiem was first performed in the San Marco church in Milan to commemorate the first anniversary of Alessandro Manzoni's death.
+22|E|1958|Ethnic riots mostly targeting the minority Sri Lankan Tamils broke out in Ceylon, resulting in at least 158 deaths over the next few days.
+22|B|626|Itzam K'an Ahk I, Mayan king (died 686)
+22|B|1922|Quinn Martin, American screenwriter and producer (died 1987)
+22|B|1966|Johnny Gill, American singer-songwriter and producer
+23|E|1430|Hundred Years' War: Joan of Arc was captured by Burgundian forces at the Siege of Compiegne.
+23|E|1706|War of the Spanish Succession: The Grand Alliance armies routed the Franco-Spanish-Bavarian army in Ramillies, present-day Belgium.
+23|E|1980|The Shining, the psychological horror film directed by Stanley Kubrick (pictured), premiered on 10 screens in New York City and Los Angeles.
+23|B|635|Kinich Kan Bahlam II, Mayan king (died 702)
+23|B|1914|Celestine Sibley, American journalist and author (died 1999)
+23|B|1966|Gary Roberts, Canadian ice hockey player and coach
+24|E|1667|Led by King Louis XIV, the French army invaded the Spanish Netherlands, beginning the War of Devolution.
+24|E|1883|New York City's Brooklyn Bridge opened as the longest suspension bridge in the world at the time.
+24|E|1963|United States Attorney General Robert F. Kennedy met with African American author James Baldwin in an unsuccessful attempt to improve race relations.
+24|B|-15|Germanicus, Roman general (died 19)
+24|B|1938|Tommy Chong, Canadian-American actor, director, producer, and screenwriter
+24|B|1972|Greg Berlanti, American director, producer, and screenwriter
+25|E|1787|The Constitutional Convention met in Philadelphia with the intention of revising the Articles of Confederation of the United States.
+25|E|1878|Gilbert and Sullivan's comic opera H.M.S. Pinafore (poster featured) premiered at the Opera Comique in London.
+25|E|1961|A fire broke out at a squatter settlement in Bukit Ho Swee, Singapore, rendering approximately 16,000 people homeless.
+25|B|1048|Emperor Shenzong of Song (died 1085)
+25|B|1935|Cookie Gilchrist, American football player (died 2011)
+25|B|1969|Anne Heche, American actress (died 2022)
+26|E|946|King Edmund I (pictured) of England was murdered at Pucklechurch on the feast day of St Augustine.
+26|E|1894|Germany's Emanuel Lasker defeated Wilhelm Steinitz to become the world chess champion, beginning a record 27-year reign.
+26|E|1967|The Beatles' Sgt. Pepper's Lonely Hearts Club Band, one of the first progressive rock albums, was released.
+26|B|1264|Koreyasu, Japanese prince and shogun (died 1326)
+26|B|1927|Jacques Bergerac, French actor and businessman (died 2014)
+26|B|1962|Genie Francis, Canadian-American actress
+27|E|1096|The largest of the Rhineland massacres (depicted) took place in Mainz, where at least 1,100 Jews were killed by the People's Crusade.
+27|E|1937|The Golden Gate Bridge, at the time the world's longest suspension bridge by span, opened between San Francisco and Marin County, California.
+27|E|1975|The deadliest road accident in England took place when the brakes on a coach failed and it crashed in North Yorkshire, killing 32 people.
+27|B|742|Emperor Dezong of Tang (died 805)
+27|B|1935|Jerry Kindall, American baseball player and coach (died 2017)
+27|B|1971|Lee Sharpe, English footballer
+28|E|621|Tang forces led by Li Shimin defeated and captured Dou Jiande at the Battle of Hulao in the civil war that followed the collapse of the Sui dynasty.
+28|E|1892|Scottish-American preservationist John Muir (pictured) founded the environmental organization Sierra Club in California.
+28|E|1940|Second World War: Belgium surrendered to Nazi Germany, ending the Battle of Belgium.
+28|B|1140|Xin Qiji, Chinese poet, general, and politician (died 1207)
+28|B|1933|John Karlen, American actor (died 2020)
+28|B|1971|Ekaterina Gordeeva, Russian figure skater and sportscaster
+29|E|1233|Mongol-Jin War: The Mongols entered and began looting Kaifeng, the capital of the Jin dynasty of China, after a 13-month siege.
+29|E|1852|Swedish operatic soprano Jenny Lind concluded a successful concert tour of the United States under the management of showman P. T. Barnum.
+29|E|1953|The mountaineers Edmund Hillary and Tenzing Norgay became the first people to reach the summit of Mount Everest.
+29|B|1421|Charles, Prince of Viana (died 1461)
+29|B|1941|Doug Scott, English mountaineer and author (died 2020)
+29|B|1972|Simon Jones, English singer and bass player
+30|E|1431|Hundred Years' War: After being convicted of heresy, Joan of Arc was burned at the stake in Rouen, France.
+30|E|1914|RMS Aquitania, the last surviving four-funnel ocean liner, departed from Liverpool on her maiden voyage to New York City.
+30|E|1969|A demonstration by workers and activists on the Caribbean island of Curacao escalated into a violent uprising which destroyed much of Willemstad.
+30|B|1010|Ren Zong, Chinese emperor (died 1063)
+30|B|1930|Robert Ryman, American painter (died 2019)
+30|B|1965|Troy Coker, Australian rugby player
+31|E|1215|A Mongol army under Genghis Khan captured Zhongdu (modern Beijing), the capital of the Jin dynasty of China.
+31|E|1468|Cardinal Bessarion announced his donation of 746 Greek and Latin codices to the Republic of Venice, forming the Biblioteca Marciana.
+31|E|2013|An extremely large, powerful, and erratic tornado struck Central Oklahoma, killing eight people and injuring more than 150 others.
+31|B|1462|Philipp II, Count of Hanau-Lichtenberg (died 1504)
+31|B|1927|Michael Sandberg, Baron Sandberg, English lieutenant and banker (died 2017)
+31|B|1961|Ray Cote, Canadian ice hockey player

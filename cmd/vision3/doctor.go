@@ -1261,7 +1261,7 @@ func checkMenuFiles(menuRoot, configDir string, add func(string, doctorSeverity,
 		if len(parts) != 2 {
 			action := strings.ToUpper(strings.TrimSpace(item.command))
 			switch action {
-			case "LOGOFF", "LOGIN", "NEWUSER", "CHECKACCESS", "DISCONNECT", "QUIT":
+			case "LOGOFF", "LOGIN", "NEWUSER", "CHECKACCESS", "DISCONNECT", "QUIT", "MATRIXMAIL", "MATRIXCHAT":
 			default:
 				add("menu references", doctorWarn, fmt.Sprintf("%s references unknown command action %q", item.file, item.command), "Correct the command to a supported AXiS/3K menu action.")
 				issues++

@@ -69,6 +69,12 @@ https://infozip.sourceforge.net/license.html
 - **License:** MIT, full text in `internal/webterm/assets/XTERM-LICENSE.txt` (also served at `/xterm-license.txt`)
 - **Source:** npm `@xterm/xterm` 6.0.0 (https://github.com/xtermjs/xterm.js), `lib/xterm.js` and `css/xterm.css` unchanged except the source map comment removed
 
+### This Day in History starter data
+
+- **Used for:** the `THISDAY` command's built-in events and birthdays, `internal/thisday/data/*.txt`
+- **License:** CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- **Source:** Wikipedia's "On this day" selections (https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries), trimmed to a few lines a day and transliterated to ASCII. A board's own `data/thisday/<MON>.txt` replaces a month.
+
 ## Where the bundled binaries come from
 
 AXiS/3K release bundles ship `bin/sexyz` and `bin/binkd` (plus `zip.exe` and

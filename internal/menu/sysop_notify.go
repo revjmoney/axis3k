@@ -3,6 +3,8 @@ package menu
 import (
 	"fmt"
 	"time"
+
+	"github.com/ViSiON-3/vision-3-bbs/internal/dailylog"
 )
 
 // Sysop alert kinds (AXiS/3K). The strings match the WFC admin event types
@@ -20,6 +22,9 @@ const (
 func (e *MenuExecutor) notifySysop(kind, handle string, node int, msg string) {
 	if e == nil {
 		return
+	}
+	if kind == SysopFeedback {
+		dailylog.Add(e.dataDir(), dailylog.Feedback, 1)
 	}
 	p, ok := e.Pager.(interface {
 		NotifySysop(kind string, node int, handle, msg string)

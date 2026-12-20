@@ -151,6 +151,7 @@ func registerPlaceholderRunnables(registry map[string]RunnableFunc) { // Use loc
 // registerAppRunnables registers the actual application command functions.
 func registerAppRunnables(registry map[string]RunnableFunc) { // Use local RunnableFunc
 	registry["PLACEHOLDER"] = runPlaceholderCommand // Canonical handler for undefined/not-yet-implemented options
+	registerClassicRunnables(registry)              // Classic ViSiON/2 commands (classic_*.go)
 	registry["MAINLOGOFF"] = runMainLogoffCommand   // MAIN menu logoff with confirmation + GOODBYE.ANS
 	registry["IMMEDIATELOGOFF"] = runImmediateLogoffCommand
 	registry["SHOWSTATS"] = runShowStats

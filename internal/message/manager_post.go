@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/ansi"
+	"github.com/ViSiON-3/vision-3-bbs/internal/dailylog"
 	"github.com/ViSiON-3/vision-3-bbs/internal/jam"
 )
 
@@ -236,5 +237,15 @@ func (mm *MessageManager) Post(areaID int, from, to, subject, body string, opts 
 	if name, id := strings.TrimSpace(opts.MailGroup), strings.TrimSpace(opts.MailGroupID); name != "" && id != "" {
 		group = name + " " + id
 	}
-	return mm.addMessage(areaID, from, to, subject, body, opts.ReplyToMsgID, opts.ReplyToNum, date, opts.Private, opts.Kludges, opts.SenderHandle, group, accountIDs{opts.SenderID, opts.RecipientID})
+	num, err := mm.addMessage(areaID, from, to, subject, body, opts.ReplyToMsgID, opts.ReplyToNum, date, opts.Private, opts.Kludges, opts.SenderHandle, group, accountIDs{opts.SenderID, opts.RecipientID})
+	if err == nil && opts.SenderID > 0 {
+		// A local caller's post or mail, for the daily log; mail tossed in
+		// from a network has no sender account and is not counted.
+		field := dailylog.Posts
+		if opts.Private {
+			field = dailylog.Mail
+		}
+		dailylog.Add(mm.dataPath, field, 1)
+	}
+	return num, err
 }

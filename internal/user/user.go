@@ -242,6 +242,10 @@ type User struct {
 	// external-edit merge. Only the UserMgr device methods change them, and
 	// they always build a new slice, so copies of a User can share it safely.
 	APIDevices []APIDevice `json:"apiDevices,omitempty"`
+
+	// Classic is the caller's data for the classic ViSiON/2 features
+	// (classic.go).
+	Classic ClassicData `json:"classic,omitzero"`
 }
 
 // CallRecord stores information about a single call session.

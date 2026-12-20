@@ -62,7 +62,7 @@ See [Login sequence steps](#login-sequence-steps) at the end of this page, and [
 | `SYSTEMSTATS` | none | System totals from the `SYSSTATS.TOP` and `.BOT` templates. | |
 | `LASTCALLERS` | Row limit, whole number greater than 0. Default 20. Optionally `--network` or `--all`, e.g. `20 --all`. | Recent callers from the `LASTCALL` templates. Non-numeric data falls back to 20. Hidden logins never use a row. `--network` shows [V3Net Central](v3net/central.md#whos-online-and-last-callers)'s network Last Callers instead, from the `LASTNET` templates, and `--all` this board's callers and the network's together, each row flagged `local` or with its network's name; `A` on either screen switches between the two. With no network sharing Last Callers, `--all` is the local screen, with no `A` or `R` keys. The stock main menu binds `W` to `LASTCALLERS 20 --all`. | No login check |
 | `SHOWVERSION` | none | Clears the screen and prints the version string. | |
-| `LISTUSERS` | none | Public user list from the `USERLIST` templates, alphabetical. | No login check |
+| `LISTUSERS` | none, a filter, or `ASK` | Public user list from the `USERLIST` templates, alphabetical. A filter lists only callers whose handle contains the text, a number only callers at or above that level, `=n` exactly level n; `ASK` prompts for the filter (ViSiON/2 `AU`). | No login check |
 | `WHOISONLINE` | none | Who is online, from the `WHOONLN` templates. Invisible nodes are shown only to CoSysOp+. | |
 | `ONELINER` | none | Shows the last ten one-liners, then offers to add one. | No login check |
 
@@ -252,6 +252,36 @@ Caller-facing. The stock main menu binds `V3NETCENTRAL` to `/V` and the word `CE
 | `V3NETCENTRALLASTCALLERS` | Row limit, optional, and `--all` to include this board's callers. | Network Last Callers, as `LASTCALLERS --network` (or `--all`). | Silent when nothing is available |
 | `V3NETCENTRALSTATUS` | none | Per network: the Central and listing switches, whether the hub serves the directory, whether the event stream is up, the listing's state and when the directory was last fetched; then Who's Online and Last Callers: off, not served by the hub, or how many entries this board last shared and when. | |
 
+## Classic ViSiON/2 features (AXiS/3K)
+
+Features from the original ViSiON/2 that AXiS/3K brought back. Settings live in `configs/classic.json`; see [Classic ViSiON/2 Features](reference/classic-vision2.md).
+
+| Command | Data | What it does | Access |
+| --- | --- | --- | --- |
+| `TOPFIVE` | none, board numbers `1`-`14`, `ALL`, and `L1`-`L4` for a layout | ViSiON/2's Top Five: 14 leaderboards (top and lowest posters, post/call ratios, uploaders, upload K, downloaders, download K, callers). With no boards named it offers the High/Low Statistics menu. Layouts: 1 single-line box, 2 double-line box, 3 plain columns, 4 the `TOPFIVE.TOP/.MID/.BOT` templates. | |
+| `THISDAY` | none, `MM/DD`, and `NOPAUSE` | This Day in History: events and famous birthdays for today. The board's own `data/thisday/<MON>.txt` replaces the built-in starter data for that month. | |
+| `DAILYLOG` | Days to show, default `dailyLogDays` (14) | Per-day calls, minutes, new users, posts, mail, feedback, uploads, downloads and their K, with totals (ViSiON/2 `AD`). | |
+| `ELIZA` | none | Chat with ELIZA, ViSiON/2's "fake chat" therapist. `bye` ends it. | |
+| `SYSOPAVAIL` | `ON`, `OFF`, or none to toggle | Whether the SysOp takes pages (ViSiON/2 `Alt-A`). While off, `PAGESYSOP` says the SysOp is unavailable at once and offers ELIZA. | SysOp menu ACS |
+| `CLEARSCREEN` | none | Clears the screen. `/CLS` at any prompt runs it. | |
+| `SETLASTCALL` | none, or a date | Sets your own last-call date, `MM/DD/YY` or `T` for today, so the newscans show what is new since then (ViSiON/2 `AL`). | |
+| `WELCOME` | none | A random `WELCOME.1`, `WELCOME.2`... screen from the theme, else `WELCOME.ANS`, else nothing. | |
+| `MATRIXMAIL` | none | Matrix E-Mail: a caller who has not logged in leaves the SysOp a short private letter. Bound to the hidden `E` key on the pre-login matrix. | Pre-login |
+| `MATRIXCHAT` | none | Matrix Chat: a caller who has not logged in pages the SysOp, with the ELIZA fallback. Bound to the hidden `P` key on the pre-login matrix. | Pre-login |
+
+### Global slash commands
+
+Typed at any menu prompt, after the menu's own keys (a menu that binds one keeps it):
+
+| Typed | Runs |
+| --- | --- |
+| `/WHO` or `/W` | `WHOISONLINE` |
+| `/SEND` or `/SE` | `PAGE`, a message to another node |
+| `/CLS` or `/C` | `CLEARSCREEN` |
+| `/VER` | `SHOWVERSION` |
+| `/OFF` or `/O` | `IMMEDIATELOGOFF` |
+| `/G` | `IMMEDIATELOGOFF` (checked before the menu's keys) |
+
 ## SysOp and administration
 
 | Command | Data | What it does | Access |
@@ -307,6 +337,10 @@ Steps in `login.json` use these names in the `command` field. Some are aliases f
 | `SYSOPNOTICES` | none | Same as `SYSOPNOTICES` |
 | `RANDOMRUMOR` | none | Same as `RANDOMRUMOR` |
 | `INFOFORMREQUIRED` | none | Same as `INFOFORMREQUIRED` |
+| `THISDAY` | `NOPAUSE` to skip the pause | Same as `THISDAY` |
+| `WELCOME` | none | Same as `WELCOME` |
+| `TOPFIVE` | Board numbers, as `TOPFIVE` | Same as `TOPFIVE` |
+| `DAILYLOG` | Days | Same as `DAILYLOG` |
 | `WEATHER` | `Place\|latitude\|longitude`, e.g. `Myrtle Beach, SC\|33.6891\|-78.8867` | Login only (AXiS/3K). The current weather from Open-Meteo (free, no key; only the coordinates are sent) over a picture for the condition, `WX_SUNNY`, `WX_NIGHT`, `WX_PARTLY`, `WX_CLOUDY`, `WX_FOG`, `WX_RAIN`, `WX_SNOW` or `WX_STORM` `.ANS`, from the caller's theme or else `assets/weather`. Kept 10 minutes between fetches; when the service is down, one line says so and the login goes on. |
 
 The shipped `login.json` runs, in order: `SYSOPNOTICES`, `NMAILSCAN`, `FASTLOGIN`, `PRINTNEWS`, `LASTCALLS`, `ONELINERS`, `USERSTATS`, `INFOFORMREQUIRED`, `NEWUSERVAL` at `sec_level` 255, and `CHECKNUV`.

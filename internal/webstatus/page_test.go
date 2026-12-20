@@ -59,11 +59,11 @@ func TestPageEmptyBoardAndNoSSH(t *testing.T) {
 func TestHostFromHeader(t *testing.T) {
 	cases := map[string]string{
 		"axis3k.hopto.org:2322": "axis3k.hopto.org",
-		"192.168.1.162:2322":             "192.168.1.162",
-		"Example.COM":                    "Example.COM",
-		"[::1]:2322":                     "",
-		"evil\"><script>:2322":           "",
-		"":                               "",
+		"192.168.1.162:2322":    "192.168.1.162",
+		"Example.COM":           "Example.COM",
+		"[::1]:2322":            "",
+		"evil\"><script>:2322":  "",
+		"":                      "",
 	}
 	for in, want := range cases {
 		if got := HostFromHeader(in); got != want {

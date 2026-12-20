@@ -1,0 +1,182 @@
+# This Day in History starter data for APR. Format: DD|E or B|YEAR|text
+# Source: Wikipedia "On this day" (CC BY-SA 4.0), trimmed and transliterated to ASCII.
+01|E|1234|Richard Marshal, Earl of Pembroke, was defeated by knights loyal to King Henry III of England at the Battle of the Curragh in County Kildare, Ireland.
+01|E|1918|The United Kingdom established the Royal Air Force, near the end of the First World War.
+01|E|1969|The Hawker Siddeley Harrier, the first operational fighter aircraft with V/STOL capabilities, entered service with the Royal Air Force.
+01|B|1220|Emperor Go-Saga of Japan (died 1272)
+01|B|1927|Ferenc Puskas, Hungarian footballer and manager (died 2006)
+01|B|1966|Chris Evans, English radio and television host
+02|E|1513|Spanish conquistador Juan Ponce de Leon sighted land in North America, naming the area La Florida.
+02|E|1911|The Australian Bureau of Statistics conducted the first national census of the country.
+02|E|1992|Bosnian War: At least 48 civilians were massacred in the town of Bijeljina in Bosnia and Herzegovina.
+02|B|181|Emperor Xian of Han, Chinese emperor (died 234)
+02|B|1936|Shaul Ladany, Serbian-Israeli race walker and engineer
+02|B|1966|Bill Romanowski, American football player and actor
+03|E|1043|Edward the Confessor, usually considered to be the last king of the House of Wessex, was crowned King of England.
+03|E|1933|Lord Clydesdale and David McIntyre undertook the first successful flight over Mount Everest.
+03|E|2009|A gunman opened fire at the American Civic Association in Binghamton, New York, U.S., killing thirteen and wounding four before committing suicide.
+03|B|1016|Xing Zong, Chinese emperor (died 1055)
+03|B|1924|Roza Shanina, Russian sergeant and sniper (died 1945)
+03|B|1966|John de Vries, Australian race car driver
+04|E|-503|Roman consul Agrippa Menenius Lanatus celebrated a triumph for a military victory over the Sabines.
+04|E|1859|Bryant's Minstrels premiered the minstrel song "Dixie" in New York City as part of their blackface show.
+04|E|1975|Bill Gates and Paul Allen founded Microsoft in Albuquerque, New Mexico, to develop and sell BASIC interpreters for the Altair 8800.
+04|B|188|Caracalla, Roman emperor (died 217)
+04|B|1935|Kenneth Mars, American actor and comedian (died 2011)
+04|B|1970|Josh Todd, American singer-songwriter and actor
+05|E|919|The Fatimid Caliphate began a second unsuccessful invasion of Egypt, then under Abbasid rule.
+05|E|1944|Siegfried Lederer, a Czech Jew, escaped from Auschwitz with the aid of an SS officer who opposed the Holocaust.
+05|E|1986|The Libyan secret service bombed a discotheque in West Berlin, resulting in three deaths and 229 others injured.
+05|B|1170|Isabella of Hainault (died 1190)
+05|B|1933|Feridun Bugeker, Turkish footballer (died 2014)
+05|B|1975|Caitlin Moran, English journalist, author, and critic
+06|E|1652|Dutch sailor Jan van Riebeeck landed at Table Bay in southern Africa, establishing a settlement that later became known as Cape Town.
+06|E|1830|Joseph Smith, Oliver Cowdery, David Whitmer and others formally organized the Church of Christ, starting the Latter Day Saint movement.
+06|E|2005|Kurdish leader Jalal Talabani was elected by the National Assembly as the first non-Arab president of Iraq.
+06|B|1342|Infanta Maria, Marchioness of Tortosa
+06|B|1936|Helen Berman, Dutch-Israeli painter and illustrator
+06|B|1970|Olaf Kolzig, South African-German ice hockey player and coach
+07|E|1655|After a conclave lasting eighty days, the College of Cardinals elected Fabio Chigi as Pope Alexander VII.
+07|E|1945|World War II: U.S. forces sank the Japanese battleship Yamato during Operation Kikusui I in the East China Sea.
+07|E|1972|Communist forces overran the South Vietnamese town of Loc Ninh.
+07|B|1206|Otto II Wittelsbach, Duke of Bavaria (died 1253)
+07|B|1932|Cal Smith, American singer and guitarist (died 2013)
+07|B|1966|Zvika Hadar, Israeli entertainer
+08|E|217|Roman emperor Caracalla (pictured) was assassinated near Harran and succeeded by his Praetorian Guard prefect Macrinus.
+08|E|1864|American Civil War: Late-arriving reinforcements helped Confederate forces rout the Union Army at the Battle of Mansfield.
+08|E|1943|Otto and Elise Hampel were executed in Berlin for performing acts of resistance against Nazism.
+08|B|1320|Peter I of Portugal (died 1367)
+08|B|1930|Carlos Hugo, Duke of Parma (died 2010)
+08|B|1966|Mazinho, Brazilian footballer, coach, and manager
+09|E|193|Year of the Five Emperors: Septimius Severus was proclaimed Roman emperor by his troops at Carnuntum in modern-day Austria.
+09|E|1947|The Glazier-Higgins-Woodward tornadoes killed 181 people and injured 970 others in Texas, Oklahoma, and Kansas.
+09|E|1993|Iranian filmmaker Morteza Avini was killed by a land mine in Fakkeh while producing a documentary.
+09|B|1096|Al-Muqtafi, caliph of the Abbasid Caliphate (died 1160)
+09|B|1928|Tom Lehrer, American singer-songwriter, pianist, and mathematician (died 2025)
+09|B|1965|Jeff Zucker, American businessman
+10|E|847|Pope Leo IV was consecrated without imperial consent following the Saracen sack of Rome.
+10|E|1858|Big Ben, the bell in the Palace of Westminster's clock tower in London, was cast after the original bell cracked during testing.
+10|E|1963|The U.S. Navy nuclear submarine USS Thresher (SSN-593) sank with all hands lost during deep-diving tests in the North Atlantic Ocean.
+10|B|401|Theodosius II, Roman emperor (died 450)
+10|B|1936|David A. Hardy, British artist
+10|B|1971|Indro Olumets, Estonian footballer and coach
+11|E|491|Anastasius I Dicorus (pictured) became the Eastern Roman emperor.
+11|E|1888|The Concertgebouw in Amsterdam, considered one of the world's finest concert halls, was inaugurated.
+11|E|1951|The Stone of Scone, removed months earlier by Scottish students, was found on the altar of Arbroath Abbey.
+11|B|145|Septimius Severus, Roman emperor (probable; died 211)
+11|B|1928|Ethel Kennedy, American philanthropist (died 2024)
+11|B|1964|Johann Sebastian Paetsch, American cellist
+12|E|627|King Edwin of Northumbria was baptised by Bishop Paulinus of York.
+12|E|1822|Greek War of Independence: Ottoman troops began a massacre of tens of thousands of Greeks (depicted) on the island of Chios.
+12|E|1973|About 1,700 gravediggers in New York City began a 12-week strike, causing a delay in the burial of roughly 1,400 bodies in the city.
+12|B|811|Muhammad al-Jawad, the ninth Imam of Shia Islam (died 835)
+12|B|1930|Pythagoras Papastamatiou, Greek lyricist and playwright (died 1979)
+12|B|1969|Lucas Radebe, South African footballer and sportscaster
+13|E|1742|The first performance of the oratorio Messiah by George Frideric Handel (pictured) took place in Dublin.
+13|E|1943|The Neoclassical Jefferson Memorial (pictured) in Washington, D.C., was formally dedicated on the 200th anniversary of Thomas Jefferson's birth.
+13|E|1996|An Israel Defense Forces helicopter fired rockets at an ambulance, killing two women and four children in Mansouri, Lebanon.
+13|B|1229|Louis II, Duke of Bavaria (died 1294)
+13|B|1911|Ico Hitrec, Croatian footballer and manager (died 1946)
+13|B|1951|Max Weinberg, American musician and bandleader
+14|E|966|Mieszko I, the ruler of Poland, converted to Christianity, an event considered to be the founding of the Polish state.
+14|E|1908|The first Hauser Dam in the U.S. state of Montana failed, causing severe flooding and damage downstream.
+14|E|1983|Let's Dance, English musician David Bowie's best-selling album, was released.
+14|B|1126|Averroes, Andalusian Arab physician and philosopher (died 1198)
+14|B|1930|Rene Desmaison, French mountaineer (died 2007)
+14|B|1966|David Justice, American baseball player and sportscaster
+15|E|1191|Henry VI, King of Germany (pictured), was crowned Holy Roman Emperor.
+15|E|1923|Ten Japanese-American children were killed in a racially motivated arson attack on a school in Sacramento, California.
+15|E|1958|On Walter O'Malley's initiative, the Los Angeles Dodgers and San Francisco Giants played the first Major League Baseball game on the U.S. West Coast.
+15|B|-68|Gaius Maecenas, Roman politician (died 8 BC)
+15|B|1922|Donn F. Draeger, American martial arts practitioner (died 1982)
+15|B|1960|Susanne Bier, Danish director and screenwriter
+16|E|69|After defeat by Vitellius' troops at Bedriacum, Roman emperor Otho killed himself.
+16|E|1862|Slavery in Washington, D.C., ended when the District of Columbia Compensated Emancipation Act became law.
+16|E|1945|Second World War: British and Canadian forces concluded the Liberation of Arnhem in the Netherlands from German occupation.
+16|B|1488|Jungjong of Joseon (died 1544)
+16|B|1922|Kingsley Amis, English novelist, poet, and critic (died 1995)
+16|B|1960|Rafael Benitez, Spanish footballer and manager
+17|E|1080|Canute IV became King of Denmark upon the death of his brother Harald III.
+17|E|1942|World War II: Captured French general Henri Giraud escaped from German captivity in the Konigstein Castle.
+17|E|1973|George Lucas began writing a 13-page film treatment that later formed the basis of Star Wars.
+17|B|1277|Michael IX Palaiologos, Byzantine emperor (died 1320)
+17|B|1928|Fabien Roy, Canadian accountant and politician (died 2023)
+17|B|1967|Henry Ian Cusick, Peruvian-Scottish actor
+18|E|1689|Glorious Revolution: Provincial militia and citizens in Boston revolted, arresting officials of the Dominion of New England.
+18|E|1938|Superman, created by Jerry Siegel and Joe Shuster of DC Comics, made his debut in Action Comics #1, the first true superhero comic book.
+18|E|1980|Robert Mugabe became the first prime minister of Zimbabwe, beginning a 37-year period in power.
+18|B|359|Gratian, Roman emperor (died 383)
+18|B|1907|Miklos Rozsa, Hungarian-American composer and conductor (died 1995)
+18|B|1947|James Woods, American actor and producer
+19|E|1506|In Lisbon, Portugal, a crowd began a massacre of Jews who had been forced to convert to Christianity.
+19|E|1927|American actress Mae West (pictured) was sentenced to ten days in jail for "corrupting the morals of youth" with her play Sex.
+19|E|1987|The fictional Simpson family made their first appearance in the short "Good Night", aired in a segment of the The Tracey Ullman Show.
+19|B|1452|Frederick IV, King of Naples (died 1504)
+19|B|1899|Cemal Tollu, Turkish lieutenant and painter (died 1968)
+19|B|1952|Simon Cowell, English conservationist and author (died 2024)
+20|E|1535|Sun dogs were observed over Stockholm, Sweden, inspiring Vadersolstavlan, the oldest coloured depiction of the city.
+20|E|1942|World War II: German and Italian forces began a large-scale counter-insurgency operation in occupied Yugoslavia.
+20|E|2004|An incomplete tunnel leading to the Nicoll Highway MRT station in Singapore collapsed, resulting in four deaths and the station's relocation.
+20|B|1494|Johannes Agricola, German theologian and reformer (died 1566)
+20|B|1921|Katarina Kolnikova, Slovak actress (died 2006)
+20|B|1953|James Chance, American musician (died 2024)
+21|E|-753|According to the calculations of the ancient Roman scholar Varro Reatinus, Romulus and Remus legendarily founded the city of Rome.
+21|E|1615|The Wignacourt Aqueduct (pictured) in Malta was inaugurated, and was used to carry water to Valletta for about 300 years.
+21|E|1975|South Vietnamese president Nguyen Van Thieu resigned on hearing of the fall of Xuan Loc, the last battle of the Vietnam War.
+21|B|1132|Sancho VI, king of Navarre (died 1194)
+21|B|1922|Alistair MacLean, Scottish novelist and screenwriter (died 1987)
+21|B|1954|Ebiet G. Ade, Indonesian singer-songwriter and guitarist
+22|E|1073|Gregory VII was elected pope following the death of Alexander II.
+22|E|1906|The Paraguayan Regional Workers' Federation, the country's first national trade union federation, was established in Asuncion.
+22|E|2000|In a pre-dawn raid, U.S. federal agents seized six-year-old Elian Gonzalez from his relatives' home in Miami and returned him to his Cuban father.
+22|B|1412|Reinhard III, Count of Hanau (1451-1452) (died 1452)
+22|B|1917|Yvette Chauvire, French ballerina (died 2016)
+22|B|1946|Nicholas Stern, Baron Stern of Brentford, English economist and academic
+23|E|1014|The Vikings were defeated by the Irish at the Battle of Clontarf.
+23|E|1661|Charles II was crowned King of England, Scotland and Ireland at Westminster Abbey.
+23|E|1951|American journalist William N. Oatis was arrested for espionage by the communist government of Czechoslovakia.
+23|B|1185|Afonso II of Portugal (died 1223)
+23|B|1932|Jim Fixx, American runner and author (died 1984)
+23|B|1969|Yelena Shushunova, Russian gymnast (died 2018)
+24|E|1704|John Campbell released the first issue of The Boston News-Letter, the first continuously published newspaper in British North America.
+24|E|1914|The Franck-Hertz experiment, the first electrical measurement to clearly demonstrate quantum mechanics, was presented to the German Physical Society.
+24|E|1944|World War II: The British Special Boat Service executed a successful raid to destroy an Axis radio station on the Greek island of Santorini.
+24|B|1086|Ramiro II of Aragon (died 1157)
+24|B|1934|Jayakanthan, Indian journalist and author (died 2015)
+24|B|1968|Todd Jones, American baseball player
+25|E|775|The Abbasid army won a decisive victory over the forces of rebelling Armenian princes at the Battle of Bagrevand.
+25|E|1932|Gladys Elinor Watkins consecrated the carillon of the National War Memorial in Wellington, New Zealand (dedication pictured).
+25|E|1986|Mswati III (pictured) was crowned King of Swaziland, succeeding his father Sobhuza II.
+25|B|1214|Louis IX of France (died 1270)
+25|B|1931|David Shepherd, English painter and author (died 2017)
+25|B|1963|David Moyes, Scottish footballer and manager
+26|E|1803|Thousands of meteor fragments fell over L'Aigle, France, becoming a milestone in the understanding of meteorites.
+26|E|1933|The Gestapo, the official secret police force of Nazi Germany, was established.
+26|E|1989|A tornado struck the Manikganj District of Bangladesh and killed an estimated 1,300 people, making it the deadliest tornado in history.
+26|B|121|Marcus Aurelius, Roman emperor (died 180)
+26|B|1926|David Coleman, British sports commentator and television presenter (died 2013)
+26|B|1963|Jet Li, Chinese-Singaporean martial artist, actor, and producer
+27|E|630|Shahrbaraz usurped the throne of the Sasanian Empire from Ardashir III, but was himself killed six weeks later.
+27|E|1904|Chris Watson became the first prime minister of Australia from the Australian Labor Party.
+27|E|1967|The Expo 67 world's fair opened in Montreal, with 62 nations participating and more than 50 million visitors ultimately attending.
+27|B|-85|Decimus Junius Brutus Albinus, Roman politician and general (died 43 BC)
+27|B|1925|Derek Chinnery, English broadcaster (died 2015)
+27|B|1960|Mike Krushelnyski, Canadian ice hockey player and coach
+28|E|224|The ancient Iranian Parthian Empire fell to the Sasanids after its forces were defeated at the Battle of Hormozdgan.
+28|E|1858|Indian Rebellion of 1857: The Bawani Imli massacre saw 52 Indian freedom fighters hanged by British forces.
+28|E|1972|Scottish trade unionist Jimmy Reid condemned the capitalist "rat race" in his inaugural address as Rector of the University of Glasgow.
+28|B|32|Otho, Roman emperor (died 69 AD)
+28|B|1926|Harper Lee, American novelist (died 2016)
+28|B|1967|Chris White, English engineer and politician
+29|E|1386|The Grand Duchy of Lithuania decisively won the Battle of the Vikhra River, forcibly making the Principality of Smolensk a vassal state.
+29|E|1922|Sixteen-year-old Lilian Salkeld became the first woman to walk from London to Brighton.
+29|E|1991|A powerful tropical cyclone struck Chittagong, Bangladesh, killing at least 138,000 people and leaving up to 10 million homeless across the region.
+29|B|1469|William II, Landgrave of Hesse (died 1509)
+29|B|1929|Jeremy Thorpe, English lawyer and politician (died 2014)
+29|B|1960|Robert J. Sawyer, Canadian author and academic
+30|E|311|The Diocletianic Persecution of Christians officially ended in the eastern Roman Empire.
+30|E|1883|New York governor Grover Cleveland signed legislation that led to the creation of Niagara Falls State Park, the United States' first state park.
+30|E|1982|Sixteen monks and a nun of the Hindu organisation Ananda Marga were beaten to death and set on fire in Calcutta, India.
+30|B|1310|King Casimir III of Poland (died 1368)
+30|B|1933|Charles Sanderson, Baron Sanderson of Bowden, English politician
+30|B|1972|Takako Tokiwa, Japanese actress
