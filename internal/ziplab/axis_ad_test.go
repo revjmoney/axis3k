@@ -25,7 +25,7 @@ func TestShippedAdFile(t *testing.T) {
 			t.Errorf("line %d is %d columns", i+1, len(line))
 		}
 	}
-	for _, want := range []string{"AXiS/3K Underground BBS", "axisunderground.hopto.org:2322", "Rev. J. Money"} {
+	for _, want := range []string{"AXiS/3K Underground BBS", "axis3k.hopto.org:2322", "Rev. J. Money"} {
 		if !bytes.Contains(data, []byte(want)) {
 			t.Errorf("AXIS3K.BBS does not say %q", want)
 		}

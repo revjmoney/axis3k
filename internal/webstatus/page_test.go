@@ -23,13 +23,13 @@ func TestPageShowsCallersAndHowToCall(t *testing.T) {
 		admin.NodeState{NodeID: 3, Status: admin.StatusLogin, RemoteAddr: "45.33.32.156:2"},
 		admin.NodeState{NodeID: 4, Status: admin.StatusInMenu, Handle: "<script>x</script>", CurrentMenu: "MAIN", ConnectedAt: now.Add(-2 * time.Hour)},
 	)
-	b, err := Page(s, Info{Host: "axisunderground.hopto.org", TelnetPort: 2322, SSHPort: 2332})
+	b, err := Page(s, Info{Host: "axis3k.hopto.org", TelnetPort: 2322, SSHPort: 2332})
 	if err != nil {
 		t.Fatal(err)
 	}
 	p := string(b)
 	for _, want := range []string{"AXiS/JMSCNC", "J0hnny A1pha", "Playing L.O.R.D", "12m",
-		"telnet://axisunderground.hopto.org:2322", "2332", "Total users", "9", "Calls today",
+		"telnet://axis3k.hopto.org:2322", "2332", "Total users", "9", "Calls today",
 		"&lt;script&gt;x&lt;/script&gt;", "2h0m", `http-equiv="refresh"`} {
 		if !strings.Contains(p, want) {
 			t.Errorf("page is missing %q", want)
@@ -58,7 +58,7 @@ func TestPageEmptyBoardAndNoSSH(t *testing.T) {
 
 func TestHostFromHeader(t *testing.T) {
 	cases := map[string]string{
-		"axisunderground.hopto.org:2322": "axisunderground.hopto.org",
+		"axis3k.hopto.org:2322": "axis3k.hopto.org",
 		"192.168.1.162:2322":             "192.168.1.162",
 		"Example.COM":                    "Example.COM",
 		"[::1]:2322":                     "",
