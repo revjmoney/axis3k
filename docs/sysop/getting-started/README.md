@@ -6,6 +6,7 @@
 
 Get AXiS/3K running on your system.
 
+- **[AXiS/3K Features](axis3k/README.md)** — what AXiS/3K adds on top of ViSiON/3
 - **[Installation](getting-started/installation.md)** — download a pre-built release, or build from source
 - **[Docker Deployment](getting-started/docker.md)** — recommended containerized setup via Docker Compose
 - **[Upgrading](getting-started/upgrading.md)** — moving an existing board to a new release without losing your settings or menus

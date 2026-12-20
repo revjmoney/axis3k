@@ -9,6 +9,10 @@ SysOps — access level **255**, see
 work from the server's shell, the [User Editor](users/user-editor.md) (`ue`)
 covers the same accounts.
 
+> **AXiS/3K themes:** the `circuit`, `beach`, `inferno` and `scrapyard` themes
+> use a redesigned SysOp menu with six sub-menus instead of this flat list. See
+> [The AXiS/3K SysOp Menu](axis3k/sysop-menu.md).
+
 ## Accessing the Admin Menu
 
 From the **Main Menu**, press `%` — the key the Main Menu screen advertises to
