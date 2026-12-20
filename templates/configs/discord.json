@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "webhookUrl": "",
+  "announceNewUsers": true,
+  "announceLogins": true,
+  "allowUserMessages": true,
+  "username": ""
+}

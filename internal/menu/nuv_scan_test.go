@@ -13,6 +13,7 @@ import (
 // says so when the queue is empty; with no user it does nothing.
 func TestSCANNUV_Gates(t *testing.T) {
 	env := newMenuEnv(t)
+	setServerField(env.e, func(c *config.ServerConfig) { c.UseNUV = false })
 	if r := env.runCmd("SCANNUV", nil, "", ""); r.user != nil || r.raw != "" {
 		t.Errorf("no user: user=%v out=%q", r.user, r.raw)
 	}

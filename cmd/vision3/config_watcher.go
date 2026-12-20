@@ -161,6 +161,8 @@ func NewConfigWatcher(rootConfigPath, menuSetPath string, menuExecutor *menu.Men
 		// ddns.json goes straight to the running No-IP updater; removing it
 		// turns the updater off (the defaults).
 		{name: "ddns.json", path: config.DDNSConfigFile(rootConfigPath), reload: cw.reloadDDNS, reloadOnRemove: true},
+		// discord.json goes to the Discord client; removing it turns posts off.
+		{name: "discord.json", path: config.DiscordConfigFile(rootConfigPath), reload: cw.reloadDiscord, reloadOnRemove: true},
 	}...)
 	cw.deferredTargets = []deferredTarget{
 		{
@@ -607,6 +609,21 @@ func (cw *ConfigWatcher) reloadDDNS() {
 	}
 	cw.menuExecutor.DDNS.Reload(cfg)
 	slog.Info("ddns.json reloaded", "enabled", cfg.Enabled, "hostnames", cfg.HostnameList())
+}
+
+// reloadDiscord hands discord.json to the Discord client. A file that does
+// not parse is logged and the client keeps its settings.
+func (cw *ConfigWatcher) reloadDiscord() {
+	if cw.menuExecutor == nil || cw.menuExecutor.Discord == nil {
+		return
+	}
+	cfg, err := config.LoadDiscordConfig(cw.rootConfigPath)
+	if err != nil {
+		slog.Error("failed to reload discord.json", "error", err)
+		return
+	}
+	cw.menuExecutor.Discord.Reload(cfg)
+	slog.Info("discord.json reloaded", "enabled", cfg.Enabled, "webhookSet", cfg.HasWebhook())
 }
 
 // reloadRoles reloads configs/roles.json (see loadRoles). A role removed

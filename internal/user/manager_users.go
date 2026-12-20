@@ -287,7 +287,7 @@ func (um *UserMgr) AddUserWith(password, handle, realName, groupLocation string,
 		RealName:      realName,
 		GroupLocation: groupLocation,
 		AccessLevel:   um.newUserLevel,
-		TimeLimit:     60,
+		TimeLimit:     0, // unlimited; per-user time limits are off unless a sysop sets one
 		Validated:     um.autoValidate,
 		LastLogin:     time.Time{},
 	}

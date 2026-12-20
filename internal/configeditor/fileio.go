@@ -53,6 +53,9 @@ type allConfigs struct {
 	// DDNS is ddns.json, the built-in No-IP updater. It holds the No-IP
 	// password and is written owner-only.
 	DDNS config.DDNSConfig
+	// Discord is discord.json, the Discord webhook. It holds the webhook
+	// URL and is written owner-only.
+	Discord config.DiscordConfig
 	// Theme is the menu set's theme.json, the overlay merged over the
 	// shipped file; themeSaved is it as last loaded or saved, so an unedited
 	// theme is never written.
@@ -222,6 +225,12 @@ func loadAllConfigs(configPath string) (allConfigs, error) {
 	ac.DDNS, err = config.LoadDDNSConfig(configPath)
 	if err != nil {
 		return ac, fmt.Errorf("loading ddns: %w", err)
+	}
+
+	// discord.json. A parse error propagates for the same reason as ddns.
+	ac.Discord, err = config.LoadDiscordConfig(configPath)
+	if err != nil {
+		return ac, fmt.Errorf("loading discord: %w", err)
 	}
 
 	// theme.json lives in the menu set, not in configs. A file that does not

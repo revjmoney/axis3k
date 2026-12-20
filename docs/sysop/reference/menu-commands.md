@@ -71,6 +71,7 @@ See [Login sequence steps](#login-sequence-steps) at the end of this page, and [
 | Command | Data | What it does | Access |
 | --- | --- | --- | --- |
 | `CHAT` | none | Multi-node and inter-BBS chat. Picks a network, then a room, then enters full-screen chat. | |
+| `DISCORDPOST` | none | Asks the caller for a short message and posts it to the board's Discord channel through the webhook in `configs/discord.json`. Meant for the Chat menu (level 50 and up). Says so when Discord posting is off or not set up. | |
 | `PAGE` | none | Lists online nodes, asks for a node number and a message, and delivers it to that node. Invisible nodes appear offline unless CoSysOp+. | |
 | `PAGESYSOP` | none | Asks the caller for a one-line reason and pages every connected WFC console. Waits up to `pageSysopTimeout` seconds; if a sysop answers from `wfc`, split-screen chat opens. With no console connected the caller is told the SysOp is not available at once. One page per caller per `pageSysopCooldown` seconds. See [Pages](how-to-guides/wfc-console.md#pages). | |
 

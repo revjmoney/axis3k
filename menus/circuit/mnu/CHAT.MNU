@@ -1,0 +1,15 @@
+{
+    "TITLE": "Chat",
+    "CLR": true,
+    "USEPROMPT": true,
+    "PROMPT1": "|15Chat",
+    "PROMPT2": "|C5[|C4Chat|C5] |C1Command |C5->|C2 ",
+    "FALLBACK": "",
+    "ACS": "*",
+    "PASS": "",
+    "HELPMENU": "",
+    "FORCEHELPLEVEL": 0,
+    "MES_CONF": 0,
+    "FILE_CONF": 0,
+    "FORCEHOTKEY": false
+}

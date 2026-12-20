@@ -399,6 +399,7 @@ func inspectBoard(root string) doctorReport {
 	checkQWKNet(configDir, serverCfg, serverErr, root, add)
 	checkV3Net(configDir, root, add)
 	checkDDNS(configDir, add)
+	checkDiscord(configDir, add)
 	checkFTNRuntime(ftnCfg, root, add)
 	if serverErr == nil {
 		checkIPLists(serverCfg, root, add)
@@ -674,6 +675,14 @@ func checkIPLists(cfg config.ServerConfig, root string, add func(string, doctorS
 	if ddnsCfg, err := config.LoadDDNSConfig(filepath.Dir(ddnsPath)); err == nil && ddnsCfg.HasCredentials() {
 		if info, err := os.Stat(ddnsPath); err == nil && info.Mode().Perm()&0o077 != 0 {
 			add("configs/ddns.json permissions", doctorWarn, fmt.Sprintf("file holds No-IP credentials and is accessible by group or other users (%04o)", info.Mode().Perm()), "Restrict it to the BBS operator, for example chmod 600 configs/ddns.json.")
+		}
+	}
+	// discord.json holds the webhook URL once it is filled in; anyone with
+	// it can post to the channel. The shipped template has none.
+	discordPath := config.DiscordConfigFile(filepath.Join(root, "configs"))
+	if dCfg, err := config.LoadDiscordConfig(filepath.Dir(discordPath)); err == nil && dCfg.HasWebhook() {
+		if info, err := os.Stat(discordPath); err == nil && info.Mode().Perm()&0o077 != 0 {
+			add("configs/discord.json permissions", doctorWarn, fmt.Sprintf("file holds the Discord webhook URL and is accessible by group or other users (%04o)", info.Mode().Perm()), "Restrict it to the BBS operator, for example chmod 600 configs/discord.json.")
 		}
 	}
 	for _, file := range []string{"ftn.json", "doors.json", "qwknet.json"} {
@@ -2159,5 +2168,30 @@ func checkDDNS(configDir string, add func(string, doctorSeverity, string, string
 		add("dynamic DNS", doctorInfo, "the No-IP updater is off", "Turn it on in config (Dynamic DNS) or SysOp Setup > Dynamic DNS if the board needs a dynamic hostname.")
 	case len(problems) == 0:
 		add("dynamic DNS", doctorOK, fmt.Sprintf("No-IP updater on for %s, every %d minutes", strings.Join(cfg.Hostnames, ", "), int(cfg.Interval().Minutes())), "")
+	}
+}
+
+// checkDiscord checks configs/discord.json, the Discord webhook. A missing
+// file or the disabled template is fine. Messages never show the URL.
+func checkDiscord(configDir string, add func(string, doctorSeverity, string, string)) {
+	path := config.DiscordConfigFile(configDir)
+	if _, err := os.Stat(path); err != nil {
+		return
+	}
+	cfg, err := config.LoadDiscordConfig(configDir)
+	if err != nil {
+		add("configs/discord.json", doctorFail, err.Error(), "Fix the JSON in configs/discord.json or set it up again from config (Discord Webhook).")
+		return
+	}
+	checkUnknownTopLevelKeys(path, reflect.TypeOf(config.DiscordConfig{}), add)
+	problems := cfg.Problems()
+	for _, p := range problems {
+		add("discord webhook", doctorWarn, p, "Fix it in config (Discord Webhook).")
+	}
+	switch {
+	case !cfg.Enabled:
+		add("discord webhook", doctorInfo, "Discord posts are off", "Turn them on in config (Discord Webhook) after pasting the channel's webhook URL.")
+	case len(problems) == 0 && cfg.Active():
+		add("discord webhook", doctorOK, fmt.Sprintf("Discord posts on (new users %t, logins %t, caller messages %t)", cfg.NewUsersOn(), cfg.LoginsOn(), cfg.UserMessagesOn()), "")
 	}
 }

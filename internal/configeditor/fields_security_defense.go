@@ -1,7 +1,6 @@
 package configeditor
 
 import (
-	"fmt"
 	"strconv"
 
 	"github.com/ViSiON-3/vision-3-bbs/internal/config"
@@ -119,16 +118,10 @@ func sysFieldsBotDefense(cfg *config.ServerConfig) []fieldDef {
 func sysFieldsNUV(cfg *config.ServerConfig) []fieldDef {
 	return []fieldDef{
 		{
-			Label: "Auto Validate", Help: "Mark new signups validated (cannot be used with New User Voting)", Type: ftYesNo, Col: 3, Row: 1, Width: 1,
+			Label: "Auto Validate", Help: "Mark new signups validated at the new user level (they still join New User Voting)", Type: ftYesNo, Col: 3, Row: 1, Width: 1,
 			Get: func() string { return uitext.BoolToYN(cfg.AutoValidateNewUsers) },
 			Set: func(val string) error {
-				on := uitext.YNToBool(val)
-				// Mutually exclusive with NUV: a candidate that arrives already
-				// validated leaves the vote nothing to decide.
-				if on && cfg.UseNUV {
-					return fmt.Errorf("cannot auto-validate while New User Voting is enabled; turn Use NUV off first")
-				}
-				cfg.AutoValidateNewUsers = on
+				cfg.AutoValidateNewUsers = uitext.YNToBool(val)
 				return nil
 			},
 		},
@@ -149,16 +142,10 @@ func sysFieldsNUV(cfg *config.ServerConfig) []fieldDef {
 			Set: func(val string) error { cfg.SendWelcomeMail = uitext.YNToBool(val); return nil },
 		},
 		{
-			Label: "Use NUV", Help: "Enable New User Voting (cannot be used with Auto Validate)", Type: ftYesNo, Col: 3, Row: 4, Width: 1,
+			Label: "Use NUV", Help: "Enable New User Voting; new signups are candidates even when auto-validated", Type: ftYesNo, Col: 3, Row: 4, Width: 1,
 			Get: func() string { return uitext.BoolToYN(cfg.UseNUV) },
 			Set: func(val string) error {
-				on := uitext.YNToBool(val)
-				// The reverse of the guard on Auto Validate: enabling both
-				// would queue candidates whose outcome cannot matter.
-				if on && cfg.AutoValidateNewUsers {
-					return fmt.Errorf("cannot enable New User Voting while Auto Validate is on; turn Auto Validate off first")
-				}
-				cfg.UseNUV = on
+				cfg.UseNUV = uitext.YNToBool(val)
 				return nil
 			},
 		},

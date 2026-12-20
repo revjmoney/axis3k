@@ -76,11 +76,12 @@ type ServerConfig struct {
 	PageSysopCooldownSeconds int   `json:"pageSysopCooldown"` // Minimum gap between one caller's pages
 	InvisibleLevel           int   `json:"invisibleLevel"`    // Access level for invisible logon prompt; 0 = use coSysOpLevel
 	NewUserLevel             int   `json:"newUserLevel"`      // Access level assigned to new signups
-	// AutoValidateNewUsers marks signups validated on creation. Off by
-	// default, so an upgrading system keeps its current behaviour. Note this
-	// does not affect whether they can log in — that is decided by
-	// AccessLevel against LogonLevel — it sets the reviewed flag, which the
-	// required-infoforms prompt keys off.
+	// AutoValidateNewUsers marks signups validated on creation. On by
+	// default: new users are validated at newUserLevel (15). Validation
+	// does not decide whether they can log in — that is decided by
+	// AccessLevel against LogonLevel — it sets the reviewed flag. With New
+	// User Voting on, an auto-validated signup still joins the voting queue
+	// so callers can vote it up to full access (nuvLevel).
 	AutoValidateNewUsers bool `json:"autoValidateNewUsers"`
 	// NotifySysopNewUser pages any co-sysop or above who is online when a
 	// signup completes, delivered at their next menu prompt. Independent of
@@ -336,8 +337,8 @@ func defaultServerConfig() ServerConfig {
 		WFCEnabled:                   true,
 		PageSysopTimeoutSeconds:      60,
 		PageSysopCooldownSeconds:     300,
-		NewUserLevel:                 1,
-		AutoValidateNewUsers:         false,
+		NewUserLevel:                 15,
+		AutoValidateNewUsers:         true,
 		NotifySysopNewUser:           true,
 		RegularUserLevel:             10,
 		LogonLevel:                   10,
@@ -371,8 +372,8 @@ func defaultServerConfig() ServerConfig {
 		TransferTimeoutMinutes:       10,
 		LegacySSHAlgorithms:          true,
 		DeletedUserRetentionDays:     30,
-		UseNUV:                       false,
-		AutoAddNUV:                   false,
+		UseNUV:                       true,
+		AutoAddNUV:                   true,
 		NUVUseLevel:                  25,
 		NUVYesVotes:                  5,
 		NUVNoVotes:                   5,
@@ -407,17 +408,9 @@ func ParseServerConfig(data []byte) (ServerConfig, error) {
 	}
 	config.SanitizeChallengeGate()
 	config.SanitizeAccessLevels()
-	// New User Voting and auto-validation are mutually exclusive: a candidate
-	// that arrives already validated leaves the vote nothing to decide. The
-	// config editor refuses to enable either while the other is on, but a
-	// hand-edited file can still set both, so enforce it here too.
-	//
-	// Auto-validation loses. Keeping the review process is the safer of the
-	// two outcomes; silently validating every signup is not something to fall
-	// into by way of a typo.
-	if config.UseNUV && config.AutoValidateNewUsers {
-		config.AutoValidateNewUsers = false
-	}
+	// New User Voting and auto-validation can both be on: an auto-validated
+	// signup starts at newUserLevel (15) and still joins the voting queue,
+	// where callers vote it up to nuvLevel.
 	config.SanitizeDoorMenu()
 	config.SanitizeModems()
 	// A theme.colors value that isn't a colour fails the load, so a reload
@@ -460,14 +453,6 @@ func LoadServerConfig(configPath string) (ServerConfig, error) {
 	}
 	slog.Info("loaded server configuration", "path", filePath)
 
-	var raw struct {
-		UseNUV               bool `json:"useNuv"`
-		AutoValidateNewUsers bool `json:"autoValidateNewUsers"`
-	}
-	if json.Unmarshal(data, &raw) == nil && raw.UseNUV && raw.AutoValidateNewUsers {
-		slog.Error("autoValidateNewUsers and useNuv are mutually exclusive; disabling autoValidateNewUsers for this run",
-			"path", filePath, "fix", "set one of them to false in config.json")
-	}
 	return config, nil
 }
 

@@ -230,6 +230,8 @@ func (e *MenuExecutor) handleNewUserApplication(
 			u.CreatedAt = time.Now()
 			// Owed the welcome letter once validated; see deliverWelcomeMail.
 			u.WelcomePending = true
+			// Still owes the new-user application, even when auto-validated.
+			u.ApplicationPending = true
 			// Auto-join any message areas flagged with auto_join, and record
 			// the current areas/networks as offered.
 			if len(autoJoinTags) > 0 {
@@ -269,11 +271,16 @@ func (e *MenuExecutor) handleNewUserApplication(
 	// AutoValidateNewUsers: an auto-validated signup leaves nothing to review,
 	// but somebody joining is still worth knowing at the time it happens.
 	e.notifySysopsOfNewUser(userManager, newUser, nodeNumber)
+	if e.Discord != nil {
+		e.Discord.AnnounceNewUser(newUser.Handle, newUser.AccessLevel, newUser.Validated, nodeNumber)
+	}
 	e.notifySysop(SysopUserNew, newUser.Handle, nodeNumber, "")
 
 	// Add to NUV queue if configured.
 	cfg := e.GetServerConfig()
-	if cfg.UseNUV && cfg.AutoAddNUV && !newUser.Validated {
+	// Auto-validated signups join the queue too: they start at the new
+	// user level (15) and callers vote them up to full access.
+	if cfg.UseNUV && cfg.AutoAddNUV && newUser.AccessLevel < nuvFullLevel(cfg) {
 		if err := nuvAddCandidate(e.dataDir(), newUser.Handle); err == nil {
 			terminalio.WriteStringCP437(terminal, ansi.ReplacePipeCodes([]byte("\r\n|07Your account has been submitted for community review.\r\n")), outputMode)
 		}

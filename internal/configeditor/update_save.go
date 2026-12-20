@@ -193,6 +193,14 @@ func (m *Model) saveAll() bool {
 			return false
 		}
 	}
+	// discord.json is written once it exists or differs from the shipped,
+	// disabled defaults; SaveDiscordConfig keeps it owner-only.
+	if fileExists(config.DiscordConfigFile(m.configPath)) || !reflect.DeepEqual(m.configs.Discord.Normalized(), config.DefaultDiscordConfig()) {
+		if err := config.SaveDiscordConfig(m.configPath, m.configs.Discord); err != nil {
+			m.message = fmt.Sprintf("SAVE ERROR: %v", err)
+			return false
+		}
+	}
 	if m.configs.Theme != m.configs.themeSaved {
 		c, err := saveTheme(m.configs.themeSet, &m.configs.themeSaved, &m.configs.Theme)
 		if err != nil {

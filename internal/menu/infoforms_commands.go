@@ -153,10 +153,19 @@ func runInfoFormRequired(c *cmdCtx, args string) (*user.User, string, error) {
 		return currentUser, "", nil
 	}
 
-	// Only force required infoforms on new (unvalidated) users.
+	// Force required infoforms on new (unvalidated) users, and on new
+	// signups that were auto-validated but still owe the application.
 	// Existing validated users should not be prompted.
-	if currentUser.Validated {
+	if currentUser.Validated && !currentUser.ApplicationPending {
 		return currentUser, "", nil
+	}
+	clearApplication := func() {
+		if currentUser.ApplicationPending && c.userManager != nil {
+			currentUser.ApplicationPending = false
+			if err := c.userManager.UpdateUser(currentUser); err != nil {
+				slog.Error("failed to clear new-user application pending", "node", nodeNumber, "handle", currentUser.Handle, "error", err)
+			}
+		}
 	}
 
 	infoformsMu.Lock()
@@ -188,6 +197,7 @@ func runInfoFormRequired(c *cmdCtx, args string) (*user.User, string, error) {
 			return currentUser, "LOGOFF", nil
 		}
 	}
+	clearApplication()
 
 	return currentUser, "", nil
 }
