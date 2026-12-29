@@ -25,7 +25,7 @@ const (
 	freshFor   = 10 * time.Minute // a report this new is not fetched again
 	staleFor   = 3 * time.Hour    // an older one is not shown when the service is down
 	retryAfter = 2 * time.Minute  // after a failed fetch, logins do not wait on another
-	fetchWait  = 4 * time.Second
+	fetchWait  = 12 * time.Second // a cold fetch is ~1s on the board; allow for a busy moment just after a restart
 )
 
 // Day is one forecast day.
@@ -193,6 +193,7 @@ type Service struct {
 	goodAt   time.Time // when last was fetched
 	lastTry  time.Time
 	lastFail bool
+	lastErr  error // why the most recent fetch failed, for the error returned to callers
 }
 
 var (
@@ -221,6 +222,7 @@ func For(lat, lon float64) *Service {
 // Get returns a report no older than freshFor when the service answers,
 // or the last one (up to staleFor old) when it does not.
 func (s *Service) Get(ctx context.Context) (Report, error) {
+	_ = ctx // the fetch deliberately runs detached from the caller's context
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	now := s.now()
@@ -228,11 +230,17 @@ func (s *Service) Get(ctx context.Context) (Report, error) {
 		return s.last, nil
 	}
 	if !s.lastFail || now.Sub(s.lastTry) >= retryAfter {
-		ctx, cancel := context.WithTimeout(ctx, fetchWait)
-		r, err := s.fetch(ctx)
+		// The fetch runs on a detached context, not the caller's: a web
+		// visitor reloading or disconnecting must not cancel the shared
+		// fetch. That was failing it and locking out retries for retryAfter,
+		// blanking the weather for everyone until a later request happened to
+		// finish without being cancelled.
+		fctx, cancel := context.WithTimeout(context.Background(), fetchWait)
+		r, err := s.fetch(fctx)
 		cancel()
 		s.lastTry = now
 		s.lastFail = err != nil
+		s.lastErr = err
 		if err == nil {
 			s.last, s.have, s.goodAt = r, true, now
 			return r, nil
@@ -240,6 +248,9 @@ func (s *Service) Get(ctx context.Context) (Report, error) {
 	}
 	if s.have && now.Sub(s.goodAt) < staleFor {
 		return s.last, nil
+	}
+	if s.lastErr != nil {
+		return Report{}, fmt.Errorf("weather unavailable: %w", s.lastErr)
 	}
 	return Report{}, errors.New("weather unavailable")
 }

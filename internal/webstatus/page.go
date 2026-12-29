@@ -30,6 +30,8 @@ type Info struct {
 	WeatherTab string
 	// LoginTab adds the LOG IN tab (/login, the web terminal).
 	LoginTab bool
+	// StatsTab adds the STATS tab (/stats, the board + machine vitals).
+	StatsTab bool
 }
 
 // Which page a tab row is drawn on.
@@ -37,6 +39,7 @@ const (
 	tabStatus = iota
 	tabWeather
 	tabLogin
+	tabStats
 )
 
 // DOS color indexes (SGR order, as dosColors).
@@ -137,7 +140,7 @@ func (sc *screen) box(title string, rows ...[]seg) {
 }
 
 // hasTabs reports whether the board's pages have a tab row.
-func (info Info) hasTabs() bool { return info.WeatherTab != "" || info.LoginTab }
+func (info Info) hasTabs() bool { return info.WeatherTab != "" || info.LoginTab || info.StatsTab }
 
 // tabs writes the page tabs, the current one lit; nothing when the board
 // has neither a weather nor a login tab.
@@ -157,6 +160,9 @@ func (sc *screen) tabs(info Info, current int) {
 	}
 	if info.LoginTab {
 		row = append(row, s("   ", cGray), tab("LOG IN", "/login", current == tabLogin))
+	}
+	if info.StatsTab {
+		row = append(row, s("   ", cGray), tab("STATS", "/stats", current == tabStats))
 	}
 	sc.line()
 	sc.line(row...)
@@ -375,4 +381,36 @@ func HostFromHeader(h string) string {
 		}
 	}
 	return host
+}
+
+// StatsPage renders the STATS tab: the board + machine vitals, drawn from an
+// ANSI template (statsANS, a CP437 .ANS) whose @TOKEN@ fields the caller has
+// already filled from the live snapshot. A nil template shows a notice. All
+// text passes through ANSIToHTML, which escapes it, so a token value is safe
+// even if it holds markup (for example a caller handle).
+func StatsPage(name string, statsANS []byte, info Info) ([]byte, error) {
+	if name == "" {
+		name = "AXiS/3K"
+	}
+	d := pageData{Name: name}
+	var sc screen
+	sc.bar(fmt.Sprintf("%s \u2500\u2500 system vitals \u2500\u2500 %s", name, time.Now().Format("Mon Jan 2 15:04 MST")), cWhite, cBlue)
+	sc.tabs(info, tabStats)
+	if len(statsANS) > 0 {
+		// ANSIToHTML escapes all text and adds only its own spans.
+		sc.b.Write(ANSIToHTML(statsANS))
+		sc.b.WriteByte('\n')
+	} else {
+		sc.line()
+		sc.line(s("the system vitals are not available right now", cDark))
+		sc.line()
+	}
+	sc.line()
+	sc.bar(fmt.Sprintf("AXiS/3K \u2500\u2500 telnet %s \u2500\u2500 ANSI", hostOr(info)), cBlue, cCyan)
+	d.Screen = template.HTML(sc.b.String()) //nolint:gosec // escaped by ANSIToHTML / write
+	var buf bytes.Buffer
+	if err := pageTmpl.Execute(&buf, d); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
 }

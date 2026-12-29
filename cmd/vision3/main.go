@@ -2576,13 +2576,13 @@ func main() {
 			}
 			return webstatus.Page(snap, webstatus.Info{
 				Host: pageHost(r), TelnetPort: telnetPort, Logo: logo, Visitors: count,
-				WeatherTab: weatherTab(), LoginTab: webTerminal,
+				WeatherTab: weatherTab(), LoginTab: webTerminal, StatsTab: true,
 			})
 		}
 		// The weather tab shows the login WEATHER step's screen; with no
 		// WEATHER step in login.json there is no tab (and /weather is empty).
 		weatherPage := func(r *http.Request) ([]byte, error) {
-			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: webTerminal}
+			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: webTerminal, StatsTab: true}
 			if info.WeatherTab == "" {
 				return nil, errors.New("no WEATHER step in login.json")
 			}
@@ -2592,6 +2592,22 @@ func main() {
 				screen = nil
 			}
 			return webstatus.WeatherPage(serverConfig.BoardName, screen, info)
+		}
+		// The STATS tab shows the board + machine vitals from the live
+		// snapshot (scripts/data/sysinfo.json, refreshed by sysinfo-collect),
+		// laid out by an editable ANSI template at data/webstatus/stats.ans; a
+		// built-in default is used when that file is absent. Editing the
+		// template or the snapshot needs no rebuild. The page is public, so
+		// StatsTokens exposes no MAC, LAN IP or process id.
+		statsPage := func(r *http.Request) ([]byte, error) {
+			info := webstatus.Info{Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: webTerminal, StatsTab: true}
+			snapshot, _ := os.ReadFile(filepath.Join(basePath, "scripts", "data", "sysinfo.json"))
+			tmpl, err := os.ReadFile(filepath.Join(dataPath, "webstatus", "stats.ans"))
+			if err != nil {
+				tmpl = webstatus.DefaultStatsANS
+			}
+			tmpl = webstatus.FillTemplate(tmpl, webstatus.StatsTokens(snapshot))
+			return webstatus.StatsPage(serverConfig.BoardName, tmpl, info)
 		}
 		httpFiles := []telnetserver.HTTPFile{{
 			// The nightly RadNet exchange's newest export, for RadNet
@@ -2611,6 +2627,10 @@ func main() {
 			Path:        "/weather",
 			ContentType: "text/html; charset=utf-8",
 			Render:      weatherPage,
+		}, {
+			Path:        "/stats",
+			ContentType: "text/html; charset=utf-8",
+			Render:      statsPage,
 		}}
 		if webTerminal {
 			httpFiles = append(httpFiles, telnetserver.HTTPFile{
@@ -2618,7 +2638,7 @@ func main() {
 				ContentType: "text/html; charset=utf-8",
 				Render: func(r *http.Request) ([]byte, error) {
 					return webstatus.LoginPage(serverConfig.BoardName, webstatus.Info{
-						Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: true,
+						Host: pageHost(r), TelnetPort: telnetPort, WeatherTab: weatherTab(), LoginTab: true, StatsTab: true,
 					})
 				},
 			})
@@ -2738,6 +2758,16 @@ func main() {
 	menuExecutor.WarnViewerDoors()
 
 	slog.Info("AXiS/3K BBS running")
+
+	// Warm the weather cache now so the first web visitor or caller after a
+	// restart sees the report immediately instead of a cold-fetch stall.
+	if _, ok := menuExecutor.WeatherPlace(); ok {
+		go func() {
+			if _, err := menuExecutor.WeatherScreen(context.Background()); err != nil {
+				slog.Info("weather warm-up: no report yet", "error", err)
+			}
+		}()
+	}
 	sigCh := make(chan os.Signal, 1)
 	// SIGHUP re-reads configuration rather than terminating, matching the
 	// convention of long-running daemons (and Synchronet's sbbs, where HUP
